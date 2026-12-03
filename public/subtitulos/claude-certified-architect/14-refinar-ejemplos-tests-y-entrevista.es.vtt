@@ -1,0 +1,1459 @@
+WEBVTT
+Kind: captions
+Language: es
+
+1
+00:00:10.210 --> 00:00:13.647
+Código Sin Siesta. Preparando
+Claude Certified Architect,
+
+2
+00:00:13.687 --> 00:00:18.995
+Foundations. Vídeo catorce: refinar
+con ejemplos, tests y entrevista.
+
+3
+00:00:24.245 --> 00:00:28.065
+En el vídeo trece, Ana planificó con
+Claude Code las devoluciones parciales con
+
+4
+00:00:28.105 --> 00:00:31.685
+reembolso de la tienda.
+Ahora toca construirlas.
+
+5
+00:00:31.725 --> 00:00:35.885
+Y empiezan los tropiezos pequeños: un
+formato que sale distinto cada vez,
+
+6
+00:00:35.925 --> 00:00:40.295
+una función que parece terminada y no lo
+está, una decisión que nadie ha tomado.
+
+7
+00:00:41.065 --> 00:00:43.740
+Casi nunca es que el
+modelo no sepa programar.
+
+8
+00:00:43.780 --> 00:00:47.325
+La documentación de Claude Code lista las
+causas habituales cuando una sesión no
+
+9
+00:00:47.365 --> 00:00:51.503
+sale como esperabas, y dos
+de ellas vienen al caso.
+
+10
+00:00:51.543 --> 00:00:55.581
+Una: a Claude le falta información
+que no puede sacar del repositorio.
+
+11
+00:00:55.621 --> 00:00:58.625
+Otra: dijo que había terminado porque
+no tenía forma de comprobar su propio
+
+12
+00:00:58.665 --> 00:00:59.565
+trabajo.
+
+13
+00:01:00.357 --> 00:01:04.677
+Para cada tropiezo hay una técnica,
+y la clave es reconocer el síntoma.
+
+14
+00:01:04.717 --> 00:01:08.997
+Si una descripción da resultados distintos
+cada vez, ejemplos de entrada y salida.
+
+15
+00:01:09.037 --> 00:01:11.953
+Si los cambios rompen cosas o
+parecen acabados sin estarlo,
+
+16
+00:01:11.993 --> 00:01:14.237
+tests escritos antes que el código.
+
+17
+00:01:14.277 --> 00:01:17.101
+Si hay decisiones que nadie
+ha tomado, una entrevista.
+
+18
+00:01:17.141 --> 00:01:20.917
+Y si falla un caso raro, ese caso
+concreto, con su entrada y su salida.
+
+19
+00:01:22.655 --> 00:01:26.435
+Y queda una pregunta que no es de
+técnica, sino de cómo mandar el trabajo.
+
+20
+00:01:26.475 --> 00:01:30.175
+Cuando tienes varios problemas a la vez,
+¿los das todos en un mensaje o vas de uno
+
+21
+00:01:30.215 --> 00:01:33.324
+en uno? Vamos a recorrer las cuatro
+técnicas con la tienda delante,
+
+22
+00:01:33.364 --> 00:01:35.035
+y terminamos con esa decisión.
+
+23
+00:01:40.291 --> 00:01:45.161
+Primer tropiezo. Ana le pide a Claude:
+en el ticket, enseña los reembolsos en
+
+24
+00:01:45.201 --> 00:01:48.394
+negativo. Parece una frase clara.
+
+25
+00:01:48.434 --> 00:01:51.571
+Pero en negativo se puede
+leer de varias maneras.
+
+26
+00:01:51.611 --> 00:01:54.641
+Con un signo menos delante. Con
+el importe entre paréntesis,
+
+27
+00:01:54.681 --> 00:01:58.931
+como en contabilidad. O con la palabra
+reembolso y el importe sin signo.
+
+28
+00:01:59.825 --> 00:02:01.746
+Las tres lecturas son razonables.
+
+29
+00:02:01.786 --> 00:02:06.604
+Y ese es el problema: si una sesión
+elige una y la siguiente elige otra,
+
+30
+00:02:06.644 --> 00:02:09.204
+los tickets salen distintos según el día.
+
+31
+00:02:09.244 --> 00:02:11.964
+No es un fallo de Claude. Es
+que la descripción admite varias
+
+32
+00:02:12.004 --> 00:02:14.794
+transformaciones, y Claude
+tiene que escoger una.
+
+33
+00:02:15.226 --> 00:02:18.076
+Además, en la tienda
+hay un fallo de verdad.
+
+34
+00:02:18.116 --> 00:02:22.586
+La función formato euros convierte
+céntimos en el texto del ticket.
+
+35
+00:02:22.626 --> 00:02:27.105
+Lo hemos comprobado ejecutándola: con
+menos seiscientos once céntimos devuelve
+
+36
+00:02:27.145 --> 00:02:29.616
+menos siete, coma, menos once euros.
+
+37
+00:02:29.676 --> 00:02:33.567
+Divide redondeando hacia abajo, y el
+resto de la división conserva el signo.
+
+38
+00:02:33.607 --> 00:02:36.596
+Nadie lo había visto porque hasta
+ahora no había importes negativos.
+
+39
+00:02:37.084 --> 00:02:40.784
+La técnica es dejar de describir
+la transformación y enseñarla.
+
+40
+00:02:40.824 --> 00:02:43.204
+Ana escribe tres pares
+de entrada y salida.
+
+41
+00:02:43.244 --> 00:02:45.510
+Cero céntimos dan cero
+coma cero cero euros.
+
+42
+00:02:45.550 --> 00:02:47.924
+Seiscientos once dan seis con once.
+
+43
+00:02:47.964 --> 00:02:51.104
+Y menos seiscientos once
+dan menos seis con once.
+
+44
+00:02:51.144 --> 00:02:53.544
+Con esos tres, ya solo cabe una lectura:
+
+45
+00:02:53.584 --> 00:02:57.004
+el signo menos delante, una sola
+vez, y el resto igual que siempre.
+
+46
+00:02:57.477 --> 00:02:59.297
+¿Por qué esos tres y no otros?
+
+47
+00:02:59.337 --> 00:03:01.827
+Porque cada uno enseña
+algo que los otros no.
+
+48
+00:03:01.897 --> 00:03:06.456
+El cero es el borde. El positivo es lo
+que ya funciona y no se puede romper.
+
+49
+00:03:06.496 --> 00:03:10.950
+El negativo es lo nuevo. Cuando
+elijas ejemplos, busca eso:
+
+50
+00:03:10.990 --> 00:03:15.057
+pocos, distintos entre sí, y que
+cubran justo donde puede haber dudas.
+
+51
+00:03:16.244 --> 00:03:20.341
+A noviembre de dos mil veintiséis, la guía
+de prompts de la plataforma de Claude dice
+
+52
+00:03:20.381 --> 00:03:23.911
+que los ejemplos son una de las formas
+más fiables de fijar el formato,
+
+53
+00:03:23.951 --> 00:03:26.698
+el tono y la estructura de la respuesta.
+
+54
+00:03:26.738 --> 00:03:28.881
+Una de las más fiables, no la única.
+
+55
+00:03:28.921 --> 00:03:33.651
+Y pide tres cosas: que se parezcan a tu
+caso real, que sean variados y cubran los
+
+56
+00:03:33.691 --> 00:03:37.481
+casos límite, y que vayan dentro de
+etiquetas example, para no confundirlos
+
+57
+00:03:37.521 --> 00:03:38.991
+con las instrucciones.
+
+58
+00:03:39.472 --> 00:03:41.822
+Sobre cuántos, las cifras no coinciden.
+
+59
+00:03:41.862 --> 00:03:44.952
+La guía de la certificación
+habla de dos o tres ejemplos.
+
+60
+00:03:44.992 --> 00:03:47.852
+La guía de la plataforma
+recomienda de tres a cinco.
+
+61
+00:03:47.892 --> 00:03:52.352
+Con tres cumples las dos. Los ejemplos en
+prompts a la API los veremos en el vídeo
+
+62
+00:03:52.392 --> 00:03:56.422
+dieciséis. En las páginas de Claude Code
+lo más parecido es señalar un ejemplo que
+
+63
+00:03:56.462 --> 00:04:00.761
+ya existe en el código, sigue el patrón
+de tal fichero, o adjuntar ese fichero con
+
+64
+00:04:00.801 --> 00:04:01.701
+arroba.
+
+65
+00:04:02.169 --> 00:04:07.471
+Y un paso más que merece la pena:
+convertir los ejemplos en tests.
+
+66
+00:04:08.021 --> 00:04:10.282
+Los tres pares ya son tres comprobaciones.
+
+67
+00:04:10.322 --> 00:04:13.061
+Ana los tiene en el fichero
+de tests de negativos.
+
+68
+00:04:13.101 --> 00:04:18.051
+Al ejecutarlo, dos pasan y el negativo
+falla con el texto exacto que hemos visto.
+
+69
+00:04:18.091 --> 00:04:20.441
+Ahora el ejemplo no solo le
+dice a Claude lo que quieres:
+
+70
+00:04:20.481 --> 00:04:23.811
+lo comprueba. Y eso nos
+lleva a la segunda técnica.
+
+71
+00:04:29.184 --> 00:04:32.344
+La siguiente pieza es importe reembolso.
+
+72
+00:04:32.384 --> 00:04:36.464
+Recibe el pedido y las líneas que el
+cliente devuelve, y dice cuánto hay que
+
+73
+00:04:36.504 --> 00:04:40.470
+reembolsar. Es una función con
+muchas formas de equivocarse.
+
+74
+00:04:40.510 --> 00:04:44.564
+Si Ana pide sin más que la implemente,
+Claude escribirá algo razonable y dirá que
+
+75
+00:04:44.604 --> 00:04:48.414
+ha terminado. Y los fallos los irá
+descubriendo Ana, de uno en uno.
+
+76
+00:04:49.810 --> 00:04:52.749
+La documentación de Claude
+Code lo explica así.
+
+77
+00:04:52.789 --> 00:04:55.444
+Claude para cuando el
+trabajo parece terminado.
+
+78
+00:04:55.484 --> 00:04:58.717
+Si no tiene nada que ejecutar
+para saber si de verdad lo está,
+
+79
+00:04:58.757 --> 00:05:00.583
+solo puede guiarse por la apariencia.
+
+80
+00:05:00.623 --> 00:05:04.244
+Y entonces, dice la página,
+el conjunto de tests eres tú:
+
+81
+00:05:04.284 --> 00:05:07.348
+cada error se queda ahí
+hasta que te das cuenta.
+
+82
+00:05:07.729 --> 00:05:11.329
+La técnica es escribir primero
+la batería y después el código.
+
+83
+00:05:11.369 --> 00:05:14.044
+Ana pide solo los tests, sin la función.
+
+84
+00:05:14.084 --> 00:05:18.739
+Cinco casos. El normal: devolver una
+taza de dos, sin devolver el envío,
+
+85
+00:05:18.779 --> 00:05:20.849
+como dicen las normas de la tienda.
+
+86
+00:05:20.889 --> 00:05:23.139
+Una línea que no está en el pedido.
+
+87
+00:05:23.179 --> 00:05:26.314
+Cero unidades. Más
+unidades de las compradas.
+
+88
+00:05:26.354 --> 00:05:30.529
+Y un pedido de treinta mil líneas devuelto
+entero, que tiene que calcularse en menos
+
+89
+00:05:30.569 --> 00:05:32.229
+de doscientos milisegundos.
+
+90
+00:05:33.455 --> 00:05:36.389
+Fíjate en que hay tres tipos de test,
+que son los que pide la guía de la
+
+91
+00:05:36.429 --> 00:05:40.389
+certificación. El comportamiento
+esperado, que es el caso normal.
+
+92
+00:05:40.429 --> 00:05:43.029
+Los casos límite, que
+son los tres del medio.
+
+93
+00:05:43.069 --> 00:05:46.727
+Y un requisito de rendimiento,
+convertido en algo que pasa o falla.
+
+94
+00:05:46.767 --> 00:05:50.469
+Ese último es de la guía: en las páginas
+de la documentación que hemos leído hay
+
+95
+00:05:50.509 --> 00:05:53.339
+tests primero y casos límite,
+pero no tests de rendimiento.
+
+96
+00:05:53.841 --> 00:05:56.061
+El prompt termina con dos frases.
+
+97
+00:05:56.101 --> 00:05:59.321
+Una: dime qué casos
+límite se me han escapado.
+
+98
+00:05:59.361 --> 00:06:04.101
+La documentación de Claude Code propone
+justo eso, pedirle que busque condiciones
+
+99
+00:06:04.141 --> 00:06:09.121
+de error, valores en el límite y entradas
+inesperadas que hayas pasado por alto.
+
+100
+00:06:09.161 --> 00:06:12.241
+La otra: no escribas la función todavía.
+
+101
+00:06:12.281 --> 00:06:17.822
+Y Ana lee los tests antes de seguir,
+porque desde ahora son la definición de
+
+102
+00:06:18.048 --> 00:06:21.221
+terminado. Un test mal escrito se
+va a cumplir al pie de la letra.
+
+103
+00:06:22.434 --> 00:06:27.071
+Ahora sí, a implementar. El prompt da el
+comando que hay que ejecutar y pone una
+
+104
+00:06:27.111 --> 00:06:32.041
+condición: los tests no se tocan, ni
+se borran ni se cambian para que pasen.
+
+105
+00:06:32.081 --> 00:06:35.571
+La guía de prompts de la plataforma
+lo recomienda para trabajos largos:
+
+106
+00:06:35.611 --> 00:06:39.891
+escribir los tests antes de empezar y
+dejar claro que quitarlos o editarlos es
+
+107
+00:06:39.931 --> 00:06:43.421
+inaceptable, porque así se esconde
+lo que falta o lo que está roto.
+
+108
+00:06:43.928 --> 00:06:46.074
+Supón que el primer intento queda así.
+
+109
+00:06:46.114 --> 00:06:49.148
+Ojo: lo hemos escrito nosotros
+para el ejemplo, no es
+
+110
+00:06:49.826 --> 00:06:54.378
+de Claude. Busca cada línea devuelta en
+el pedido y suma precio por unidades.
+
+111
+00:06:54.418 --> 00:06:58.858
+El caso normal funciona. Lo que sí
+es real es la salida de los tests,
+
+112
+00:06:58.898 --> 00:07:02.608
+porque la hemos ejecutado en la
+tienda: uno pasa y cuatro fallan.
+
+113
+00:07:03.780 --> 00:07:05.698
+Cada fallo dice algo concreto.
+
+114
+00:07:05.832 --> 00:07:08.658
+La línea que no está en el pedido
+da un error en vez de un motivo,
+
+115
+00:07:08.698 --> 00:07:11.846
+porque intenta leer el
+precio de algo que no existe.
+
+116
+00:07:11.886 --> 00:07:15.466
+Las cero unidades se aceptan
+con un reembolso de cero.
+
+117
+00:07:15.506 --> 00:07:19.238
+Las unidades de más se aceptan y
+se reembolsa más de lo que se pagó.
+
+118
+00:07:19.675 --> 00:07:23.158
+Y el pedido largo se pasa mucho del
+límite, porque por cada línea devuelta
+
+119
+00:07:23.198 --> 00:07:25.388
+recorre otra vez el pedido entero.
+
+120
+00:07:25.878 --> 00:07:30.443
+Aquí empieza la iteración. En Claude
+Code, con el comando en el prompt,
+
+121
+00:07:30.483 --> 00:07:34.418
+Claude ejecuta los tests él
+mismo, lee la salida y corrige.
+
+122
+00:07:34.458 --> 00:07:37.538
+La documentación lo llama darle
+a Claude una comprobación:
+
+123
+00:07:37.578 --> 00:07:39.873
+algo que devuelve pasa o falla.
+
+124
+00:07:39.913 --> 00:07:41.906
+Con eso, cierra el bucle solo.
+
+125
+00:07:41.946 --> 00:07:45.858
+Cambia, ejecuta, lee el fallo,
+corrige y vuelve a ejecutar,
+
+126
+00:07:45.898 --> 00:07:47.407
+sin que tú tengas que mirar.
+
+127
+00:07:47.827 --> 00:07:51.317
+Y cuando los tests los ejecutas tú, en
+otra terminal o porque ha fallado la
+
+128
+00:07:51.357 --> 00:07:54.647
+integración continua, lo que
+le das a Claude es la salida,
+
+129
+00:07:54.687 --> 00:08:00.017
+entera. No un resumen. Decir falla lo de
+las unidades obliga a Claude a adivinar.
+
+130
+00:08:00.057 --> 00:08:04.157
+La salida dice qué test falla,
+qué se esperaba y qué ha salido.
+
+131
+00:08:04.197 --> 00:08:07.207
+Eso es iterar compartiendo los
+fallos, que es lo que pide la guía.
+
+132
+00:08:07.641 --> 00:08:12.771
+Y al final, pide pruebas. El prompt
+pide el comando ejecutado y su salida.
+
+133
+00:08:12.811 --> 00:08:17.145
+La documentación avisa de que todo
+pasa, dicho sin más, dice muy poco,
+
+134
+00:08:17.185 --> 00:08:21.004
+y que leer la salida es más
+rápido que volver a ejecutarlo tú.
+
+135
+00:08:21.238 --> 00:08:24.904
+Por cierto, hemos comprobado
+que esta batería se puede pasar:
+
+136
+00:08:24.944 --> 00:08:28.691
+una solución de referencia nuestra
+pasa los dieciséis tests de la tienda.
+
+137
+00:08:29.872 --> 00:08:32.952
+Esa comprobación se puede
+exigir con más o menos fuerza.
+
+138
+00:08:32.992 --> 00:08:36.032
+La documentación las ordena
+de menos a más estricta.
+
+139
+00:08:36.072 --> 00:08:38.112
+En el prompt, como ha hecho Ana.
+
+140
+00:08:38.152 --> 00:08:43.062
+Como objetivo, con el comando goal, que
+otro modelo revisa después de cada turno.
+
+141
+00:08:43.112 --> 00:08:45.872
+O con un hook stop,
+que impone Claude Code;
+
+142
+00:08:45.912 --> 00:08:47.952
+los hooks son del vídeo cuatro.
+
+143
+00:08:47.992 --> 00:08:49.382
+La guía pide la primera.
+
+144
+00:08:54.680 --> 00:08:59.804
+Otro tipo de tropiezo: algo que funciona
+en general y falla en un caso concreto.
+
+145
+00:08:59.844 --> 00:09:04.408
+La función se puede devolver decide si un
+pedido entregado sigue dentro del plazo de
+
+146
+00:09:04.448 --> 00:09:07.692
+treinta días. Con los dos
+tests que tiene, funciona.
+
+147
+00:09:07.732 --> 00:09:11.490
+Pero un pedido que todavía no se ha
+entregado no tiene fecha de entrega.
+
+148
+00:09:12.257 --> 00:09:16.740
+Lo hemos comprobado. Sin fecha, con un
+valor nulo, la función lo rechaza diciendo
+
+149
+00:09:16.780 --> 00:09:19.132
+que han pasado más de treinta días.
+
+150
+00:09:19.172 --> 00:09:22.960
+No es verdad: no ha pasado ningún
+día, el pedido ni siquiera ha llegado.
+
+151
+00:09:23.000 --> 00:09:27.836
+Al restar, el nulo cuenta como cero, que
+para una fecha es el uno de enero de mil
+
+152
+00:09:27.876 --> 00:09:28.880
+novecientos setenta.
+
+153
+00:09:29.452 --> 00:09:34.292
+La corrección en prosa sería algo así:
+arregla lo de los pedidos sin entregar.
+
+154
+00:09:34.332 --> 00:09:36.692
+Y Claude tendría que adivinar qué quieres.
+
+155
+00:09:36.732 --> 00:09:39.468
+¿Aceptar la devolución? ¿Rechazarla?
+
+156
+00:09:39.508 --> 00:09:41.892
+¿Con qué motivo? ¿Lanzar un error?
+
+157
+00:09:41.932 --> 00:09:45.082
+Cada una de esas es una
+decisión, y no la has tomado tú.
+
+158
+00:09:46.253 --> 00:09:48.567
+La técnica es dar el caso como una ficha:
+
+159
+00:09:48.607 --> 00:09:50.682
+con esta entrada, esta salida.
+
+160
+00:09:50.752 --> 00:09:52.912
+Entrada: nulo y la fecha de hoy.
+
+161
+00:09:53.338 --> 00:09:56.254
+Lo que sale hoy: un rechazo
+con un motivo falso.
+
+162
+00:09:56.294 --> 00:10:00.672
+Lo que tiene que salir: un rechazo con
+el motivo el pedido todavía no se ha
+
+163
+00:10:00.712 --> 00:10:03.382
+entregado. Tres líneas,
+sin nada que interpretar.
+
+164
+00:10:03.923 --> 00:10:07.114
+La documentación de Claude
+Code va en la misma dirección.
+
+165
+00:10:07.154 --> 00:10:12.123
+Un prompt concreto nombra el fichero,
+describe el síntoma y dice qué significa
+
+166
+00:10:12.163 --> 00:10:16.124
+arreglado, y eso suele ahorrar
+una ronda de correcciones.
+
+167
+00:10:16.164 --> 00:10:19.989
+Su ejemplo para un fallo es escribir
+un test que lo reproduzca y que falle,
+
+168
+00:10:20.029 --> 00:10:24.573
+y después arreglarlo. Ana ya lo tiene:
+el caso está en el fichero de tests sin
+
+169
+00:10:24.613 --> 00:10:28.626
+entrega, y hoy falla con el
+motivo exacto que dice la ficha.
+
+170
+00:10:29.025 --> 00:10:34.025
+El prompt añade un límite: los dos tests
+que ya había tienen que seguir pasando.
+
+171
+00:10:34.065 --> 00:10:37.949
+Lo más habitual al arreglar un caso
+límite es romper el caso normal.
+
+172
+00:10:37.989 --> 00:10:41.655
+Con los tests nuevos y los viejos en el
+mismo comando, Claude ve las dos cosas a
+
+173
+00:10:41.695 --> 00:10:42.595
+la vez.
+
+174
+00:10:42.945 --> 00:10:46.045
+¿Y en qué se diferencia de
+los ejemplos del capítulo dos?
+
+175
+00:10:46.085 --> 00:10:49.855
+Los ejemplos fijan una transformación
+para todas las entradas:
+
+176
+00:10:49.895 --> 00:10:51.795
+cómo se escribe cualquier importe.
+
+177
+00:10:51.932 --> 00:10:56.405
+El caso límite fija el comportamiento
+en un punto que nadie había pensado.
+
+178
+00:10:56.445 --> 00:11:00.935
+Las dos técnicas comparten la forma: una
+entrada concreta y la salida exacta que
+
+179
+00:11:00.975 --> 00:11:02.035
+esperas.
+
+180
+00:11:07.327 --> 00:11:09.597
+La siguiente tarea es de otro tipo.
+
+181
+00:11:09.637 --> 00:11:13.697
+Ana tiene que sacar el IVA desglosado en
+el ticket, y en el equipo nadie conoce
+
+182
+00:11:13.737 --> 00:11:17.477
+bien ese terreno. La tienda ya tiene
+tarifas de envío propias para Canarias,
+
+183
+00:11:17.517 --> 00:11:20.957
+Ceuta y Melilla, y nadie sabe
+si eso afecta también al ticket.
+
+184
+00:11:20.997 --> 00:11:24.947
+Aquí los ejemplos no sirven: Ana
+no sabe todavía qué salida quiere.
+
+185
+00:11:25.883 --> 00:11:29.543
+Si le pide a Claude que lo implemente
+sin más, Claude decidirá por ella.
+
+186
+00:11:29.583 --> 00:11:33.003
+Si los precios llevan el impuesto
+dentro, dónde se redondea,
+
+187
+00:11:33.043 --> 00:11:38.043
+qué pasa con el envío. Cada decisión será
+razonable, y ninguna la habrá tomado el
+
+188
+00:11:38.232 --> 00:11:40.983
+equipo. Aparecerán más tarde, en una
+revisión de código o en la queja de un
+
+189
+00:11:41.023 --> 00:11:41.923
+cliente.
+
+190
+00:11:42.340 --> 00:11:45.173
+La técnica es pedirle a
+Claude que te entreviste.
+
+191
+00:11:45.213 --> 00:11:47.900
+La documentación de Claude
+Code la recoge con este nombre:
+
+192
+00:11:47.940 --> 00:11:50.523
+haz una lluvia de ideas
+con Claude primero.
+
+193
+00:11:50.563 --> 00:11:52.580
+Y propone un prompt casi igual al de Ana:
+
+194
+00:11:52.620 --> 00:11:55.479
+entrevístame hasta que puedas
+escribir la especificación,
+
+195
+00:11:55.519 --> 00:11:58.740
+y después escríbela en spec punto eme de.
+
+196
+00:11:58.780 --> 00:12:01.382
+Ana añade una frase: no toques el código.
+
+197
+00:12:02.141 --> 00:12:05.692
+Lo que se espera, según la documentación,
+es que Claude vuelva con preguntas de
+
+198
+00:12:05.732 --> 00:12:08.852
+opción múltiple sobre lo que no has
+decidido, y que siga preguntando hasta que
+
+199
+00:12:08.892 --> 00:12:11.772
+las respuestas formen una especificación.
+
+200
+00:12:11.812 --> 00:12:14.332
+En el caso de Ana, preguntas como estas.
+
+201
+00:12:14.372 --> 00:12:17.472
+¿Los precios del catálogo
+llevan ya el impuesto incluido?
+
+202
+00:12:17.512 --> 00:12:20.512
+¿Se redondea en cada línea
+o una vez sobre el total?
+
+203
+00:12:20.552 --> 00:12:22.432
+¿El envío entra en el desglose?
+
+204
+00:12:22.472 --> 00:12:24.932
+¿Es igual en Canarias, Ceuta y Melilla?
+
+205
+00:12:24.972 --> 00:12:27.342
+Son un ejemplo nuestro: las
+de verdad las escribe Claude.
+
+206
+00:12:27.919 --> 00:12:31.659
+Fíjate en la segunda. La norma de
+importes de la tienda ya lo dice:
+
+207
+00:12:31.699 --> 00:12:36.659
+el impuesto se calcula al final, sobre
+el total, y se redondea una sola vez.
+
+208
+00:12:36.699 --> 00:12:40.389
+Si Claude la ha leído, puede proponerlo
+como opción, y a Ana solo le queda
+
+209
+00:12:40.429 --> 00:12:44.649
+confirmarlo. Las otras tres no
+están escritas en ninguna parte.
+
+210
+00:12:44.689 --> 00:12:45.589
+Por eso hacía falta preguntar.
+
+211
+00:12:46.190 --> 00:12:50.883
+Y hay dos que Ana no sabe contestar:
+el envío y los territorios.
+
+212
+00:12:50.923 --> 00:12:53.023
+La entrevista también sirve para eso.
+
+213
+00:12:53.063 --> 00:12:56.503
+Lo que no se sabe queda escrito como
+pregunta abierta, en vez de decidirse en
+
+214
+00:12:56.543 --> 00:13:00.019
+silencio dentro del código. En
+este vídeo no las contestamos:
+
+215
+00:13:00.059 --> 00:13:02.953
+son para quien lleva los impuestos
+en la tienda, no para Claude.
+
+216
+00:13:03.383 --> 00:13:06.223
+El resultado es spec punto eme de.
+
+217
+00:13:06.263 --> 00:13:10.823
+Qué se quiere, qué se ha decidido,
+qué estaba ya en el repositorio,
+
+218
+00:13:10.863 --> 00:13:15.263
+las preguntas abiertas, qué queda
+fuera y qué significa terminado.
+
+219
+00:13:15.303 --> 00:13:18.527
+El nuestro lo hemos escrito
+nosotros para enseñar la forma.
+
+220
+00:13:18.567 --> 00:13:23.223
+El paso siguiente, según la documentación,
+es empezar una sesión nueva que construya
+
+221
+00:13:23.263 --> 00:13:27.768
+a partir de ese fichero, con el contexto
+limpio y una definición de terminado por
+
+222
+00:13:27.808 --> 00:13:28.708
+escrito.
+
+223
+00:13:29.645 --> 00:13:32.743
+En Claude Code, las preguntas
+llegan con una herramienta,
+
+224
+00:13:32.783 --> 00:13:36.893
+ask user question. Cada llamada
+trae de una a cuatro preguntas,
+
+225
+00:13:36.933 --> 00:13:41.055
+y cada pregunta, de dos a cuatro
+opciones y una cabecera corta,
+
+226
+00:13:41.095 --> 00:13:42.855
+de doce caracteres como mucho.
+
+227
+00:13:42.895 --> 00:13:46.525
+Se contesta eligiendo una opción,
+o escribiendo tu propio texto.
+
+228
+00:13:46.963 --> 00:13:50.523
+Lo mismo se puede hacer desde
+un programa, con el Agent SDK.
+
+229
+00:13:50.563 --> 00:13:55.110
+La pregunta llega a la función can use
+tool, con el nombre de herramienta ask
+
+230
+00:13:55.150 --> 00:14:00.261
+user question. Tu programa la enseña,
+recoge la respuesta y devuelve permission
+
+231
+00:14:00.301 --> 00:14:02.643
+result allow con updated input.
+
+232
+00:14:02.683 --> 00:14:05.723
+Dentro van las preguntas tal
+como llegaron, en questions,
+
+233
+00:14:05.763 --> 00:14:09.149
+y las respuestas, en answers:
+para el texto de cada pregunta,
+
+234
+00:14:09.189 --> 00:14:11.053
+el label de la opción elegida.
+
+235
+00:14:11.453 --> 00:14:15.133
+En nuestra demo, las respuestas de
+Ana están preparadas de antemano.
+
+236
+00:14:15.173 --> 00:14:18.608
+Como las preguntas las escribe
+Claude, no sabemos su texto exacto.
+
+237
+00:14:18.648 --> 00:14:22.537
+Cada respuesta se empareja por palabras
+clave, y si ninguna opción encaja,
+
+238
+00:14:22.577 --> 00:14:25.827
+Ana contesta con texto libre, que
+la documentación también admite.
+
+239
+00:14:25.867 --> 00:14:29.859
+Así es como le llega a Claude un no
+lo sé, apúntalo como pregunta abierta.
+
+240
+00:14:29.899 --> 00:14:31.788
+Esta parte no se ha
+ejecutado contra Claude:
+
+241
+00:14:31.828 --> 00:14:34.573
+solo hemos probado en local cómo
+se construyen las respuestas.
+
+242
+00:14:35.058 --> 00:14:37.098
+Dos detalles que hacen tropezar.
+
+243
+00:14:37.138 --> 00:14:41.968
+Si restringes la lista de herramientas,
+tienes que incluir ask user question,
+
+244
+00:14:42.008 --> 00:14:43.918
+o Claude no podrá preguntar.
+
+245
+00:14:43.958 --> 00:14:48.008
+Y hoy esa herramienta no está disponible
+en los subagentes que se lanzan con la
+
+246
+00:14:48.048 --> 00:14:52.108
+herramienta Agent. Además, la
+documentación del SDK dice que estas
+
+247
+00:14:52.148 --> 00:14:56.858
+preguntas son especialmente frecuentes en
+el modo plan, que es justo lo que vimos en
+
+248
+00:14:56.898 --> 00:14:57.798
+el vídeo trece.
+
+249
+00:15:02.633 --> 00:15:06.273
+Queda la última decisión, que no
+va de cómo describir un problema,
+
+250
+00:15:06.313 --> 00:15:10.083
+sino de cómo mandarlo. Ana
+tiene cinco cosas pendientes.
+
+251
+00:15:10.123 --> 00:15:12.093
+El formato negativo de los importes.
+
+252
+00:15:12.133 --> 00:15:14.203
+La línea de reembolso en el ticket.
+
+253
+00:15:14.243 --> 00:15:18.578
+El total del reembolso. Una errata
+en el nombre de un test del carrito.
+
+254
+00:15:18.618 --> 00:15:22.253
+Y la tarifa de Melilla mal copiada:
+pone mil doscientos nueve céntimos,
+
+255
+00:15:22.293 --> 00:15:25.163
+y es mil doscientos
+noventa, la misma que Ceuta.
+
+256
+00:15:26.276 --> 00:15:29.814
+El criterio es una pregunta: ¿los
+arreglos se afectan entre sí?
+
+257
+00:15:29.854 --> 00:15:33.483
+Los tres primeros, sí. La línea
+de reembolso usa el formato.
+
+258
+00:15:33.523 --> 00:15:36.743
+El total usa el formato y
+el importe del reembolso.
+
+259
+00:15:36.783 --> 00:15:41.265
+Si arreglas el formato en un mensaje, la
+línea en otro y el total en un tercero,
+
+260
+00:15:41.305 --> 00:15:44.727
+cada mensaje puede deshacer o
+contradecir lo que decidió el anterior,
+
+261
+00:15:44.767 --> 00:15:46.433
+y Claude nunca ve el conjunto.
+
+262
+00:15:46.919 --> 00:15:49.859
+Así que van juntos, en un
+solo mensaje detallado.
+
+263
+00:15:49.899 --> 00:15:52.459
+Los tres cambios. Los
+ejemplos del formato.
+
+264
+00:15:52.499 --> 00:15:54.462
+La línea exacta que se espera.
+
+265
+00:15:54.502 --> 00:15:57.429
+El límite de cuarenta caracteres
+que pone la norma del ticket.
+
+266
+00:15:57.469 --> 00:15:59.779
+Y el comando para
+comprobarlo todo al final.
+
+267
+00:15:59.819 --> 00:16:04.699
+Un mensaje, un cambio coherente y una sola
+ejecución de los tests que lo verifica
+
+268
+00:16:04.739 --> 00:16:04.959
+entero.
+
+269
+00:16:04.979 --> 00:16:08.359
+Los otros dos no tienen nada que
+ver ni entre ellos ni con el ticket.
+
+270
+00:16:08.399 --> 00:16:10.699
+La errata es una palabra
+en el nombre de un test.
+
+271
+00:16:10.739 --> 00:16:15.339
+La tarifa es un número en el fichero de
+tarifas, más un test para que no vuelva.
+
+272
+00:16:15.379 --> 00:16:19.045
+Cada uno va en su propio mensaje:
+pequeño, fácil de revisar,
+
+273
+00:16:19.085 --> 00:16:21.512
+y si uno sale mal, no arrastra al otro.
+
+274
+00:16:21.552 --> 00:16:24.629
+Además, el flujo de trabajo de la
+tienda ya pide una rama por cambio.
+
+275
+00:16:25.406 --> 00:16:30.286
+Si los metes en el mensaje del ticket,
+el cambio mezcla cosas que no van juntas,
+
+276
+00:16:30.326 --> 00:16:34.266
+la revisión cuesta más, y un fallo en la
+tarifa se puede esconder entre los cambios
+
+277
+00:16:34.306 --> 00:16:38.826
+del ticket. Y si partes los tres que se
+afectan, tienes el problema contrario.
+
+278
+00:16:38.866 --> 00:16:41.586
+La regla corta: lo que interactúa, junto;
+
+279
+00:16:41.626 --> 00:16:43.536
+lo que es independiente, de uno en uno.
+
+280
+00:16:44.894 --> 00:16:48.516
+A noviembre de dos mil veintiséis, la
+documentación de Claude Code no trata esta
+
+281
+00:16:48.556 --> 00:16:51.866
+decisión: es un criterio de
+la guía de la certificación.
+
+282
+00:16:51.906 --> 00:16:53.836
+Lo más parecido que dice es esto.
+
+283
+00:16:53.876 --> 00:16:57.206
+Si has corregido lo mismo dos veces
+y sigue mal, no hagas una tercera
+
+284
+00:16:57.246 --> 00:17:02.096
+corrección. Empieza de cero con el comando
+clear y escribe un solo prompt nuevo que
+
+285
+00:17:02.136 --> 00:17:03.516
+recoja lo que has aprendido.
+
+286
+00:17:08.834 --> 00:17:12.854
+Cuatro ideas para llevarte. Si una
+descripción da resultados distintos,
+
+287
+00:17:12.894 --> 00:17:15.414
+enseña dos o tres pares
+de entrada y salida.
+
+288
+00:17:15.611 --> 00:17:18.794
+Antes de implementar, escribe
+los tests del comportamiento,
+
+289
+00:17:18.834 --> 00:17:22.784
+de los casos límite y del rendimiento, e
+itera con los fallos reales sin tocar los
+
+290
+00:17:22.824 --> 00:17:23.724
+tests. En
+
+291
+00:17:24.016 --> 00:17:27.424
+un terreno que no conoces, pide una
+entrevista y deja las decisiones en un
+
+292
+00:17:27.464 --> 00:17:29.794
+fichero. Y lo que
+interactúa va en un mensaje;
+
+293
+00:17:29.834 --> 00:17:32.054
+lo independiente, de uno en uno.
+
+294
+00:17:33.214 --> 00:17:35.664
+Tres preguntas para
+comprobar que lo tienes.
+
+295
+00:17:35.704 --> 00:17:39.584
+Una: pides ordenar los pedidos por
+urgencia, y cada vez sale un orden
+
+296
+00:17:39.624 --> 00:17:42.024
+distinto; ¿qué le das a Claude?
+
+297
+00:17:42.064 --> 00:17:46.504
+Dos: Claude dice que todos los tests
+pasan, pero no has visto la salida;
+
+298
+00:17:46.544 --> 00:17:51.624
+¿qué le pides? Tres: tienes que arreglar
+un redondeo del carrito y cambiar el texto
+
+299
+00:17:51.664 --> 00:17:53.749
+de un botón; ¿un mensaje o dos?
+
+300
+00:17:54.099 --> 00:17:58.299
+La práctica. Coge una función
+tuya que tenga algo ambiguo.
+
+301
+00:17:58.339 --> 00:18:03.539
+Escribe tres pares de entrada y salida y
+conviértelos en tests antes de pedir nada.
+
+302
+00:18:03.579 --> 00:18:07.252
+Después pide a Claude que la implemente
+hasta que pasen, sin tocarlos,
+
+303
+00:18:07.292 --> 00:18:09.739
+y que te enseñe el comando y la salida.
+
+304
+00:18:09.779 --> 00:18:12.968
+Y si algo queda sin decidir,
+pídele primero que te entreviste.
+
+305
+00:18:13.873 --> 00:18:16.853
+En el siguiente vídeo, Claude
+Code sin nadie delante:
+
+306
+00:18:16.893 --> 00:18:20.878
+lo llevamos a la integración continua,
+donde las comprobaciones de hoy tienen que
+
+307
+00:18:20.918 --> 00:18:22.408
+funcionar sin que nadie mire.

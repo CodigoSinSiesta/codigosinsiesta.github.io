@@ -143,7 +143,7 @@ const tieneContrato =
       {
         ruta.etapas?.length && (
           <div class="ruta-bloque">
-            <h2>De lo mínimo a tu propio harness</h2>
+            <h2>{ruta.etapasTitulo ?? 'De lo mínimo a tu propio harness'}</h2>
             <ol class="etapas">
               {ruta.etapas.map((e, i) => (
                 <li class="etapa">

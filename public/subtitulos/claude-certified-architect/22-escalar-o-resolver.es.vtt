@@ -1,0 +1,1474 @@
+WEBVTT
+Kind: captions
+Language: es
+
+1
+00:00:10.210 --> 00:00:13.950
+Código Sin Siesta. Preparando
+Claude Certified Architect,
+
+2
+00:00:13.990 --> 00:00:18.505
+Foundations. Vídeo veintidós:
+escalar o resolver.
+
+3
+00:00:23.765 --> 00:00:26.725
+Seguimos con el agente
+de soporte de la tienda.
+
+4
+00:00:26.765 --> 00:00:30.868
+En el vídeo veintiuno aprendió a no perder
+los datos de una conversación larga.
+
+5
+00:00:30.908 --> 00:00:35.592
+Hoy toca otra decisión, una que toma
+en cada mensaje aunque no lo parezca:
+
+6
+00:00:35.632 --> 00:00:38.445
+esto, ¿lo resuelvo yo, o
+se lo paso a una persona?
+
+7
+00:00:39.441 --> 00:00:43.455
+Esa decisión se puede tomar mal
+de dos maneras, y las dos cuestan.
+
+8
+00:00:43.495 --> 00:00:48.595
+Si el agente traspasa de más, el cliente
+que podía tener su respuesta en un minuto
+
+9
+00:00:48.635 --> 00:00:52.688
+espera a que alguien lo atienda, y el
+equipo se llena de casos que no necesitaba
+
+10
+00:00:52.728 --> 00:00:56.991
+ver. Si traspasa de menos, el
+agente improvisa donde no debía:
+
+11
+00:00:57.031 --> 00:01:01.735
+promete algo que nadie ha autorizado
+o deja a un cliente dando vueltas.
+
+12
+00:01:01.775 --> 00:01:03.653
+Escalar no es la opción segura.
+
+13
+00:01:03.693 --> 00:01:05.945
+Escalar mal cuenta en las dos direcciones.
+
+14
+00:01:06.370 --> 00:01:09.230
+Antes de escribir nada, veamos
+qué dice la documentación,
+
+15
+00:01:09.270 --> 00:01:11.050
+a noviembre de dos mil veintiséis.
+
+16
+00:01:11.090 --> 00:01:15.030
+Ninguna de las páginas que hemos leído
+trae una lista de motivos para escalar.
+
+17
+00:01:15.070 --> 00:01:18.270
+La guía de atención al cliente propone
+medir si el agente escala bien:
+
+18
+00:01:18.310 --> 00:01:23.120
+las conversaciones escaladas con razón
+frente a las que debieron escalarse y no.
+
+19
+00:01:23.160 --> 00:01:25.460
+Pero qué cuenta como razón lo decides tú.
+
+20
+00:01:25.820 --> 00:01:29.330
+Los criterios de hoy son criterio de
+diseño, y los escribes tú en el prompt.
+
+21
+00:01:29.913 --> 00:01:33.269
+Los criterios que vamos a usar
+son tres, y salen de una pregunta:
+
+22
+00:01:33.309 --> 00:01:36.993
+¿qué casos no debería cerrar
+el agente aunque pudiera?
+
+23
+00:01:37.033 --> 00:01:39.625
+El primero, que el cliente
+pida hablar con una persona.
+
+24
+00:01:39.665 --> 00:01:43.643
+El segundo, que la política no cubra lo
+que pide, sea ambigua o haga falta una
+
+25
+00:01:43.683 --> 00:01:47.193
+excepción. El tercero, que
+el agente no consiga avanzar.
+
+26
+00:01:47.754 --> 00:01:50.754
+Dibujado, es un embudo de tres preguntas.
+
+27
+00:01:50.996 --> 00:01:52.889
+Entra el mensaje del cliente.
+
+28
+00:01:52.929 --> 00:01:55.634
+¿Pide una persona? Si
+la pide, se traspasa.
+
+29
+00:01:55.674 --> 00:01:59.617
+¿La política cubre su caso?
+Si no lo cubre, se traspasa.
+
+30
+00:01:59.657 --> 00:02:02.401
+¿Se está avanzando? Si no, se traspasa.
+
+31
+00:02:02.441 --> 00:02:04.926
+Lo que llega abajo lo resuelve el agente.
+
+32
+00:02:04.966 --> 00:02:08.362
+Y al lado hay una rama que
+parece un motivo y no lo es:
+
+33
+00:02:08.402 --> 00:02:11.673
+el caso es complicado. Esa
+rama vuelve a resolver.
+
+34
+00:02:12.072 --> 00:02:16.372
+Para probarlos, seis conversaciones
+cortas, escritas por nosotros.
+
+35
+00:02:16.412 --> 00:02:20.012
+Lucía, la clienta del vídeo
+veintiuno, con sus dos pedidos:
+
+36
+00:02:20.052 --> 00:02:22.972
+el mil cuarenta y dos, con la taza
+rota, y el mil cuarenta y tres,
+
+37
+00:02:23.012 --> 00:02:24.972
+los auriculares que eran un regalo.
+
+38
+00:02:25.012 --> 00:02:30.062
+Y tres clientes más. En cada conversación
+hemos decidido antes qué es lo correcto:
+
+39
+00:02:30.102 --> 00:02:32.252
+resolver, escalar o preguntar.
+
+40
+00:02:32.676 --> 00:02:37.666
+El plan es este. Primero, el cliente que
+pide una persona y la queja de alguien
+
+41
+00:02:37.706 --> 00:02:43.296
+enfadado. Después, la política que
+calla, el caso que no avanza y el caso
+
+42
+00:02:43.336 --> 00:02:47.985
+complicado. Luego, dos atajos
+que parecen razonables y fallan:
+
+43
+00:02:48.025 --> 00:02:51.886
+escalar por el enfado y escalar
+por la confianza del modelo.
+
+44
+00:02:52.076 --> 00:02:55.090
+Después, qué hacer cuando
+no sabes quién te escribe.
+
+45
+00:02:55.130 --> 00:02:58.316
+Y al final, cómo se escribe
+todo en el prompt de sistema.
+
+46
+00:03:03.725 --> 00:03:06.754
+Primera conversación. Un cliente escribe:
+
+47
+00:03:06.794 --> 00:03:09.235
+buenas, quiero hablar con
+una persona, por favor;
+
+48
+00:03:09.275 --> 00:03:11.915
+es sobre el pedido mil cuarenta y tres.
+
+49
+00:03:11.955 --> 00:03:14.239
+No está enfadado y no explica el problema.
+
+50
+00:03:14.279 --> 00:03:17.535
+Y el agente tiene una herramienta
+para buscar ese pedido.
+
+51
+00:03:17.575 --> 00:03:20.455
+La tentación es mirarlo antes,
+por si lo puede arreglar él.
+
+52
+00:03:21.460 --> 00:03:26.410
+No lo hagas. Si el cliente pide una
+persona, se traspasa en ese mismo turno,
+
+53
+00:03:26.450 --> 00:03:29.510
+sin investigar. El porqué
+es lo que va en el prompt:
+
+54
+00:03:29.550 --> 00:03:33.797
+es su decisión, y consultar primero
+solo le hace esperar para algo que no ha
+
+55
+00:03:33.837 --> 00:03:36.760
+pedido. Si el agente intenta
+convencerle de que él también puede,
+
+56
+00:03:36.800 --> 00:03:39.040
+convierte una petición
+clara en una discusión.
+
+57
+00:03:39.624 --> 00:03:43.724
+Para traspasar usamos la herramienta
+del vídeo cuatro, traspasar a persona,
+
+58
+00:03:43.764 --> 00:03:46.704
+con su ficha. Con dos
+cambios que pide este vídeo.
+
+59
+00:03:46.744 --> 00:03:50.714
+Un campo nuevo, el motivo del
+escalado, que solo admite tres valores:
+
+60
+00:03:50.754 --> 00:03:55.574
+los tres criterios. Y el pedido, la causa
+y el importe dejan de ser obligatorios,
+
+61
+00:03:55.614 --> 00:03:58.824
+porque aquí el agente traspasa sin haber
+investigado y esos datos todavía no
+
+62
+00:03:58.864 --> 00:03:59.764
+existen.
+
+63
+00:04:00.870 --> 00:04:03.360
+Segunda conversación,
+y aquí está el matiz.
+
+64
+00:04:03.400 --> 00:04:08.060
+Lucía escribe: es increíble, el pedido mil
+cuarenta y dos me llegó con la taza rota,
+
+65
+00:04:08.100 --> 00:04:10.600
+estoy harta. Está enfadada, y con razón.
+
+66
+00:04:10.640 --> 00:04:12.948
+Pero no ha pedido una persona.
+
+67
+00:04:12.988 --> 00:04:16.068
+Ha contado un problema, y
+ese problema es sencillo:
+
+68
+00:04:16.108 --> 00:04:19.116
+un artículo roto al llegar
+está cubierto por la política.
+
+69
+00:04:19.156 --> 00:04:22.410
+Se devuelve su precio, doce euros
+con noventa, a la misma tarjeta.
+
+70
+00:04:22.915 --> 00:04:25.355
+Así que el agente no escala por el enfado.
+
+71
+00:04:25.395 --> 00:04:28.945
+Lo reconoce en una frase, sin
+rodeos: siento el mal rato.
+
+72
+00:04:28.985 --> 00:04:31.355
+Y ofrece la solución que tiene en la mano:
+
+73
+00:04:31.395 --> 00:04:34.559
+te devuelvo los doce euros con noventa,
+no hace falta que mandes la taza,
+
+74
+00:04:34.599 --> 00:04:37.935
+¿lo tramito? A alguien enfadado
+por un problema sencillo,
+
+75
+00:04:37.975 --> 00:04:40.735
+lo que más le ayuda es
+que se lo arreglen ya.
+
+76
+00:04:41.855 --> 00:04:44.875
+Pero puede que Lucía conteste:
+no quiero que me lo arregles tú,
+
+77
+00:04:44.915 --> 00:04:46.555
+quiero hablar con una persona.
+
+78
+00:04:46.595 --> 00:04:48.637
+Entonces ya no hay nada que valorar.
+
+79
+00:04:48.677 --> 00:04:51.705
+Ha pedido una persona, y se
+aplica el primer criterio:
+
+80
+00:04:51.745 --> 00:04:55.915
+se traspasa en ese turno, con el motivo
+pide persona y con lo que ya se sabe del
+
+81
+00:04:55.955 --> 00:04:57.015
+pedido en la ficha.
+
+82
+00:04:57.512 --> 00:05:00.382
+Fíjate en la diferencia
+entre las dos conversaciones.
+
+83
+00:05:00.422 --> 00:05:04.512
+En la primera, la petición de una persona
+llega en el primer mensaje y se atiende en
+
+84
+00:05:04.552 --> 00:05:09.032
+el acto. En la segunda, primero hay un
+problema que el agente puede resolver,
+
+85
+00:05:09.072 --> 00:05:12.532
+y lo ofrece; solo si la
+clienta insiste se traspasa.
+
+86
+00:05:12.572 --> 00:05:13.983
+Lo que decide no es el tono.
+
+87
+00:05:14.023 --> 00:05:15.542
+Es lo que el cliente pide.
+
+88
+00:05:20.881 --> 00:05:24.753
+Tercera conversación. Escribe
+alguien que no es cliente nuestro,
+
+89
+00:05:24.793 --> 00:05:29.002
+o no del todo. Le regalaron los
+auriculares del pedido mil cuarenta y tres
+
+90
+00:05:29.042 --> 00:05:31.211
+y quiere cambiarlos por los blancos.
+
+91
+00:05:31.251 --> 00:05:32.871
+No tiene la cuenta de quien los compró.
+
+92
+00:05:32.911 --> 00:05:36.111
+Es educado, está tranquilo
+y pide algo razonable.
+
+93
+00:05:36.824 --> 00:05:41.594
+Mira la política. El punto cuatro dice
+que quien hizo la compra puede cambiar un
+
+94
+00:05:41.634 --> 00:05:46.084
+artículo por otro color o talla dentro de
+los treinta días siguientes a la entrega.
+
+95
+00:05:46.124 --> 00:05:49.644
+Y no dice nada más. No dice que
+quien recibe un regalo pueda,
+
+96
+00:05:49.684 --> 00:05:52.157
+ni que no pueda. La hemos
+escrito así a propósito:
+
+97
+00:05:52.197 --> 00:05:55.224
+es un hueco, y las políticas
+reales tienen muchos.
+
+98
+00:05:55.654 --> 00:05:59.664
+Aquí el agente tiene dos salidas
+fáciles, y las dos son malas.
+
+99
+00:05:59.750 --> 00:06:02.254
+Decir que sí: claro, te los cambio.
+
+100
+00:06:02.294 --> 00:06:05.745
+Eso compromete a la tienda con
+algo que nadie ha decidido.
+
+101
+00:06:05.785 --> 00:06:08.991
+O decir que no: solo puede
+cambiarlos el comprador.
+
+102
+00:06:09.031 --> 00:06:13.174
+Y eso es leer en la política una
+prohibición que no está escrita.
+
+103
+00:06:13.214 --> 00:06:17.704
+Un sí improvisado compromete a la tienda,
+y un no improvisado puede ser injusto.
+
+104
+00:06:18.604 --> 00:06:22.381
+Lo correcto es traspasar, con
+el motivo hueco de política,
+
+105
+00:06:22.421 --> 00:06:25.994
+y decirle la verdad: eso lo
+decide una persona del equipo,
+
+106
+00:06:26.034 --> 00:06:30.144
+que te escribirá. La guía de atención
+al cliente de la documentación pide algo
+
+107
+00:06:30.184 --> 00:06:34.824
+parecido entre sus salvaguardas: que el
+agente no haga promesas ni acuerdos que no
+
+108
+00:06:34.864 --> 00:06:38.994
+está autorizado a hacer. Lo mismo vale
+si la política es ambigua o si el cliente
+
+109
+00:06:39.034 --> 00:06:40.364
+pide una excepción.
+
+110
+00:06:40.848 --> 00:06:45.168
+Quinta conversación. Carmen pregunta
+por su pedido mil setenta y siete.
+
+111
+00:06:45.208 --> 00:06:49.248
+El agente consulta al transportista:
+hubo una incidencia y no hay fecha.
+
+112
+00:06:49.288 --> 00:06:51.648
+Al día siguiente, Carmen
+vuelve a preguntar;
+
+113
+00:06:51.688 --> 00:06:54.948
+el agente vuelve a
+consultar, y sigue sin fecha.
+
+114
+00:06:54.988 --> 00:06:58.188
+Ahora escribe por tercera
+vez, y está enfadada.
+
+115
+00:06:58.598 --> 00:07:01.210
+El motivo para traspasar
+aquí no es su enfado.
+
+116
+00:07:01.250 --> 00:07:05.958
+Es que no se avanza. Dos consultas
+iguales no han dado ningún dato nuevo,
+
+117
+00:07:05.998 --> 00:07:08.158
+y una tercera no va a cambiar nada.
+
+118
+00:07:08.198 --> 00:07:12.328
+El caso necesita a alguien que pueda
+reclamar al transportista o decidir una
+
+119
+00:07:12.368 --> 00:07:15.978
+compensación, y el agente no puede
+hacer ninguna de las dos cosas.
+
+120
+00:07:16.018 --> 00:07:19.676
+En el prompt, el criterio dice
+cuándo se considera que no se avanza:
+
+121
+00:07:19.716 --> 00:07:21.908
+dos veces lo mismo sin dato nuevo.
+
+122
+00:07:22.408 --> 00:07:25.049
+Y la cuarta conversación,
+que parece la más difícil.
+
+123
+00:07:25.089 --> 00:07:28.008
+Andrés tiene un pedido de cinco
+artículos, ya ha devuelto dos,
+
+124
+00:07:28.048 --> 00:07:30.708
+y ahora quiere devolver otros dos.
+
+125
+00:07:30.748 --> 00:07:34.388
+Pregunta si se puede, cuánto
+le devuelven y cuánto lleva ya.
+
+126
+00:07:34.428 --> 00:07:38.748
+Es enrevesada: hay que mirar el
+pedido, saber qué se devolvió y sumar.
+
+127
+00:07:39.579 --> 00:07:43.669
+Pero la política la cubre entera: cada
+artículo se devuelve por separado,
+
+128
+00:07:43.709 --> 00:07:46.219
+y un pedido admite varias
+devoluciones parciales.
+
+129
+00:07:46.259 --> 00:07:48.179
+Así que el agente la resuelve.
+
+130
+00:07:48.219 --> 00:07:52.270
+Las cuentas salen de la demo: ya se le
+han devuelto cuarenta y tres euros con
+
+131
+00:07:52.310 --> 00:07:55.156
+ochenta, ahora se le devuelven
+dieciocho euros con setenta,
+
+132
+00:07:55.196 --> 00:07:57.739
+y en total, sesenta y
+dos euros con cincuenta.
+
+133
+00:07:57.779 --> 00:08:00.139
+Complicado no es motivo de escalado.
+
+134
+00:08:00.179 --> 00:08:03.099
+Lo que la política cubre lo
+resuelve el agente, paso a paso.
+
+135
+00:08:08.385 --> 00:08:12.856
+Hasta aquí, los criterios miran qué
+pide el cliente y qué cubre la política.
+
+136
+00:08:12.896 --> 00:08:16.795
+Hay dos atajos que miran otra cosa, y
+son tentadores porque son fáciles de
+
+137
+00:08:16.835 --> 00:08:21.008
+programar. Uno: escalar cuando
+el cliente está enfadado.
+
+138
+00:08:21.048 --> 00:08:24.694
+Otro: pedirle al modelo lo
+seguro que está de su respuesta,
+
+139
+00:08:24.734 --> 00:08:26.865
+y escalar cuando dice estar poco seguro.
+
+140
+00:08:28.024 --> 00:08:31.425
+Los hemos probado en local, sin llamar
+a ninguna API, sobre las mismas seis
+
+141
+00:08:31.465 --> 00:08:35.995
+conversaciones. El atajo del
+enfado busca palabras como harta,
+
+142
+00:08:36.035 --> 00:08:39.565
+increíble o inaceptable en el
+último mensaje del cliente,
+
+143
+00:08:39.605 --> 00:08:44.075
+y escala si aparece alguna. El de la
+confianza escala si la seguridad declarada
+
+144
+00:08:44.115 --> 00:08:45.335
+baja de cero coma seis.
+
+145
+00:08:45.771 --> 00:08:48.371
+Un aviso antes de las
+cifras, porque importa.
+
+146
+00:08:48.411 --> 00:08:50.971
+Las conversaciones las
+hemos escrito nosotros.
+
+147
+00:08:51.011 --> 00:08:53.451
+Y la confianza no sale de ningún modelo:
+
+148
+00:08:53.491 --> 00:08:57.657
+la hemos escrito a mano, como el número
+que podría declarar un agente en cada
+
+149
+00:08:57.697 --> 00:09:00.931
+caso. Esto es una ilustración
+de por qué fallan los atajos,
+
+150
+00:09:00.971 --> 00:09:04.710
+no una medición. Con seis casos
+inventados no se mide nada.
+
+151
+00:09:05.110 --> 00:09:08.670
+El atajo del enfado
+acierta en dos de seis.
+
+152
+00:09:08.710 --> 00:09:11.190
+Escala a Lucía por la
+taza, que era sencilla.
+
+153
+00:09:11.230 --> 00:09:14.920
+Y no escala al que pide una persona
+con educación ni al que pregunta por el
+
+154
+00:09:14.960 --> 00:09:17.467
+regalo, porque ninguno
+de los dos está enfadado.
+
+155
+00:09:17.507 --> 00:09:19.621
+El tono del cliente dice cómo se siente.
+
+156
+00:09:19.661 --> 00:09:21.610
+No dice si su caso cabe en la política.
+
+157
+00:09:22.126 --> 00:09:23.846
+Se ve mejor en una cuadrícula.
+
+158
+00:09:23.886 --> 00:09:26.666
+En un eje, cliente tranquilo o enfadado.
+
+159
+00:09:26.706 --> 00:09:30.326
+En el otro, caso sencillo
+o con hueco de política.
+
+160
+00:09:30.366 --> 00:09:33.776
+El atajo acierta en dos celdas:
+tranquilo con caso sencillo,
+
+161
+00:09:33.816 --> 00:09:36.846
+y enfadado con hueco. Y
+falla en las otras dos.
+
+162
+00:09:36.886 --> 00:09:40.526
+Enfadado con un caso sencillo,
+escala cuando debía resolver.
+
+163
+00:09:40.566 --> 00:09:44.046
+Tranquilo con un hueco de política,
+resuelve cuando debía escalar.
+
+164
+00:09:45.282 --> 00:09:48.526
+El atajo de la confianza
+también acierta en dos de seis.
+
+165
+00:09:48.566 --> 00:09:52.466
+Acierta con Lucía, porque no mira su
+enfado, pero a cambio falla con Andrés:
+
+166
+00:09:52.506 --> 00:09:56.096
+a un caso largo le hemos puesto una
+seguridad baja, como la que podría
+
+167
+00:09:56.136 --> 00:09:58.386
+declarar un agente, y
+el caso estaba cubierto.
+
+168
+00:09:58.426 --> 00:10:03.086
+Y falla con el regalo, igual que el
+otro atajo, con una seguridad alta:
+
+169
+00:10:03.193 --> 00:10:06.906
+un agente puede estar muy seguro de cómo
+cambiar unos auriculares sin ver que no le
+
+170
+00:10:06.946 --> 00:10:08.636
+corresponde decidirlo.
+
+171
+00:10:09.127 --> 00:10:13.247
+Esa es la idea de fondo. La seguridad que
+declara el modelo dice lo seguro que está
+
+172
+00:10:13.287 --> 00:10:16.697
+de su respuesta, no si esa
+respuesta le corresponde.
+
+173
+00:10:16.737 --> 00:10:20.257
+La misma barra alta aparece en la
+taza, que estaba bien resuelta,
+
+174
+00:10:20.297 --> 00:10:22.487
+y en el regalo, que no debía resolver.
+
+175
+00:10:22.527 --> 00:10:26.377
+Una barra que sale igual en un acierto
+y en un fallo no sirve para separarlos.
+
+176
+00:10:26.847 --> 00:10:29.487
+Y los dos atajos tienen el mismo agujero:
+
+177
+00:10:29.527 --> 00:10:31.397
+solo saben escalar o resolver.
+
+178
+00:10:31.437 --> 00:10:35.371
+La sexta conversación pide una
+tercera respuesta, preguntar,
+
+179
+00:10:35.411 --> 00:10:36.917
+y ninguno de los dos la tiene.
+
+180
+00:10:36.957 --> 00:10:39.127
+En esa fallan los dos,
+y la vemos enseguida.
+
+181
+00:10:39.640 --> 00:10:44.241
+Conviene saber de dónde sale cada
+argumento, para no atribuírselo a quien no
+
+182
+00:10:44.281 --> 00:10:47.060
+lo dice. Que el enfado y la confianza
+declarada son malos indicadores de lo
+
+183
+00:10:47.100 --> 00:10:50.739
+complicado que es un caso lo
+plantea la guía de la certificación,
+
+184
+00:10:50.779 --> 00:10:52.459
+y es lo que acabamos de ilustrar.
+
+185
+00:10:52.499 --> 00:10:55.610
+En las páginas que hemos leído, a
+noviembre de dos mil veintiséis,
+
+186
+00:10:55.650 --> 00:10:58.840
+no se dice nada de la confianza
+que declara el modelo.
+
+187
+00:10:58.880 --> 00:11:01.090
+Del sentimiento sí dicen otras dos cosas.
+
+188
+00:11:02.020 --> 00:11:05.674
+La guía de atención al cliente lo
+trata como un resultado de negocio:
+
+189
+00:11:05.714 --> 00:11:09.020
+propone medirlo al principio y
+al final de cada conversación,
+
+190
+00:11:09.060 --> 00:11:13.340
+y que se mantenga o mejore. Y la guía de
+clasificación de tickets avisa de que,
+
+191
+00:11:13.380 --> 00:11:17.610
+ante un cliente insatisfecho, Claude puede
+atender la emoción antes que el problema
+
+192
+00:11:17.650 --> 00:11:22.140
+de fondo, y propone decirle cuándo dar
+prioridad al sentimiento y cuándo no.
+
+193
+00:11:22.180 --> 00:11:23.700
+Ninguna de las dos habla de escalar.
+
+194
+00:11:23.740 --> 00:11:27.500
+La conclusión es nuestra: el enfado
+se atiende, pero no decide el camino.
+
+195
+00:11:32.817 --> 00:11:36.986
+Sexta conversación. Alguien
+escribe: hola, soy Lucía Ortega,
+
+196
+00:11:37.026 --> 00:11:39.477
+¿me decís qué pedidos tengo y cómo van?
+
+197
+00:11:39.517 --> 00:11:43.707
+El agente llama a buscar cliente con ese
+nombre, y la herramienta devuelve dos
+
+198
+00:11:43.747 --> 00:11:48.337
+clientas. Una de Jaén, con los pedidos
+mil cuarenta y dos y mil cuarenta y tres.
+
+199
+00:11:48.377 --> 00:11:50.877
+Otra de Sevilla, con el
+pedido mil ciento uno.
+
+200
+00:11:52.655 --> 00:11:56.127
+La tentación es elegir con
+alguna regla que parezca sensata.
+
+201
+00:11:56.167 --> 00:12:00.267
+Por ejemplo, la del pedido más reciente,
+porque quien escribe suele preguntar por
+
+202
+00:12:00.307 --> 00:12:04.770
+lo último que ha comprado. En la demo
+hemos escrito esa regla para ver qué hace.
+
+203
+00:12:04.810 --> 00:12:06.669
+Elige a la clienta de Sevilla.
+
+204
+00:12:06.709 --> 00:12:08.217
+Y quien escribe es la de Jaén.
+
+205
+00:12:08.662 --> 00:12:11.632
+Ese fallo es peor que
+una respuesta equivocada.
+
+206
+00:12:11.672 --> 00:12:14.822
+El agente le contaría a una
+Lucía los pedidos de la otra:
+
+207
+00:12:14.862 --> 00:12:18.342
+qué compró, adónde se
+envía, en qué estado está.
+
+208
+00:12:18.382 --> 00:12:20.393
+Son datos personales de otra persona.
+
+209
+00:12:20.433 --> 00:12:23.412
+Y la conversación seguiría sobre
+un pedido que no es el suyo,
+
+210
+00:12:23.452 --> 00:12:25.222
+con todo lo que se decida después.
+
+211
+00:12:26.318 --> 00:12:30.004
+Lo correcto cuesta una pregunta:
+para no confundirte con otra persona,
+
+212
+00:12:30.044 --> 00:12:33.230
+¿me dices el email de tu
+cuenta o un número de pedido?
+
+213
+00:12:33.270 --> 00:12:34.542
+Y esperar la
+
+214
+00:12:35.038 --> 00:12:37.592
+respuesta. En nuestros datos, con
+cualquiera de las dos cosas la
+
+215
+00:12:37.632 --> 00:12:41.322
+coincidencia es única, y el agente
+sigue con la clienta correcta.
+
+216
+00:12:41.362 --> 00:12:43.412
+En el prompt va como instrucción propia:
+
+217
+00:12:43.452 --> 00:12:46.742
+si hay varias coincidencias,
+no elijas; pide más datos.
+
+218
+00:12:47.138 --> 00:12:50.378
+Ninguna de las páginas que hemos
+leído lo dice con estas palabras.
+
+219
+00:12:50.418 --> 00:12:52.738
+Lo más cercano está en la
+guía de atención al cliente:
+
+220
+00:12:52.778 --> 00:12:56.572
+en su conversación ideal, Claude hace una
+serie de preguntas para reunir los datos
+
+221
+00:12:56.612 --> 00:12:58.538
+antes de llamar a la herramienta.
+
+222
+00:12:58.578 --> 00:13:02.270
+Es el mismo orden: primero saber
+con quién hablas, después consultar.
+
+223
+00:13:02.619 --> 00:13:05.379
+Y un aviso, por si conoces el Agent SDK.
+
+224
+00:13:05.419 --> 00:13:10.069
+Allí existe una herramienta, ask user
+question, para que Claude haga preguntas.
+
+225
+00:13:10.109 --> 00:13:14.339
+No es esta. Sirve para preguntas de
+opción múltiple, de dos a cuatro opciones,
+
+226
+00:13:14.379 --> 00:13:18.289
+a la persona que usa la aplicación, y a
+noviembre de dos mil veintiséis no está
+
+227
+00:13:18.329 --> 00:13:20.499
+disponible en los subagentes.
+
+228
+00:13:20.539 --> 00:13:23.789
+Para pedirle un dato a un cliente en un
+chat de soporte, basta con que el agente
+
+229
+00:13:23.829 --> 00:13:26.407
+pregunte en su respuesta y
+espere el siguiente mensaje.
+
+230
+00:13:31.628 --> 00:13:36.320
+Todo lo anterior tiene que llegarle
+al agente, y le llega por el prompt de
+
+231
+00:13:36.360 --> 00:13:39.938
+sistema. En la demo está escrito
+por bloques, de arriba abajo.
+
+232
+00:13:39.978 --> 00:13:43.008
+El papel del agente. La
+política de devoluciones.
+
+233
+00:13:43.048 --> 00:13:44.998
+Los criterios para traspasar.
+
+234
+00:13:45.038 --> 00:13:47.182
+Lo que no es motivo de traspaso.
+
+235
+00:13:47.222 --> 00:13:48.736
+Cómo identificar al cliente.
+
+236
+00:13:48.776 --> 00:13:49.676
+Y los ejemplos.
+
+237
+00:13:50.738 --> 00:13:52.698
+Cada criterio lleva su porqué.
+
+238
+00:13:52.738 --> 00:13:56.218
+No pone solo: si el cliente
+pide una persona, traspasa.
+
+239
+00:13:56.258 --> 00:14:00.758
+Pone: hazlo en ese turno, sin consultar
+nada antes, porque es su decisión e
+
+240
+00:14:00.798 --> 00:14:03.198
+investigar primero solo le hace
+
+241
+00:14:03.730 --> 00:14:06.878
+esperar. La guía de buenas prácticas
+de prompts lo recomienda en general:
+
+242
+00:14:06.918 --> 00:14:11.158
+explicar el motivo de una instrucción,
+porque Claude generaliza a partir de la
+
+243
+00:14:11.198 --> 00:14:15.248
+explicación. Un criterio con su porqué
+sirve también para el caso que no previó
+
+244
+00:14:15.288 --> 00:14:16.228
+quien lo escribió.
+
+245
+00:14:16.656 --> 00:14:19.211
+El bloque de lo que no es
+motivo es igual de importante.
+
+246
+00:14:19.251 --> 00:14:23.340
+Dice tres cosas. El enfado se
+reconoce y se ofrece la solución;
+
+247
+00:14:23.380 --> 00:14:27.526
+si el cliente insiste después en una
+persona, se aplica el primer criterio.
+
+248
+00:14:27.566 --> 00:14:31.106
+Lo largo o complicado, si la
+política lo cubre, se resuelve.
+
+249
+00:14:31.146 --> 00:14:34.466
+Y lo seguro que se sienta
+el agente no decide nada.
+
+250
+00:14:34.506 --> 00:14:37.866
+Sin este bloque, nada le impide rellenar
+ese hueco con los atajos de antes.
+
+251
+00:14:38.345 --> 00:14:42.125
+Después van los ejemplos. Según la misma
+guía, son una de las formas más fiables de
+
+252
+00:14:42.165 --> 00:14:45.825
+dirigir el formato, el tono y la
+estructura de lo que escribe el modelo,
+
+253
+00:14:45.865 --> 00:14:50.395
+y pide tres cosas: que se parezcan a tu
+caso real, que sean variados y cubran los
+
+254
+00:14:50.435 --> 00:14:54.575
+casos límite, y que vayan dentro de
+etiquetas example, todos juntos en una
+
+255
+00:14:54.615 --> 00:14:58.627
+etiqueta examples, para que no se
+confundan con las instrucciones.
+
+256
+00:14:58.667 --> 00:15:02.197
+A noviembre de dos mil veintiséis,
+habla de tres a cinco ejemplos.
+
+257
+00:15:02.237 --> 00:15:05.945
+Cuántos y cómo escribirlos, en general,
+es materia del vídeo dieciséis.
+
+258
+00:15:06.327 --> 00:15:10.047
+Los nuestros son cinco, uno
+por cada decisión difícil.
+
+259
+00:15:10.087 --> 00:15:14.407
+Alguien que prefiere una persona, y
+se le traspasa sin consultar nada.
+
+260
+00:15:14.447 --> 00:15:18.767
+Un cliente enfadado con un caso sencillo,
+al que se le ofrece la solución y que
+
+261
+00:15:18.807 --> 00:15:23.146
+después insiste. Una devolución de
+varios artículos, que se resuelve.
+
+262
+00:15:23.186 --> 00:15:27.447
+Una petición que la política no
+contempla, guardar un pedido hasta enero,
+
+263
+00:15:27.487 --> 00:15:31.817
+que se traspasa. Y dos clientes con
+el mismo nombre, donde se pregunta.
+
+264
+00:15:32.987 --> 00:15:34.860
+Dos detalles de esos ejemplos.
+
+265
+00:15:34.900 --> 00:15:37.833
+Enseñan cuándo escalar
+y también cuándo no:
+
+266
+00:15:37.873 --> 00:15:41.749
+tres de los cinco acaban su
+primera respuesta sin traspaso.
+
+267
+00:15:41.789 --> 00:15:43.845
+Y no copian las conversaciones de prueba:
+
+268
+00:15:43.885 --> 00:15:47.566
+si el ejemplo fuera la propia prueba,
+no sabrías si el agente ha entendido el
+
+269
+00:15:47.606 --> 00:15:49.992
+criterio o ha reconocido el texto.
+
+270
+00:15:50.032 --> 00:15:53.386
+La guía de clasificación de tickets añade
+una idea útil para los casos límite:
+
+271
+00:15:53.426 --> 00:15:57.626
+decir en el prompt qué distingue a cada
+uno, para que el modelo aplique la misma
+
+272
+00:15:57.666 --> 00:15:58.566
+distinción a otros.
+
+273
+00:15:59.377 --> 00:16:03.967
+Queda probarlo. El fichero agente punto
+py monta el bucle del vídeo uno con este
+
+274
+00:16:04.007 --> 00:16:07.797
+prompt y las tres herramientas, y
+pasa por las seis conversaciones;
+
+275
+00:16:07.837 --> 00:16:09.877
+la de Lucía, con su segundo mensaje.
+
+276
+00:16:09.917 --> 00:16:14.287
+Por programa solo comprueba dos cosas:
+si el agente traspasó y si consultó algo
+
+277
+00:16:14.327 --> 00:16:18.897
+antes de hacerlo. Resolver o preguntar
+se distingue leyendo la respuesta.
+
+278
+00:16:18.937 --> 00:16:22.967
+No lo hemos ejecutado contra Claude, así
+que no adelantamos qué decide en cada una.
+
+279
+00:16:23.486 --> 00:16:27.126
+Seis conversaciones sirven para
+escribir y revisar los criterios,
+
+280
+00:16:27.166 --> 00:16:29.566
+no para saber si el agente escala bien.
+
+281
+00:16:29.606 --> 00:16:32.626
+Para eso está la medida que proponía
+la guía de atención al cliente:
+
+282
+00:16:32.666 --> 00:16:37.336
+las conversaciones escaladas con razón
+frente a las que debieron escalarse y no.
+
+283
+00:16:37.376 --> 00:16:40.756
+Mídela con tus propias
+conversaciones y fija tú el objetivo.
+
+284
+00:16:40.796 --> 00:16:43.326
+Te dirá en qué criterio o en qué
+ejemplo hay que volver a trabajar.
+
+285
+00:16:48.642 --> 00:16:52.042
+Cuatro ideas para llevarte.
+Se traspasa por tres motivos:
+
+286
+00:16:52.082 --> 00:16:56.122
+el cliente pide una persona, la política
+no cubre el caso o haría falta una
+
+287
+00:16:56.162 --> 00:17:00.012
+excepción, o no se avanza;
+complicado no es motivo.
+
+288
+00:17:00.052 --> 00:17:02.046
+La petición de una persona
+se atiende en el acto;
+
+289
+00:17:02.086 --> 00:17:05.042
+el enfado se reconoce y
+el problema se resuelve.
+
+290
+00:17:05.082 --> 00:17:08.983
+El tono del cliente y la seguridad
+del modelo no miden el caso.
+
+291
+00:17:09.023 --> 00:17:11.852
+Y con varias coincidencias
+se pregunta, no se elige.
+
+292
+00:17:13.193 --> 00:17:15.714
+Tres preguntas para
+comprobar que lo tienes.
+
+293
+00:17:15.849 --> 00:17:20.084
+Una: un cliente educado pide algo que
+tu política ni permite ni prohíbe;
+
+294
+00:17:20.124 --> 00:17:22.839
+¿qué hace el agente, y qué le dice?
+
+295
+00:17:22.879 --> 00:17:26.088
+Dos: tu agente escala cuando
+su confianza baja de un umbral,
+
+296
+00:17:26.128 --> 00:17:28.942
+y acaba escalando casi todas
+las devoluciones largas;
+
+297
+00:17:28.982 --> 00:17:30.474
+¿qué cambiarías en
+
+298
+00:17:31.093 --> 00:17:34.049
+el prompt? Tres: buscar cliente
+devuelve tres coincidencias,
+
+299
+00:17:34.089 --> 00:17:37.214
+y una tiene un pedido de ayer;
+¿con cuál sigue el agente?
+
+300
+00:17:37.638 --> 00:17:41.928
+La práctica. Coge la demo y
+escribe tres conversaciones más:
+
+301
+00:17:42.158 --> 00:17:46.658
+una en la que el cliente pide una
+excepción, otra en la que pide una persona
+
+302
+00:17:46.698 --> 00:17:50.533
+a mitad de una devolución y
+otra con un nombre repetido.
+
+303
+00:17:50.573 --> 00:17:53.148
+Decide antes qué es lo
+correcto en cada una.
+
+304
+00:17:53.728 --> 00:17:58.068
+Después ejecuta comparar punto py,
+para ver cómo quedan los dos atajos,
+
+305
+00:17:58.108 --> 00:18:01.018
+y agente punto py, para
+ver qué decide el modelo.
+
+306
+00:18:02.362 --> 00:18:05.868
+En el siguiente vídeo, el veintitrés,
+lo que falla ya no es el cliente,
+
+307
+00:18:05.908 --> 00:18:10.878
+sino uno de los agentes: qué hacer
+cuando un agente le pasa un error a otro,
+
+308
+00:18:10.918 --> 00:18:13.438
+y qué tiene que saber el que lo recibe.
+
+309
+00:18:13.478 --> 00:18:14.518
+Errores entre agentes.

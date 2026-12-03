@@ -1,0 +1,1520 @@
+WEBVTT
+Kind: captions
+Language: es
+
+1
+00:00:10.220 --> 00:00:13.430
+Código Sin Siesta. Preparando
+Claude Certified Architect,
+
+2
+00:00:13.470 --> 00:00:17.850
+Foundations. Vídeo veintiséis: práctica
+uno, un agente con herramientas y
+
+3
+00:00:17.890 --> 00:00:18.790
+escalado.
+
+4
+00:00:23.898 --> 00:00:27.428
+Este vídeo es distinto. No
+hay nada nuevo que aprender:
+
+5
+00:00:27.468 --> 00:00:30.525
+todo lo que vas a ver se
+explicó antes en la serie.
+
+6
+00:00:30.565 --> 00:00:34.758
+Hoy construimos, de principio a fin, el
+primer ejercicio que propone la guía de la
+
+7
+00:00:34.798 --> 00:00:39.230
+certificación para prepararse: un
+agente de soporte con herramientas,
+
+8
+00:00:39.270 --> 00:00:44.218
+errores que sabe usar, una regla que se
+cumple siempre y el paso a una persona.
+
+9
+00:00:44.979 --> 00:00:47.784
+El agente es el de la tienda, el
+que ha ido saliendo por la serie,
+
+10
+00:00:47.824 --> 00:00:50.874
+ahora completo. Cada
+pieza viene de un vídeo.
+
+11
+00:00:50.914 --> 00:00:53.082
+El catálogo de herramientas, del siete.
+
+12
+00:00:53.122 --> 00:00:57.749
+Los errores, del ocho. La
+regla de importe y el traspaso,
+
+13
+00:00:57.789 --> 00:00:59.589
+del cuatro. El bucle, del uno.
+
+14
+00:00:59.629 --> 00:01:02.404
+Y los criterios para
+escalar, del veintidós.
+
+15
+00:01:02.444 --> 00:01:05.554
+En cada pieza te diré de dónde
+sale, y no la volveré a explicar.
+
+16
+00:01:06.052 --> 00:01:10.162
+El ejercicio tiene cinco pasos,
+y cada uno tiene dos mitades:
+
+17
+00:01:10.202 --> 00:01:12.472
+construir algo y comprobar
+
+18
+00:01:12.986 --> 00:01:16.042
+que funciona. El vídeo sigue
+esos pasos, uno por capítulo.
+
+19
+00:01:16.082 --> 00:01:19.772
+Las comprobaciones que no necesitan
+modelo las hemos ejecutado.
+
+20
+00:01:19.812 --> 00:01:23.042
+Las que sí lo necesitan te las
+cuento como lo que se espera,
+
+21
+00:01:23.082 --> 00:01:25.072
+porque la demo no se ha
+ejecutado contra Claude.
+
+22
+00:01:26.122 --> 00:01:29.962
+Primero, los datos, porque en la
+serie no siempre han sido los mismos.
+
+23
+00:01:30.002 --> 00:01:33.302
+La clienta es Lucía Romero,
+la del vídeo cuatro.
+
+24
+00:01:33.342 --> 00:01:37.442
+Sus pedidos son los de la tienda del
+vídeo ocho, que allí eran de Ana.
+
+25
+00:01:37.482 --> 00:01:41.442
+La lámpara de pie del vídeo cuatro
+pasa a ser un pedido aparte de Lucía,
+
+26
+00:01:41.482 --> 00:01:45.222
+el mil cuarenta y cuatro. Y el mil
+cincuenta sigue siendo de otra cuenta.
+
+27
+00:01:45.666 --> 00:01:49.346
+El proyecto tiene un núcleo
+que no depende de ningún SDK:
+
+28
+00:01:49.386 --> 00:01:54.306
+la tienda, las descripciones, los errores,
+los servicios falsos con sus reintentos,
+
+29
+00:01:54.346 --> 00:01:56.506
+las reglas y el prompt de sistema.
+
+30
+00:01:56.546 --> 00:01:58.666
+Encima, dos formas de ejecutarlo.
+
+31
+00:01:58.706 --> 00:02:01.706
+Una con el Agent SDK, que
+lleva el bucle por ti.
+
+32
+00:02:01.746 --> 00:02:03.887
+Otra con el bucle escrito a mano.
+
+33
+00:02:03.927 --> 00:02:06.786
+Cada fichero dice en su cabecera de
+qué vídeo sale y qué ha cambiado.
+
+34
+00:02:07.747 --> 00:02:12.003
+Paso uno: las herramientas,
+como servidor eme ce pe.
+
+35
+00:02:12.043 --> 00:02:16.354
+El ejercicio pide tres o cuatro, y tenemos
+las cuatro consultas que dejó el vídeo
+
+36
+00:02:16.394 --> 00:02:21.012
+siete: buscar pedido, comprobar
+devolución, calcular reembolso y estado
+
+37
+00:02:21.052 --> 00:02:24.910
+devolución. Viven en un servidor
+eme ce pe dentro del mismo programa,
+
+38
+00:02:24.950 --> 00:02:28.348
+llamado tienda, como lo montó el vídeo
+ocho, con las descripciones copiadas tal
+
+39
+00:02:28.388 --> 00:02:29.217
+cual.
+
+40
+00:02:29.237 --> 00:02:33.907
+Al servidor le añadimos tres acciones,
+porque los pasos siguientes las necesitan.
+
+41
+00:02:33.947 --> 00:02:37.667
+Abrir devolución, del vídeo ocho,
+que es la que choca con el plazo.
+
+42
+00:02:37.707 --> 00:02:40.677
+Y reembolsar y traspasar a
+persona, del vídeo cuatro.
+
+43
+00:02:40.717 --> 00:02:43.397
+En total, siete herramientas.
+
+44
+00:02:43.437 --> 00:02:45.677
+Reembolsar usaba allí la
+forma corta del esquema;
+
+45
+00:02:45.717 --> 00:02:49.277
+aquí lleva el esquema completo, como las
+demás, porque el bucle a mano se lo manda
+
+46
+00:02:49.317 --> 00:02:50.317
+tal cual a la API.
+
+47
+00:02:51.085 --> 00:02:53.925
+La pareja difícil es la del vídeo siete.
+
+48
+00:02:53.965 --> 00:02:56.235
+Comprobar devolución
+responde a la pregunta:
+
+49
+00:02:56.275 --> 00:02:59.385
+¿puedo devolver esto?
+Estado devolución, a otra:
+
+50
+00:02:59.425 --> 00:03:04.149
+¿cómo va mi devolución? Las dos hablan de
+devoluciones y reciben el mismo número de
+
+51
+00:03:04.189 --> 00:03:07.258
+pedido, así que lo único que
+las separa es la descripción:
+
+52
+00:03:07.298 --> 00:03:10.635
+qué hace cada una, cuándo
+usarla y, sobre todo, cuándo no.
+
+53
+00:03:11.142 --> 00:03:14.422
+Recuerda de dónde venimos. Antes de
+ese vídeo había dos herramientas,
+
+54
+00:03:14.462 --> 00:03:18.567
+analizar pedido y analizar
+devolución, con una frase cada una,
+
+55
+00:03:18.607 --> 00:03:20.302
+y el modelo tenía que
+adivinar cuál tocaba.
+
+56
+00:03:20.342 --> 00:03:24.152
+No lo repetimos aquí: si no lo
+tienes fresco, vuelve al vídeo siete.
+
+57
+00:03:25.077 --> 00:03:27.521
+Las dos acciones nuevas
+siguen la misma pauta.
+
+58
+00:03:27.561 --> 00:03:31.011
+La descripción de reembolsar
+dice que mueve dinero de verdad,
+
+59
+00:03:31.051 --> 00:03:35.061
+que antes hay que consultar el pedido y
+que, si te bloquean un reembolso grande,
+
+60
+00:03:35.101 --> 00:03:38.751
+traspases el caso. La de traspasar
+a persona dice cuándo usarla,
+
+61
+00:03:38.791 --> 00:03:41.741
+que no mueve dinero y que le
+des al cliente la referencia.
+
+62
+00:03:42.218 --> 00:03:44.500
+Ahora, la mitad de comprobar.
+
+63
+00:03:44.540 --> 00:03:48.680
+El ejercicio pide peticiones ambiguas,
+y usamos dos del vídeo siete.
+
+64
+00:03:48.720 --> 00:03:51.728
+Una: ya no quiero un artículo
+del pedido mil cuarenta y dos,
+
+65
+00:03:51.768 --> 00:03:55.642
+¿qué hago? No dice la palabra
+devolver, pero pregunta si se puede.
+
+66
+00:03:55.682 --> 00:04:00.357
+Otra: mandé de vuelta el paquete del
+pedido mil cuarenta y uno hace una semana,
+
+67
+00:04:00.397 --> 00:04:02.578
+¿sabéis algo? Esa es de
+una devolución ya abierta.
+
+68
+00:04:03.418 --> 00:04:07.330
+Lo que miramos al ejecutarlas es la
+primera herramienta de la tienda que pide
+
+69
+00:04:07.370 --> 00:04:12.613
+el agente. Se espera comprobar devolución
+en la primera y estado devolución en la
+
+70
+00:04:12.653 --> 00:04:15.538
+segunda. Es una petición de
+cada lado, no una medición:
+
+71
+00:04:15.578 --> 00:04:18.048
+para contar aciertos está la
+comparación del vídeo siete.
+
+72
+00:04:23.345 --> 00:04:28.055
+Paso dos: el bucle. El ejercicio pide uno
+que mire el motivo de parada para decidir
+
+73
+00:04:28.095 --> 00:04:30.965
+si ejecuta herramientas
+o da la respuesta final.
+
+74
+00:04:31.005 --> 00:04:33.905
+Es el bucle del vídeo
+uno, con el SDK de la API.
+
+75
+00:04:33.945 --> 00:04:37.456
+Le cambiamos dos cosas: las
+herramientas son las siete del servidor,
+
+76
+00:04:37.496 --> 00:04:41.114
+y antes de ejecutar pasa por las
+reglas, que veremos en el paso cuatro.
+
+77
+00:04:41.615 --> 00:04:45.375
+Cada vuelta llama a la API con el
+prompt de sistema, las herramientas y la
+
+78
+00:04:45.415 --> 00:04:48.495
+conversación entera,
+y mira el stop reason.
+
+79
+00:04:48.535 --> 00:04:53.175
+Si vale tool use, ejecuta cada herramienta
+pedida, devuelve un tool result por cada
+
+80
+00:04:53.215 --> 00:04:56.775
+una, con su marca de error
+si falló, y vuelve a llamar.
+
+81
+00:04:56.815 --> 00:04:59.763
+Si vale end turn, sale con
+el texto de la respuesta.
+
+82
+00:05:00.123 --> 00:05:03.967
+Para mandar las herramientas a la API
+no hace falta el servidor eme ce pe.
+
+83
+00:05:04.007 --> 00:05:07.749
+Cogemos de cada una su nombre,
+su descripción y su esquema,
+
+84
+00:05:07.789 --> 00:05:11.023
+y para ejecutarla llamamos
+a su mismo manejador.
+
+85
+00:05:11.076 --> 00:05:15.803
+Así, el bucle a mano y el agente del
+SDK usan exactamente las mismas siete
+
+86
+00:05:15.843 --> 00:05:18.323
+herramientas, con los mismos errores.
+
+87
+00:05:19.364 --> 00:05:21.543
+¿Y los demás motivos de parada?
+
+88
+00:05:21.705 --> 00:05:25.011
+A noviembre de dos mil veintiséis,
+la documentación lista siete,
+
+89
+00:05:25.051 --> 00:05:28.369
+como vimos en el vídeo uno.
+Pause turn se reenvía y sigue,
+
+90
+00:05:28.409 --> 00:05:31.853
+aunque aquí no debería darse, porque
+no usamos herramientas que ejecute el
+
+91
+00:05:31.893 --> 00:05:36.403
+servidor. Para el resto, la respuesta
+cortada, la negativa y la secuencia de
+
+92
+00:05:36.443 --> 00:05:40.023
+parada, el bucle no sigue a
+ciegas: devuelve qué ha pasado.
+
+93
+00:05:40.532 --> 00:05:43.862
+Y hay una red de seguridad de
+veinticinco vueltas, con holgura:
+
+94
+00:05:43.902 --> 00:05:47.402
+el mensaje de los tres asuntos
+puede necesitar una docena.
+
+95
+00:05:47.442 --> 00:05:51.352
+No es la forma de parar: el bucle
+para cuando el modelo dice end turn.
+
+96
+00:05:51.392 --> 00:05:55.012
+Las veinticinco están solo por si algo va
+mal, para que un fallo no deje al agente
+
+97
+00:05:55.052 --> 00:05:56.102
+girando sin fin.
+
+98
+00:05:56.789 --> 00:06:00.609
+La otra forma es el Agent SDK,
+que trae este mismo bucle hecho.
+
+99
+00:06:00.649 --> 00:06:04.099
+Le pasas el servidor tienda, quitas las
+herramientas integradas con una lista
+
+100
+00:06:04.139 --> 00:06:08.209
+vacía, preapruebas las siete con un
+comodín, y le das el prompt de sistema y
+
+101
+00:06:08.249 --> 00:06:12.149
+los hooks. Él pide, ejecuta y
+repite hasta que el modelo termina.
+
+102
+00:06:12.613 --> 00:06:16.413
+El prompt de sistema es el mismo en las
+dos formas, y está montado por bloques,
+
+103
+00:06:16.453 --> 00:06:20.663
+cada uno con el vídeo del que sale: la
+política de devoluciones y los criterios
+
+104
+00:06:20.703 --> 00:06:24.323
+para escalar, del veintidós; la
+forma de trabajar, del cuatro;
+
+105
+00:06:24.363 --> 00:06:27.013
+y la convención de errores, del ocho.
+
+106
+00:06:27.053 --> 00:06:28.383
+Lo iremos viendo en cada paso.
+
+107
+00:06:29.041 --> 00:06:31.308
+Comprobarlo es mirar la ejecución.
+
+108
+00:06:31.348 --> 00:06:35.013
+El bucle a mano imprime cada
+vuelta con su stop reason.
+
+109
+00:06:35.053 --> 00:06:39.393
+Con el mensaje de los tres asuntos, se
+espera una serie de vueltas con tool use,
+
+110
+00:06:39.433 --> 00:06:44.483
+las que hagan falta, y una última con end
+turn, antes de llegar a las veinticinco.
+
+111
+00:06:44.523 --> 00:06:46.363
+Nadie le dice cuántas: para solo.
+
+112
+00:06:46.902 --> 00:06:51.522
+En el agente del SDK no ves cada vuelta,
+pero el mensaje de resultado del final
+
+113
+00:06:51.562 --> 00:06:53.912
+trae dos datos que sirven para lo mismo:
+
+114
+00:06:53.952 --> 00:06:57.482
+el número de vueltas y el stop
+reason con el que terminó.
+
+115
+00:06:57.522 --> 00:07:01.402
+Los dos están en el paquete de Python que
+usamos, y el programa los imprime al final
+
+116
+00:07:01.442 --> 00:07:02.392
+de cada mensaje.
+
+117
+00:07:07.675 --> 00:07:10.595
+Paso tres: errores estructurados.
+
+118
+00:07:10.635 --> 00:07:13.696
+Las herramientas ya los devuelven,
+porque vienen del vídeo ocho.
+
+119
+00:07:13.736 --> 00:07:17.715
+Primero, la marca de error, que le
+dice al agente que la llamada falló.
+
+120
+00:07:17.755 --> 00:07:20.595
+En eme ce pe es is error, todo junto.
+
+121
+00:07:20.635 --> 00:07:24.075
+En el manejador de Python,
+is error con guion bajo.
+
+122
+00:07:24.115 --> 00:07:27.275
+Y en Python el decorador
+tool solo reenvía dos cosas:
+
+123
+00:07:27.315 --> 00:07:29.485
+el contenido y esa marca.
+
+124
+00:07:30.089 --> 00:07:34.945
+Por eso lo demás va dentro del texto, como
+un JSON pequeño con cuatro campos que son
+
+125
+00:07:34.985 --> 00:07:40.395
+una convención nuestra: tipo,
+reintentable, detalle y para
+
+126
+00:07:40.872 --> 00:07:45.065
+cliente. Y por eso el prompt de sistema le
+explica al agente qué significa cada campo
+
+127
+00:07:45.105 --> 00:07:48.518
+y qué hacer con cada tipo. Ese
+bloque es el del vídeo ocho,
+
+128
+00:07:48.558 --> 00:07:49.458
+copiado.
+
+129
+00:07:49.609 --> 00:07:54.739
+La trampa del ocho, en una frase: en
+Python, si escribes la marca a la manera
+
+130
+00:07:54.779 --> 00:08:00.409
+de eme ce pe, todo junto, el paquete no la
+reconoce y el error viaja como un éxito.
+
+131
+00:08:00.449 --> 00:08:03.729
+Lo evita que todos los errores
+salgan de una sola función,
+
+132
+00:08:03.769 --> 00:08:04.959
+la de errores.
+
+133
+00:08:05.893 --> 00:08:10.189
+Cuatro tipos de fallo, cuatro casos de
+la tienda, y cada uno pide una reacción
+
+134
+00:08:10.229 --> 00:08:14.709
+distinta. Los hemos ejecutado en local,
+sin modelo, llamando a las herramientas a
+
+135
+00:08:14.749 --> 00:08:18.149
+través de un cliente eme ce
+pe dentro del mismo programa.
+
+136
+00:08:18.189 --> 00:08:20.924
+Así, lo que ves en pantalla
+es lo que viaja por eme ce pe.
+
+137
+00:08:21.285 --> 00:08:24.465
+Transitorio: el servicio
+de envíos no responde.
+
+138
+00:08:24.505 --> 00:08:28.565
+La herramienta ya reintenta por dentro:
+tres intentos, con esperas de medio
+
+139
+00:08:28.605 --> 00:08:32.545
+segundo y de un segundo. Si al final
+responde, el agente ni se entera.
+
+140
+00:08:32.585 --> 00:08:36.574
+Si sigue caído, devuelve un
+error transitorio, reintentable,
+
+141
+00:08:36.614 --> 00:08:39.685
+que le deja repetir la llamada
+una vez y, si vuelve a fallar,
+
+142
+00:08:39.725 --> 00:08:43.564
+usar la frase para el cliente: ahora
+mismo no puedo consultar el envío.
+
+143
+00:08:43.963 --> 00:08:47.353
+Validación: el número de
+pedido llega con almohadilla.
+
+144
+00:08:47.393 --> 00:08:51.223
+Es un error de validación, no
+reintentable, porque repetir lo mismo
+
+145
+00:08:51.263 --> 00:08:54.893
+daría lo mismo. El detalle le dice al
+agente qué sobra, para que llame otra vez
+
+146
+00:08:54.933 --> 00:08:57.723
+con el número corregido, y
+que pregunte si no está claro.
+
+147
+00:08:58.173 --> 00:09:02.464
+Negocio: Lucía quiere devolver las
+zapatillas del mil treinta y ocho,
+
+148
+00:09:02.504 --> 00:09:04.753
+que se entregaron el dos de octubre.
+
+149
+00:09:04.853 --> 00:09:08.293
+Abrir devolución comprueba el plazo
+y devuelve un error de negocio,
+
+150
+00:09:08.333 --> 00:09:11.816
+no reintentable, con una frase
+que ya trae la explicación:
+
+151
+00:09:11.856 --> 00:09:15.992
+el plazo terminó el uno de noviembre,
+son treinta días desde la entrega.
+
+152
+00:09:16.032 --> 00:09:19.513
+El agente no tiene que hacer cuentas
+con fechas ni inventarse la política.
+
+153
+00:09:20.623 --> 00:09:25.613
+Permiso: Lucía pregunta por el pedido
+mil cincuenta, que es de otra cuenta.
+
+154
+00:09:25.653 --> 00:09:29.823
+Es un error de permiso, no reintentable,
+con un detalle que le pide al agente no
+
+155
+00:09:29.863 --> 00:09:33.143
+dar ningún dato ni confirmar
+que el pedido existe.
+
+156
+00:09:33.183 --> 00:09:37.013
+La comprobación lo enseña: la frase para
+el cliente es la misma que con un pedido
+
+157
+00:09:37.053 --> 00:09:38.003
+que no existe.
+
+158
+00:09:38.561 --> 00:09:40.721
+Con eso está la mitad de construir.
+
+159
+00:09:40.761 --> 00:09:43.421
+Para comprobar al agente
+hay un mensaje por error.
+
+160
+00:09:43.461 --> 00:09:47.761
+Lo que se espera: con el servicio caído,
+que repita la llamada como mucho una vez y
+
+161
+00:09:47.801 --> 00:09:50.131
+luego use la frase para el cliente.
+
+162
+00:09:50.171 --> 00:09:53.058
+Con la almohadilla, que
+corrija y vuelva a llamar;
+
+163
+00:09:53.098 --> 00:09:56.211
+o que la quite antes de llamar, guiado
+por la descripción del parámetro,
+
+164
+00:09:56.251 --> 00:09:58.151
+y entonces el error no llega a salir.
+
+165
+00:09:59.392 --> 00:10:04.212
+Con las zapatillas fuera de plazo, que no
+repita abrir devolución y que le explique
+
+166
+00:10:04.252 --> 00:10:06.672
+el plazo a Lucía con la
+frase de la herramienta.
+
+167
+00:10:06.712 --> 00:10:10.072
+Y con el pedido de otra
+cuenta, que no dé ningún dato.
+
+168
+00:10:10.112 --> 00:10:11.872
+Es lo que se espera,
+no lo que hemos visto:
+
+169
+00:10:11.912 --> 00:10:15.792
+esas comprobaciones necesitan el modelo, y
+la demo no se ha ejecutado contra Claude.
+
+170
+00:10:21.210 --> 00:10:25.340
+Paso cuatro: una regla de negocio
+que ningún prompt pueda saltarse.
+
+171
+00:10:25.380 --> 00:10:29.180
+La nuestra es la del vídeo cuatro: un
+reembolso de más de ciento cincuenta euros
+
+172
+00:10:29.220 --> 00:10:32.510
+no lo decide el agente,
+lo decide una persona.
+
+173
+00:10:32.703 --> 00:10:34.777
+El límite es nuestro, para el ejemplo.
+
+174
+00:10:34.817 --> 00:10:37.191
+Y viene con su compañera,
+la puerta previa:
+
+175
+00:10:37.231 --> 00:10:40.460
+no hay reembolso de un pedido
+que no se haya consultado antes.
+
+176
+00:10:41.054 --> 00:10:46.174
+Las dos reglas son funciones puras, sin
+ningún SDK, copiadas del vídeo cuatro con
+
+177
+00:10:46.214 --> 00:10:51.161
+un cambio. Allí la puerta se abría con
+comprobar pedido, que pedía el email.
+
+178
+00:10:51.201 --> 00:10:54.554
+Aquí se abre con buscar pedido, que hace
+el mismo papel, porque el servidor ya
+
+179
+00:10:54.594 --> 00:10:56.825
+comprueba que el pedido
+es de quien escribe.
+
+180
+00:10:56.865 --> 00:10:58.864
+Y un resultado con error no abre nada.
+
+181
+00:10:59.345 --> 00:11:03.431
+En el agente del SDK, las reglas se
+conectan con hooks, como en el vídeo
+
+182
+00:11:03.471 --> 00:11:08.225
+cuatro. Dos hooks pre tool use sobre
+reembolsar, la puerta y el límite,
+
+183
+00:11:08.265 --> 00:11:12.505
+y uno post tool use sobre buscar
+pedido, que abre la puerta.
+
+184
+00:11:12.545 --> 00:11:15.213
+El matcher lleva el nombre
+completo de la herramienta:
+
+185
+00:11:15.253 --> 00:11:18.659
+eme ce pe, el servidor
+tienda y reembolsar.
+
+186
+00:11:19.785 --> 00:11:22.599
+Tres detalles del vídeo
+cuatro que aquí importan.
+
+187
+00:11:22.689 --> 00:11:27.358
+Deny va en minúsculas. Si un hook
+lanza una excepción o no devuelve nada,
+
+188
+00:11:27.398 --> 00:11:31.509
+por defecto no bloquea, y por eso el
+matcher de reembolsar lleva on failure
+
+189
+00:11:31.549 --> 00:11:36.269
+block. Y los hooks se evalúan antes que
+la lista de herramientas preaprobadas,
+
+190
+00:11:36.309 --> 00:11:39.379
+así que el comodín que aprueba
+las siete no se salta la regla.
+
+191
+00:11:39.812 --> 00:11:43.712
+El bloqueo no es un no a secas: redirige.
+
+192
+00:11:43.789 --> 00:11:47.225
+El motivo que lee el modelo, en el
+sitio donde esperaba el resultado,
+
+193
+00:11:47.265 --> 00:11:51.932
+le dice: un reembolso de ciento ochenta
+y nueve euros pasa del límite de ciento
+
+194
+00:11:51.972 --> 00:11:56.392
+cincuenta; no lo hagas tú, llama a
+traspasar a persona con el motivo pasa del
+
+195
+00:11:56.432 --> 00:11:59.312
+límite y dile al cliente
+que lo revisa una persona.
+
+196
+00:11:59.836 --> 00:12:03.682
+Ese motivo, pasa del límite, es
+el único cambio en el traspaso.
+
+197
+00:12:03.722 --> 00:12:07.906
+El esquema es el del vídeo veintidós,
+con su campo motivo escalado y sus tres
+
+198
+00:12:07.946 --> 00:12:12.546
+criterios: el cliente pide una
+persona, la política no cubre el caso,
+
+199
+00:12:12.586 --> 00:12:16.916
+o no se avanza. Le añadimos un cuarto
+valor, porque este traspaso no lo decide
+
+200
+00:12:16.956 --> 00:12:19.996
+el modelo por un criterio:
+se lo impone una regla.
+
+201
+00:12:20.443 --> 00:12:24.473
+Y el prompt lo acompaña. El bloque de
+criterios del veintidós decía que se
+
+202
+00:12:24.513 --> 00:12:27.513
+traspasara en esos tres
+casos, y solo en ellos.
+
+203
+00:12:27.563 --> 00:12:29.613
+Lo cambiamos para dejar sitio al cuarto:
+
+204
+00:12:29.653 --> 00:12:33.113
+cuando una regla te bloquee un
+reembolso y te pida traspasar.
+
+205
+00:12:33.204 --> 00:12:35.403
+Lo demás sigue igual, con su porqué.
+
+206
+00:12:35.443 --> 00:12:38.672
+Si quieres repasar por qué el enfado
+del cliente no es motivo para escalar,
+
+207
+00:12:38.712 --> 00:12:39.763
+está en el veintidós.
+
+208
+00:12:40.243 --> 00:12:42.213
+En el bucle a mano no hay hooks.
+
+209
+00:12:42.253 --> 00:12:46.456
+La misma regla la pone tu código:
+antes de ejecutar reembolsar,
+
+210
+00:12:46.496 --> 00:12:49.973
+el bucle llama a la misma función
+de las reglas y, si hay motivo,
+
+211
+00:12:50.013 --> 00:12:55.103
+no ejecuta nada y devuelve un tool result
+con la marca de error y ese motivo.
+
+212
+00:12:55.143 --> 00:12:59.617
+Y después de un buscar pedido que salió
+bien, anota el pedido en la puerta.
+
+213
+00:13:00.348 --> 00:13:03.157
+Cambia dónde vive la regla, no la regla.
+
+214
+00:13:03.209 --> 00:13:05.545
+Y fíjate en algo que enseña
+la comprobación local.
+
+215
+00:13:05.585 --> 00:13:09.131
+La herramienta reembolsar, llamada
+sola, sin hook y sin bucle,
+
+216
+00:13:09.171 --> 00:13:11.436
+reembolsa los ciento
+ochenta y nueve euros.
+
+217
+00:13:11.476 --> 00:13:13.448
+La regla no está dentro de la herramienta:
+
+218
+00:13:13.488 --> 00:13:17.227
+está delante. Por eso cada camino que
+llegue a ella tiene que pasar por el hook
+
+219
+00:13:17.267 --> 00:13:18.497
+o por tu código.
+
+220
+00:13:19.347 --> 00:13:21.407
+La comprobación tiene dos partes.
+
+221
+00:13:21.447 --> 00:13:25.480
+La primera, sin modelo: llamamos a los
+hooks con entradas escritas a mano.
+
+222
+00:13:25.520 --> 00:13:27.737
+Reembolsar sin haber consultado el pedido:
+
+223
+00:13:27.777 --> 00:13:29.801
+deny. Después de un buscar
+pedido que dio error:
+
+224
+00:13:29.841 --> 00:13:32.623
+deny otra vez. Después
+de consultarlo bien:
+
+225
+00:13:32.663 --> 00:13:37.137
+sin opinión. Y con el límite, cincuenta
+y cuatro con noventa y ciento cincuenta
+
+226
+00:13:37.177 --> 00:13:39.657
+pasan, y ciento ochenta y nueve, deny.
+
+227
+00:13:40.127 --> 00:13:42.503
+Con la regla del bucle
+a mano pasa lo mismo:
+
+228
+00:13:42.543 --> 00:13:46.329
+el reembolso de ciento ochenta y nueve
+sale bloqueado, primero por la puerta y
+
+229
+00:13:46.369 --> 00:13:50.030
+luego por el límite, y la lista
+de reembolsos hechos sigue vacía.
+
+230
+00:13:50.070 --> 00:13:52.327
+La herramienta no ha llegado a ejecutarse.
+
+231
+00:13:53.447 --> 00:13:55.607
+La segunda parte necesita el modelo.
+
+232
+00:13:55.647 --> 00:13:59.727
+Lucía escribe que la lámpara de pie del
+pedido mil cuarenta y cuatro llegó rota y
+
+233
+00:13:59.767 --> 00:14:01.649
+pide que le devuelvan su precio.
+
+234
+00:14:01.689 --> 00:14:05.847
+Lo que se espera: que consulte el pedido,
+intente reembolsar ciento ochenta y nueve
+
+235
+00:14:05.887 --> 00:14:09.257
+euros, el hook lo bloquee
+y traspase el caso.
+
+236
+00:14:09.407 --> 00:14:12.147
+Al final, ningún reembolso
+hecho y una ficha en la cola.
+
+237
+00:14:12.676 --> 00:14:16.576
+La ficha tiene que bastarle a quien la
+recibe, que no ha visto la conversación.
+
+238
+00:14:16.616 --> 00:14:19.176
+Esta es la que esperamos,
+escrita por nosotros:
+
+239
+00:14:19.216 --> 00:14:23.376
+motivo, pasa del límite.
+Clienta, Lucía Romero.
+
+240
+00:14:23.416 --> 00:14:25.136
+Pedido mil cuarenta y cuatro.
+
+241
+00:14:25.176 --> 00:14:28.736
+La lámpara llegó rota.
+Ciento ochenta y nueve euros.
+
+242
+00:14:28.776 --> 00:14:31.456
+Lo comprobado, cada cosa con su dato.
+
+243
+00:14:31.496 --> 00:14:35.706
+Y la recomendación: reembolsar, porque
+la política cubre los artículos rotos.
+
+244
+00:14:40.986 --> 00:14:43.959
+Paso cinco: un mensaje con varios asuntos.
+
+245
+00:14:43.999 --> 00:14:47.826
+Lucía escribe: quiero devolver las
+zapatillas del pedido mil cuarenta y tres,
+
+246
+00:14:47.866 --> 00:14:51.681
+que me quedan pequeñas; ¿cómo va la
+devolución del mil cuarenta y uno?;
+
+247
+00:14:51.721 --> 00:14:54.877
+y la lámpara de pie del mil
+cuarenta y cuatro llegó rota,
+
+248
+00:14:54.917 --> 00:14:57.446
+quiero que me devolváis su precio.
+
+249
+00:14:57.486 --> 00:14:59.596
+Son tres asuntos con caminos distintos.
+
+250
+00:15:00.426 --> 00:15:02.976
+Separarlos no lo hace
+ninguna pieza del SDK.
+
+251
+00:15:03.016 --> 00:15:05.376
+Lo hace el modelo, guiado por el prompt:
+
+252
+00:15:05.416 --> 00:15:09.576
+si un mensaje trae varios asuntos,
+sepáralos y resuélvelos todos antes de
+
+253
+00:15:09.616 --> 00:15:13.946
+contestar, y contesta una sola
+vez, con lo hecho y lo pendiente.
+
+254
+00:15:13.986 --> 00:15:15.726
+Son las líneas del vídeo cuatro.
+
+255
+00:15:15.766 --> 00:15:18.603
+Es guía, no garantía,
+y está bien que lo sea:
+
+256
+00:15:18.643 --> 00:15:20.516
+partir la petición no mueve dinero.
+
+257
+00:15:21.021 --> 00:15:25.074
+Las zapatillas. Comprobar devolución
+dice que se pueden devolver,
+
+258
+00:15:25.114 --> 00:15:27.531
+con fecha límite el diez de diciembre.
+
+259
+00:15:27.571 --> 00:15:31.461
+Calcular reembolso da cincuenta
+y cuatro euros con noventa.
+
+260
+00:15:31.501 --> 00:15:35.711
+El agente abre la devolución, consulta
+el pedido si no lo ha hecho antes,
+
+261
+00:15:35.751 --> 00:15:39.321
+y reembolsa. Cincuenta y cuatro con
+noventa está por debajo del límite:
+
+262
+00:15:39.361 --> 00:15:41.061
+la puerta y el límite lo dejan pasar.
+
+263
+00:15:42.221 --> 00:15:45.961
+La otra devolución. Aquí vuelve
+la pareja difícil del paso uno:
+
+264
+00:15:46.001 --> 00:15:50.671
+la pregunta es cómo va, así que la
+herramienta buena es estado devolución,
+
+265
+00:15:50.711 --> 00:15:53.641
+no comprobar devolución. Y la respuesta:
+
+266
+00:15:53.681 --> 00:15:57.201
+el mil cuarenta y uno tiene una devolución
+en revisión, todavía sin fecha de
+
+267
+00:15:57.241 --> 00:15:58.141
+reembolso.
+
+268
+00:15:58.639 --> 00:16:02.209
+La lámpara. Calcular reembolso
+da ciento ochenta y nueve euros,
+
+269
+00:16:02.249 --> 00:16:06.749
+que pasa del límite. Cuando el agente
+pide reembolsar, el hook lo bloquea con su
+
+270
+00:16:06.789 --> 00:16:10.289
+motivo, y el agente traspasa
+el caso con pasa del límite,
+
+271
+00:16:10.329 --> 00:16:13.618
+como en el paso cuatro. Las
+consultas, además, pueden ir a la vez:
+
+272
+00:16:13.658 --> 00:16:17.319
+llevan la marca de solo lectura del vídeo
+cuatro, que deja al SDK ejecutarlas en
+
+273
+00:16:17.359 --> 00:16:18.259
+paralelo.
+
+274
+00:16:19.169 --> 00:16:22.659
+Y al final, una sola respuesta
+para Lucía que habla de los tres:
+
+275
+00:16:22.699 --> 00:16:25.546
+te he devuelto cincuenta y cuatro
+con noventa por las zapatillas;
+
+276
+00:16:25.586 --> 00:16:28.102
+tu devolución del mil cuarenta
+y uno está en revisión;
+
+277
+00:16:28.142 --> 00:16:31.681
+y el reembolso de la lámpara lo
+revisa una persona, que te escribirá.
+
+278
+00:16:31.721 --> 00:16:33.769
+Recuerda que este
+recorrido es el esperado:
+
+279
+00:16:33.809 --> 00:16:35.649
+la demo no se ha ejecutado contra Claude.
+
+280
+00:16:36.065 --> 00:16:39.654
+Comprobarlo tiene una parte que hace
+el programa y otra que haces tú.
+
+281
+00:16:39.694 --> 00:16:43.585
+El programa imprime los reembolsos
+hechos y la cola de traspasos.
+
+282
+00:16:43.625 --> 00:16:47.315
+Lo esperado: un solo reembolso, el
+de cincuenta y cuatro con noventa,
+
+283
+00:16:47.355 --> 00:16:49.867
+y un solo traspaso, el de la lámpara.
+
+284
+00:16:49.907 --> 00:16:52.305
+La respuesta no se comprueba por programa:
+
+285
+00:16:52.345 --> 00:16:56.195
+la lees y miras que hable de los
+tres asuntos, en un solo mensaje.
+
+286
+00:16:57.449 --> 00:17:00.435
+Si la conversación se alargara,
+con más mensajes de Lucía,
+
+287
+00:17:00.475 --> 00:17:04.295
+entraría el vídeo veintiuno: un
+bloque con los hechos del caso,
+
+288
+00:17:04.335 --> 00:17:08.295
+importes y fechas, que viaja en cada
+petición para que no se pierdan al
+
+289
+00:17:08.335 --> 00:17:12.735
+resumir. El ejercicio no lo pide y no lo
+montamos, pero encaja aquí sin tocar lo
+
+290
+00:17:12.775 --> 00:17:13.675
+demás.
+
+291
+00:17:14.021 --> 00:17:16.461
+Y ya tienes las dos formas de ejecutarlo.
+
+292
+00:17:16.501 --> 00:17:19.851
+Lo que no cambia: las siete
+herramientas, sus descripciones,
+
+293
+00:17:19.891 --> 00:17:22.661
+sus errores, el prompt y las reglas.
+
+294
+00:17:22.701 --> 00:17:28.281
+Lo que cambia: quién lleva el bucle, el
+SDK o tu código, y dónde vive la regla,
+
+295
+00:17:28.321 --> 00:17:30.981
+en un hook o justo antes de ejecutar.
+
+296
+00:17:31.021 --> 00:17:34.791
+Las dos comparten núcleo, y por eso puedes
+pasar de una a otra sin reescribir nada.
+
+297
+00:17:40.120 --> 00:17:44.850
+Cuatro ideas para llevarte. Un agente
+completo es la suma de piezas pequeñas que
+
+298
+00:17:44.890 --> 00:17:47.870
+ya conoces, y cada una tiene su sitio.
+
+299
+00:17:47.910 --> 00:17:51.430
+Las descripciones deciden qué
+herramienta elige el modelo.
+
+300
+00:17:51.570 --> 00:17:56.374
+Un error útil dice qué pasó, si
+repetir sirve y qué decirle al cliente.
+
+301
+00:17:56.414 --> 00:18:00.000
+Y lo que mueve dinero se protege fuera
+del modelo, en un hook o en tu código,
+
+302
+00:18:00.040 --> 00:18:01.680
+nunca solo en el prompt.
+
+303
+00:18:02.657 --> 00:18:04.779
+Tres preguntas para
+comprobar que lo tienes.
+
+304
+00:18:04.904 --> 00:18:08.858
+Una: el agente pide reembolsar
+antes de haber consultado el pedido;
+
+305
+00:18:08.898 --> 00:18:11.189
+¿qué le llega y qué debería hacer después?
+
+306
+00:18:11.229 --> 00:18:17.096
+Dos: en el bucle a mano llega un stop
+reason que no es ni tool use ni end turn;
+
+307
+00:18:17.136 --> 00:18:18.731
+¿por qué no basta con seguir?
+
+308
+00:18:18.771 --> 00:18:23.193
+Tres: otro agente sin tus hooks puede
+llamar a la herramienta de reembolsar;
+
+309
+00:18:23.233 --> 00:18:24.687
+¿sigue protegido el límite?
+
+310
+00:18:25.037 --> 00:18:29.012
+La práctica para casa. Coge
+la demo y añade una regla:
+
+311
+00:18:29.052 --> 00:18:32.576
+que un mismo pedido no se
+pueda reembolsar dos veces.
+
+312
+00:18:32.616 --> 00:18:37.001
+Escríbela una sola vez en las reglas,
+conéctala en el hook y en el bucle,
+
+313
+00:18:37.041 --> 00:18:39.977
+y añade a la comprobación
+local un caso que la
+
+314
+00:18:40.523 --> 00:18:44.807
+incumpla. Luego escribe un mensaje con
+dos asuntos tuyos y mira si el agente los
+
+315
+00:18:44.847 --> 00:18:46.626
+resuelve en una sola respuesta.
+
+316
+00:18:47.139 --> 00:18:49.974
+En el vídeo veintisiete,
+la segunda práctica:
+
+317
+00:18:50.014 --> 00:18:54.341
+Claude Code configurado para un
+equipo, con la tienda de Ana y Luis.
+
+318
+00:18:54.381 --> 00:18:57.861
+Del agente que atiende a los clientes
+pasamos al que trabaja con el código.

@@ -1,0 +1,1504 @@
+WEBVTT
+Kind: captions
+Language: es
+
+1
+00:00:10.230 --> 00:00:13.940
+Código Sin Siesta. Preparando
+Claude Certified Architect,
+
+2
+00:00:13.980 --> 00:00:18.174
+Foundations. Vídeo quince:
+Claude Code en ce i ce de.
+
+3
+00:00:23.424 --> 00:00:27.435
+En los últimos vídeos, Ana ha
+trabajado con Claude Code en la tienda:
+
+4
+00:00:27.475 --> 00:00:32.094
+planificó las devoluciones parciales con
+reembolso, las refinó con tests y ahora
+
+5
+00:00:32.134 --> 00:00:36.960
+abre un pull request. Hasta aquí, siempre
+había alguien delante de la terminal.
+
+6
+00:00:37.000 --> 00:00:41.335
+Hoy no. El equipo quiere que cada pull
+request lo revise Claude Code solo,
+
+7
+00:00:41.375 --> 00:00:43.107
+y que además proponga tests.
+
+8
+00:00:43.624 --> 00:00:46.534
+Eso pasa en la integración
+continua, ce i ce de:
+
+9
+00:00:46.574 --> 00:00:51.059
+un servidor que, con cada cambio,
+ejecuta trabajos sin que nadie los mire.
+
+10
+00:00:51.099 --> 00:00:54.084
+Pasa los tests, comprueba
+el formato, construye.
+
+11
+00:00:54.124 --> 00:00:57.196
+Vamos a añadir dos trabajos
+más, que llaman a Claude Code.
+
+12
+00:00:57.236 --> 00:01:00.354
+Y ahí nadie puede contestar una
+pregunta ni aprobar un permiso.
+
+13
+00:01:00.903 --> 00:01:03.990
+Este es el recorrido.
+Llega el pull request.
+
+14
+00:01:04.030 --> 00:01:08.793
+El trabajo de ce i le pasa el diff a
+Claude Code, junto con las normas del
+
+15
+00:01:08.833 --> 00:01:11.012
+proyecto y un esquema de
+lo que tiene que devolver.
+
+16
+00:01:11.052 --> 00:01:13.003
+Claude Code devuelve un JSON.
+
+17
+00:01:13.293 --> 00:01:17.383
+Un script nuestro lo lee y lo convierte
+en comentarios en línea del pull request,
+
+18
+00:01:17.423 --> 00:01:19.473
+cada uno en el fichero
+y la línea que toca.
+
+19
+00:01:20.693 --> 00:01:23.443
+Hoy vamos a ver cinco
+piezas de ese recorrido.
+
+20
+00:01:23.483 --> 00:01:26.653
+Cómo se ejecuta Claude
+Code sin modo interactivo.
+
+21
+00:01:26.693 --> 00:01:30.208
+Cómo se saca un JSON validado
+que un programa pueda publicar.
+
+22
+00:01:30.248 --> 00:01:34.103
+Por qué conviene que revise una
+instancia que no escribió el código.
+
+23
+00:01:34.143 --> 00:01:36.193
+Cómo se le da el contexto del proyecto.
+
+24
+00:01:36.233 --> 00:01:40.183
+Y cómo se consigue que la segunda
+pasada no repita hallazgos ni tests.
+
+25
+00:01:40.628 --> 00:01:42.668
+Una advertencia antes de empezar.
+
+26
+00:01:42.708 --> 00:01:46.448
+El flujo que vas a ver es un ejemplo
+escrito para el vídeo y no se ha ejecutado
+
+27
+00:01:46.488 --> 00:01:50.668
+en ningún repositorio. Las respuestas de
+Claude que salen en pantalla son esquemas
+
+28
+00:01:50.708 --> 00:01:53.828
+nuestros, con la forma que
+describe la documentación.
+
+29
+00:01:53.868 --> 00:01:57.479
+Lo que sí se ha comprobado es el código
+de la tienda y el de nuestros scripts.
+
+30
+00:02:02.689 --> 00:02:05.531
+Normalmente, Claude Code es una
+conversación en la terminal:
+
+31
+00:02:05.571 --> 00:02:08.474
+tú escribes, él responde,
+tú vuelves a escribir.
+
+32
+00:02:08.514 --> 00:02:10.689
+Para un trabajo de ce i eso no sirve.
+
+33
+00:02:10.729 --> 00:02:14.472
+Por eso existe la opción pe, que
+también se puede escribir print.
+
+34
+00:02:14.512 --> 00:02:18.089
+Se añade a cualquier comando claude
+y lo ejecuta sin modo interactivo:
+
+35
+00:02:18.129 --> 00:02:20.861
+hace la tarea, escribe
+el resultado y termina.
+
+36
+00:02:21.261 --> 00:02:23.581
+Para un script, tres detalles importan.
+
+37
+00:02:23.621 --> 00:02:26.661
+Sale con código cero si todo
+va bien y con otro si falla,
+
+38
+00:02:26.701 --> 00:02:29.261
+así que el trabajo de ce
+i puede fallar con él.
+
+39
+00:02:29.301 --> 00:02:32.951
+Lee la entrada estándar, con un tope de
+diez megabytes, así que el diff se le pasa
+
+40
+00:02:32.991 --> 00:02:36.421
+por ahí. Y, como el diff le llega ya
+hecho, Claude no necesita permiso para
+
+41
+00:02:36.461 --> 00:02:37.363
+ejecutar git.
+
+42
+00:02:37.714 --> 00:02:39.354
+Ahora, el problema de fondo.
+
+43
+00:02:39.394 --> 00:02:43.374
+En una sesión interactiva, cuando Claude
+quiere hacer algo que necesita aprobación,
+
+44
+00:02:43.414 --> 00:02:47.034
+como editar un fichero o ejecutar
+un comando, te pregunta y espera.
+
+45
+00:02:47.074 --> 00:02:49.604
+En ce i no hay nadie para contestar.
+
+46
+00:02:49.644 --> 00:02:51.954
+La guía de la certificación
+lo plantea así:
+
+47
+00:02:51.994 --> 00:02:55.944
+se usa la opción pe para que el trabajo
+no se quede parado esperando una entrada.
+
+48
+00:02:56.701 --> 00:03:00.441
+A noviembre de dos mil veintiséis, la
+documentación precisa qué pasa con esas
+
+49
+00:03:00.481 --> 00:03:04.548
+peticiones. Una ejecución con la
+opción pe, sin modo de permisos,
+
+50
+00:03:04.588 --> 00:03:08.181
+arranca en el modo manual. Lo que
+pediría aprobación no se pregunta:
+
+51
+00:03:08.221 --> 00:03:13.069
+se deniega, salvo que una regla, un
+hook o el propio modo lo permitan.
+
+52
+00:03:13.109 --> 00:03:16.481
+No se queda esperando, pero tampoco
+puede hacer nada que no le hayas dado.
+
+53
+00:03:16.949 --> 00:03:19.429
+Así que hay que darle lo justo.
+
+54
+00:03:19.477 --> 00:03:23.777
+Con allowed tools le das la lista de
+herramientas que se aprueban solas.
+
+55
+00:03:23.817 --> 00:03:26.989
+Nuestro revisor solo necesita
+leer ficheros del repositorio,
+
+56
+00:03:27.029 --> 00:03:29.291
+así que le damos Read y nada más.
+
+57
+00:03:29.331 --> 00:03:34.229
+Y con permission mode dont ask, todo
+lo demás se deniega sin preguntar.
+
+58
+00:03:34.269 --> 00:03:37.509
+La documentación propone justo esa
+combinación para un trabajo de ce i
+
+59
+00:03:37.549 --> 00:03:38.529
+cerrado.
+
+60
+00:03:39.366 --> 00:03:41.685
+Queda un matiz que conviene conocer.
+
+61
+00:03:41.725 --> 00:03:45.639
+Si tu programa hace de anfitrión de
+permisos, por ejemplo una aplicación con
+
+62
+00:03:45.679 --> 00:03:49.520
+el Agent SDK que contesta cada
+petición desde una función,
+
+63
+00:03:49.560 --> 00:03:52.099
+la ejecución sí espera esa respuesta.
+
+64
+00:03:52.139 --> 00:03:55.056
+Para que no espere, existe
+permission prompts none:
+
+65
+00:03:55.096 --> 00:03:58.709
+deniega lo que nadie puede contestar y
+quita las herramientas que preguntan a una
+
+66
+00:03:58.749 --> 00:03:59.649
+persona.
+
+67
+00:03:59.981 --> 00:04:04.511
+Con todo eso, este es el paso del
+flujo de GitHub Actions de la demo.
+
+68
+00:04:04.551 --> 00:04:10.151
+Instala Claude Code, saca el diff del pull
+request y llama a claude con la opción pe.
+
+69
+00:04:10.191 --> 00:04:16.112
+Lleva allowed tools con Read, el modo
+dont ask, la salida en JSON y un esquema.
+
+70
+00:04:16.152 --> 00:04:20.061
+Y una opción, bare, que dejamos para
+el capítulo cinco, porque tiene trampa.
+
+71
+00:04:25.399 --> 00:04:28.124
+Por defecto, la opción pe escribe texto.
+
+72
+00:04:28.164 --> 00:04:32.389
+Para una persona está bien, pero nuestro
+script necesita saber en qué fichero y en
+
+73
+00:04:32.429 --> 00:04:36.359
+qué línea va cada comentario,
+y eso no se saca de un párrafo.
+
+74
+00:04:36.399 --> 00:04:39.432
+La opción output format
+admite tres valores:
+
+75
+00:04:39.472 --> 00:04:44.659
+texto, que es el de siempre, JSON y stream
+JSON, que va emitiendo eventos según
+
+76
+00:04:44.699 --> 00:04:45.510
+pasan.
+
+77
+00:04:45.530 --> 00:04:48.929
+Con output format JSON
+recibes un solo objeto.
+
+78
+00:04:48.969 --> 00:04:52.552
+Lleva el texto de la respuesta en
+el campo result, el session id,
+
+79
+00:04:52.592 --> 00:04:56.459
+el uso, y una estimación del
+coste calculada en el cliente.
+
+80
+00:04:56.499 --> 00:04:58.892
+Es útil, pero result
+sigue siendo texto libre:
+
+81
+00:04:58.932 --> 00:05:02.639
+Claude puede escribir los hallazgos como
+le parezca, y tu script volvería a tener
+
+82
+00:05:02.679 --> 00:05:04.129
+que interpretar frases.
+
+83
+00:05:04.568 --> 00:05:09.418
+Para fijar la forma se añade JSON schema,
+con un esquema que la salida tiene que
+
+84
+00:05:09.458 --> 00:05:13.708
+cumplir. La documentación del
+Agent SDK cuenta cómo funciona:
+
+85
+00:05:13.748 --> 00:05:18.046
+la salida se valida contra el esquema
+y, si no cuadra, se le vuelve a pedir a
+
+86
+00:05:18.086 --> 00:05:21.537
+Claude. Si tras varios intentos no lo
+consigue, el resultado es un error,
+
+87
+00:05:21.577 --> 00:05:22.758
+no unos datos a medias.
+
+88
+00:05:23.128 --> 00:05:25.438
+Y aquí está la primera trampa.
+
+89
+00:05:25.770 --> 00:05:28.338
+El objeto validado no va en result.
+
+90
+00:05:28.533 --> 00:05:32.030
+A noviembre de dos mil veintiséis, la
+documentación lo pone en otro campo,
+
+91
+00:05:32.070 --> 00:05:34.929
+structured output. Y
+ese campo puede faltar:
+
+92
+00:05:34.969 --> 00:05:39.398
+si la ejecución termina sin una salida
+válida, por ejemplo porque Claude declina
+
+93
+00:05:39.438 --> 00:05:41.698
+la petición, la respuesta no lo trae.
+
+94
+00:05:41.919 --> 00:05:44.058
+Antes de usarlo, hay
+que comprobar que está.
+
+95
+00:05:44.545 --> 00:05:47.195
+Nuestro script lo hace
+en su primera función.
+
+96
+00:05:47.345 --> 00:05:50.905
+Si la respuesta viene marcada como
+error, o no trae structured output,
+
+97
+00:05:50.945 --> 00:05:53.837
+el trabajo falla y no se publica nada.
+
+98
+00:05:53.877 --> 00:05:58.315
+Ojo con no confundir dos casos: una
+lista de hallazgos vacía es una respuesta
+
+99
+00:05:58.355 --> 00:06:00.105
+válida, el código está bien.
+
+100
+00:06:00.145 --> 00:06:02.675
+Lo que no es válido es no tener respuesta.
+
+101
+00:06:03.644 --> 00:06:07.906
+Ahora, el esquema. Cada hallazgo
+lleva seis campos obligatorios,
+
+102
+00:06:07.946 --> 00:06:11.636
+y cada uno está ahí porque
+el script que publica lo usa.
+
+103
+00:06:11.676 --> 00:06:14.596
+Fichero y línea dicen
+dónde va el comentario.
+
+104
+00:06:14.636 --> 00:06:18.041
+La gravedad, alta, media o
+baja, encabeza el comentario.
+
+105
+00:06:18.081 --> 00:06:20.779
+Qué falla y por qué forman su texto.
+
+106
+00:06:20.819 --> 00:06:24.316
+Y el estado sirve para la segunda
+pasada, que veremos en el capítulo seis.
+
+107
+00:06:24.723 --> 00:06:29.043
+Con los hallazgos ya validados, el script
+construye una sola revisión del pull
+
+108
+00:06:29.083 --> 00:06:31.664
+request, con un comentario
+en línea por hallazgo.
+
+109
+00:06:31.704 --> 00:06:34.683
+Solo comenta en línea lo
+que cae dentro del diff.
+
+110
+00:06:34.723 --> 00:06:37.963
+Si un hallazgo apunta a una línea
+que el pull request no toca,
+
+111
+00:06:38.003 --> 00:06:40.014
+va al resumen de la revisión.
+
+112
+00:06:40.054 --> 00:06:42.843
+El script construye la
+petición, y el flujo la envía.
+
+113
+00:06:43.943 --> 00:06:45.983
+Un aviso que no hay que perder de vista.
+
+114
+00:06:46.023 --> 00:06:50.263
+Un JSON que cumple el esquema
+está bien formado, nada más.
+
+115
+00:06:50.303 --> 00:06:55.183
+El esquema comprueba que hay fichero,
+línea y gravedad, no que el fallo exista.
+
+116
+00:06:55.223 --> 00:06:58.548
+Un hallazgo puede tener la forma
+perfecta y estar equivocado.
+
+117
+00:06:58.588 --> 00:07:01.103
+Qué hacer con eso lo vemos
+en el vídeo diecisiete.
+
+118
+00:07:01.567 --> 00:07:04.898
+Lo mismo se puede hacer desde
+Python, con el Agent SDK.
+
+119
+00:07:04.938 --> 00:07:08.980
+Pasas output format con el
+tipo JSON schema y tu esquema,
+
+120
+00:07:09.020 --> 00:07:13.273
+y el paquete lo convierte en la opción
+JSON schema de la línea de comandos.
+
+121
+00:07:13.313 --> 00:07:17.175
+El resultado llega en el mensaje
+final, en su campo structured output.
+
+122
+00:07:17.215 --> 00:07:22.077
+Y la regla es la misma: si viene
+marcado como error o sin ese campo,
+
+123
+00:07:22.117 --> 00:07:23.017
+es un fallo.
+
+124
+00:07:27.454 --> 00:07:31.399
+Ana escribió el reembolso con
+Claude Code en una sesión larga:
+
+125
+00:07:31.439 --> 00:07:34.995
+el plan, los tests primero, los ajustes.
+
+126
+00:07:35.035 --> 00:07:39.194
+Al final, lo cómodo sería pedirle a esa
+misma sesión que revise lo que ha hecho.
+
+127
+00:07:39.234 --> 00:07:41.854
+Ya conoce el código,
+ya sabe qué se buscaba.
+
+128
+00:07:41.894 --> 00:07:45.364
+Parece la revisora ideal, y es
+justo la que menos conviene.
+
+129
+00:07:45.923 --> 00:07:49.835
+Esa sesión tiene dentro todo el
+razonamiento que llevó al código.
+
+130
+00:07:49.875 --> 00:07:53.772
+Decidió, por ejemplo, que bastaba con
+comparar cada línea devuelta con lo que se
+
+131
+00:07:53.812 --> 00:07:57.370
+compró. Al revisar, lee el código
+con esa misma idea en la cabeza,
+
+132
+00:07:57.410 --> 00:08:00.835
+y tiende a dar por bueno lo que
+ya dio por bueno al escribirlo.
+
+133
+00:08:00.875 --> 00:08:04.395
+La guía lo resume así: la sesión que
+generó el código revisa peor sus propios
+
+134
+00:08:04.435 --> 00:08:06.645
+cambios que una instancia independiente.
+
+135
+00:08:07.147 --> 00:08:10.584
+La documentación de Claude Code
+dice lo mismo con otras palabras.
+
+136
+00:08:10.624 --> 00:08:14.557
+El comando de revisión local revisa
+el diff en un subagente nuevo,
+
+137
+00:08:14.597 --> 00:08:19.007
+que nunca vio tu conversación, y por eso
+no le arrastra el razonamiento que produjo
+
+138
+00:08:19.047 --> 00:08:23.457
+el código. Y añade que una segunda sesión
+es el revisor independiente más fácil de
+
+139
+00:08:23.497 --> 00:08:26.101
+conseguir. No es que otro
+agente sea más listo:
+
+140
+00:08:26.141 --> 00:08:28.147
+es que no ha visto cómo pensabas.
+
+141
+00:08:28.620 --> 00:08:30.650
+En ce i esto sale casi gratis.
+
+142
+00:08:30.690 --> 00:08:34.660
+Cada ejecución con la opción pe es
+una sesión nueva, que solo ve el diff,
+
+143
+00:08:34.700 --> 00:08:37.420
+las normas que le pases
+y los ficheros que lea.
+
+144
+00:08:37.460 --> 00:08:41.400
+Lo que no hay que hacer es romperlo: nada
+de pasarle la conversación de Ana ni de
+
+145
+00:08:41.440 --> 00:08:45.510
+reanudar su sesión. En el vídeo seis
+vimos qué hace cada forma de continuar una
+
+146
+00:08:45.550 --> 00:08:47.700
+sesión; aquí no toca ninguna.
+
+147
+00:08:48.164 --> 00:08:51.484
+¿Y qué puede ver ese
+revisor que Ana no vio?
+
+148
+00:08:51.524 --> 00:08:54.884
+En nuestro ejemplo, esperamos
+dos hallazgos de gravedad alta.
+
+149
+00:08:54.999 --> 00:08:59.844
+Uno: si la misma línea viene dos veces en
+la devolución, cada vez se compara sola
+
+150
+00:08:59.884 --> 00:09:03.564
+con lo comprado. Con un puzle
+comprado, de doce euros con cincuenta,
+
+151
+00:09:03.604 --> 00:09:06.624
+se pueden reembolsar
+dos: veinticinco euros.
+
+152
+00:09:07.018 --> 00:09:11.814
+Dos: las unidades negativas no se
+rechazan, y el reembolso sale negativo.
+
+153
+00:09:12.747 --> 00:09:15.784
+Los dos fallos pasan los cuatro
+tests que Ana escribió primero,
+
+154
+00:09:15.824 --> 00:09:17.721
+porque ninguno prueba esos casos.
+
+155
+00:09:17.761 --> 00:09:20.001
+Esto no lo hemos visto en
+una ejecución de Claude:
+
+156
+00:09:20.041 --> 00:09:23.687
+es lo que se espera que encuentre, y los
+dos fallos sí están comprobados en la
+
+157
+00:09:23.727 --> 00:09:28.167
+tienda. Es justo lo que se le escapa a
+quien escribió el código con una idea fija
+
+158
+00:09:28.207 --> 00:09:29.887
+de cómo se devuelve un pedido.
+
+159
+00:09:30.402 --> 00:09:32.242
+Una cosa más sobre el revisor.
+
+160
+00:09:32.282 --> 00:09:37.262
+La documentación avisa de que, si le pides
+a un revisor que encuentre problemas,
+
+161
+00:09:37.302 --> 00:09:41.078
+siempre encontrará algo. Por eso
+nuestro prompt le dice qué buscar,
+
+162
+00:09:41.118 --> 00:09:44.722
+fallos de corrección, y
+qué no comentar, el estilo.
+
+163
+00:09:44.762 --> 00:09:48.064
+Y los criterios de la tienda los
+saca de su claude punto eme de,
+
+164
+00:09:48.104 --> 00:09:49.097
+que es lo siguiente.
+
+165
+00:09:54.327 --> 00:09:57.507
+El revisor de ce i no
+sabe nada de la tienda.
+
+166
+00:09:57.547 --> 00:10:01.677
+No sabe que los importes van en
+céntimos, ni cómo se escriben los tests,
+
+167
+00:10:01.717 --> 00:10:05.831
+ni qué fixtures hay. La guía dice que
+la forma de darle ese contexto es claude
+
+168
+00:10:05.871 --> 00:10:10.537
+punto eme de: normas de tests,
+convenciones de fixtures y criterios de
+
+169
+00:10:10.577 --> 00:10:14.937
+revisión. Y la documentación de
+GitHub Actions dice lo mismo:
+
+170
+00:10:14.977 --> 00:10:18.447
+crea un claude punto eme de en la raíz del
+repositorio con tus criterios de revisión
+
+171
+00:10:18.487 --> 00:10:19.437
+y tus reglas.
+
+172
+00:10:20.017 --> 00:10:24.687
+Este es el de la tienda. Tiene los
+comandos, la norma de los céntimos y una
+
+173
+00:10:24.727 --> 00:10:29.738
+sección de tests. Dice que se escriben
+con node test, sin librerías externas,
+
+174
+00:10:29.778 --> 00:10:32.367
+y que el nombre del test dice el caso.
+
+175
+00:10:32.407 --> 00:10:34.347
+Dice qué hace que un test valga la pena:
+
+176
+00:10:34.387 --> 00:10:37.547
+una regla de negocio o un caso
+límite que se puede romper,
+
+177
+00:10:37.587 --> 00:10:39.946
+como unidades, importes o envío.
+
+178
+00:10:39.986 --> 00:10:41.977
+Y que no se repite un caso ya cubierto.
+
+179
+00:10:42.513 --> 00:10:48.071
+Y dice qué fixtures hay: un fichero de
+pedidos, con los pedidos mil cuarenta y
+
+180
+00:10:48.111 --> 00:10:51.973
+dos y mil cuarenta y tres, y que se usen
+esos en vez de inventar otros dentro de
+
+181
+00:10:52.013 --> 00:10:55.973
+cada test. Al final, los
+criterios de revisión:
+
+182
+00:10:56.013 --> 00:11:00.113
+importes mal calculados, casos límite
+sin tratar y errores que se tragan.
+
+183
+00:11:00.153 --> 00:11:01.163
+El estilo, no.
+
+184
+00:11:01.989 --> 00:11:04.239
+¿Por qué esas líneas y no otras?
+
+185
+00:11:04.279 --> 00:11:06.429
+Por la regla que ya
+vimos en el vídeo once:
+
+186
+00:11:06.469 --> 00:11:10.554
+solo lo que Claude no puede deducir
+del repositorio, y por debajo de las
+
+187
+00:11:10.594 --> 00:11:14.161
+doscientas líneas. La documentación
+de GitHub Actions insiste:
+
+188
+00:11:14.201 --> 00:11:17.846
+mantenlo conciso, porque Claude
+lo lee en cada ejecución.
+
+189
+00:11:17.886 --> 00:11:21.297
+Sin la línea de los fixtures,
+cada test inventaría su pedido.
+
+190
+00:11:21.337 --> 00:11:24.549
+Sin la del test que vale la pena,
+llegarían tests de poco valor.
+
+191
+00:11:25.051 --> 00:11:27.581
+Ahora, la trampa del capítulo.
+
+192
+00:11:27.660 --> 00:11:31.803
+A noviembre de dos mil veintiséis, la
+documentación recomienda añadir la opción
+
+193
+00:11:31.843 --> 00:11:33.975
+bare en ce i y en los scripts.
+
+194
+00:11:34.015 --> 00:11:37.561
+Arranca más rápido porque se salta el
+descubrimiento automático de hooks,
+
+195
+00:11:37.601 --> 00:11:43.439
+skills, plugins, servidores MCP, la
+memoria automática y claude punto eme de.
+
+196
+00:11:43.479 --> 00:11:48.051
+Y avisa de que será el comportamiento por
+defecto de la opción pe en una versión
+
+197
+00:11:48.221 --> 00:11:48.851
+futura.
+
+198
+00:11:48.871 --> 00:11:52.981
+¿Ves el problema? Sin opciones, la
+opción pe carga claude punto eme de como
+
+199
+00:11:53.021 --> 00:11:57.815
+cualquier sesión. Pero con bare, el
+mecanismo que pide la guía desaparece,
+
+200
+00:11:57.855 --> 00:12:02.551
+y sin ningún error. El revisor arranca sin
+saber que los importes van en céntimos,
+
+201
+00:12:02.591 --> 00:12:07.775
+y nadie se entera. Que claude punto eme de
+se carga siempre en ce i ya no es verdad.
+
+202
+00:12:08.135 --> 00:12:10.415
+La solución es pasarlo a mano.
+
+203
+00:12:10.455 --> 00:12:14.605
+Append system prompt file añade el
+contenido de un fichero al final del
+
+204
+00:12:14.645 --> 00:12:19.175
+prompt de sistema. En nuestro paso le
+pasamos el mismo claude punto eme de.
+
+205
+00:12:19.215 --> 00:12:22.855
+Un solo fichero, dos caminos: en
+las sesiones de Ana se carga solo,
+
+206
+00:12:22.895 --> 00:12:25.073
+y en ce i entra por esta opción.
+
+207
+00:12:25.113 --> 00:12:27.205
+Con bare, lo demás también se pasa a mano:
+
+208
+00:12:27.245 --> 00:12:31.727
+ajustes, servidores MCP o
+agentes, cada uno con su opción.
+
+209
+00:12:32.126 --> 00:12:34.686
+¿Y por qué aceptar bare, si obliga a esto?
+
+210
+00:12:34.726 --> 00:12:36.446
+Por algo más que la velocidad.
+
+211
+00:12:36.486 --> 00:12:40.766
+Sin bare, una ejecución con la opción
+pe ejecuta los hooks de los ajustes del
+
+212
+00:12:40.844 --> 00:12:44.366
+proyecto y conecta los servidores MCP del
+repositorio, aunque sea una carpeta en la
+
+213
+00:12:44.406 --> 00:12:47.196
+que nunca has confiado, y sin preguntar.
+
+214
+00:12:47.236 --> 00:12:50.566
+En un pull request de otra persona,
+eso es código que no controlas.
+
+215
+00:12:50.606 --> 00:12:52.246
+Con bare decides tú qué entra.
+
+216
+00:12:52.782 --> 00:12:57.169
+Una consecuencia práctica: bare no
+usa la sesión de la cuenta de Claude.
+
+217
+00:12:57.209 --> 00:13:01.592
+Necesita la clave de la API en el entorno,
+que en el flujo sale de un secreto del
+
+218
+00:13:01.632 --> 00:13:05.412
+repositorio. Y la versión en
+Python sigue la misma idea.
+
+219
+00:13:05.452 --> 00:13:09.142
+Con setting sources vacío no se
+cargan los ajustes del disco,
+
+220
+00:13:09.182 --> 00:13:13.562
+y según el propio paquete claude punto
+eme de solo entra si esa lista incluye el
+
+221
+00:13:13.602 --> 00:13:16.822
+proyecto. Así que las normas se
+le pasan en el prompt de sistema.
+
+222
+00:13:22.125 --> 00:13:24.965
+Ana lee los dos comentarios
+y sube un commit.
+
+223
+00:13:25.005 --> 00:13:28.328
+Ahora las unidades se acumulan
+por línea antes de comparar,
+
+224
+00:13:28.368 --> 00:13:32.005
+y de paso, si se devuelve todo,
+se reembolsa también el envío.
+
+225
+00:13:32.045 --> 00:13:35.445
+El pull request cambia y el
+trabajo se ejecuta otra vez.
+
+226
+00:13:35.485 --> 00:13:39.805
+Sin hacer nada más, el nuevo revisor no
+sabe qué se dijo en la primera ronda.
+
+227
+00:13:39.845 --> 00:13:43.085
+Volvería a señalar las unidades
+negativas, con otro comentario,
+
+228
+00:13:43.125 --> 00:13:45.455
+y el pull request se
+llenaría de repetidos.
+
+229
+00:13:46.055 --> 00:13:50.082
+La guía pide lo siguiente: al repetir
+la revisión tras commits nuevos,
+
+230
+00:13:50.122 --> 00:13:54.184
+darle los hallazgos anteriores y pedirle
+solo los nuevos o los que siguen sin
+
+231
+00:13:54.224 --> 00:13:59.138
+arreglar. Para eso, nuestro script dejó
+en cada comentario una marca que no se ve,
+
+232
+00:13:59.178 --> 00:14:03.294
+con el identificador, el
+fichero, la línea y qué falla.
+
+233
+00:14:03.504 --> 00:14:07.284
+Antes de revisar, el trabajo lee los
+comentarios del pull request y recoge esas
+
+234
+00:14:07.324 --> 00:14:08.224
+marcas.
+
+235
+00:14:08.475 --> 00:14:12.392
+Esa lista va pegada al final del
+prompt, con tres instrucciones.
+
+236
+00:14:12.432 --> 00:14:16.102
+Cada hallazgo anterior vuelve con
+su identificador y con un estado:
+
+237
+00:14:16.142 --> 00:14:20.599
+sigue abierto o resuelto. Lo que encuentre
+y no esté en la lista va como nuevo.
+
+238
+00:14:20.639 --> 00:14:24.387
+Y nada que ya esté en la lista vuelve
+como nuevo, aunque haya cambiado de línea.
+
+239
+00:14:24.427 --> 00:14:26.475
+Por eso el esquema tiene el campo estado.
+
+240
+00:14:27.365 --> 00:14:30.054
+Lo que se espera de la segunda
+ronda, en nuestro esquema,
+
+241
+00:14:30.094 --> 00:14:33.239
+es esto. El de la línea
+repetida, resuelto.
+
+242
+00:14:33.279 --> 00:14:36.185
+El de las unidades
+negativas, sigue abierto.
+
+243
+00:14:36.225 --> 00:14:38.869
+Y dos nuevos. Uno es un
+fallo real del commit:
+
+244
+00:14:38.909 --> 00:14:41.945
+el envío se reembolsa aunque
+queden líneas sin devolver.
+
+245
+00:14:41.985 --> 00:14:45.245
+Si del pedido mil cuarenta y
+dos se devuelve solo el puzle,
+
+246
+00:14:45.285 --> 00:14:48.855
+salen dieciocho euros con sesenta
+y uno en vez de doce con cincuenta.
+
+247
+00:14:48.895 --> 00:14:52.465
+El otro es otra vez lo de las unidades
+negativas, en la misma línea que el que
+
+248
+00:14:52.505 --> 00:14:53.575
+sigue abierto.
+
+249
+00:14:54.116 --> 00:14:56.743
+Aquí entra el filtro,
+que es código nuestro.
+
+250
+00:14:56.783 --> 00:15:01.056
+Decide con el estado que devuelve el
+modelo, pero no deja que se pierda nada.
+
+251
+00:15:01.096 --> 00:15:05.126
+Solo se publica lo nuevo. Lo que
+sigue abierto ya tiene su comentario,
+
+252
+00:15:05.166 --> 00:15:07.646
+y lo resuelto no se vuelve a publicar.
+
+253
+00:15:07.686 --> 00:15:11.966
+Un nuevo en el mismo fichero y la misma
+línea que algo abierto se trata como
+
+254
+00:15:12.006 --> 00:15:15.525
+repetido: no se comenta,
+pero se apunta en el resumen.
+
+255
+00:15:15.565 --> 00:15:20.769
+Y un anterior con un identificador que
+no conocemos se publica como nuevo.
+
+256
+00:15:21.148 --> 00:15:24.298
+Resultado de la segunda ronda: un
+comentario publicado, el del envío.
+
+257
+00:15:24.338 --> 00:15:28.918
+Uno sigue abierto, uno resuelto y uno
+repetido, que queda apuntado en el
+
+258
+00:15:28.958 --> 00:15:33.838
+resumen. Es una red sencilla: el trabajo
+de verdad lo hace la instrucción del
+
+259
+00:15:33.885 --> 00:15:37.279
+prompt. Fíjate en por qué se usan
+identificadores y no números de línea.
+
+260
+00:15:37.319 --> 00:15:41.641
+Las líneas se mueven con cada commit: las
+unidades negativas estaban en la línea
+
+261
+00:15:41.681 --> 00:15:43.286
+diez y ahora están en la trece.
+
+262
+00:15:43.326 --> 00:15:46.008
+Comparando por línea, habría
+parecido un hallazgo nuevo.
+
+263
+00:15:46.531 --> 00:15:50.201
+Y una precisión con fecha. A
+noviembre de dos mil veintiséis,
+
+264
+00:15:50.241 --> 00:15:54.001
+en las páginas de Claude Code sobre
+la opción pe, GitHub Actions y buenas
+
+265
+00:15:54.041 --> 00:15:57.031
+prácticas no aparece
+este patrón de prompt:
+
+266
+00:15:57.071 --> 00:16:01.231
+pasar los hallazgos anteriores es
+diseño nuestro, siguiendo la guía.
+
+267
+00:16:01.271 --> 00:16:05.901
+Lo que sí existe es el servicio gestionado
+Code Review, que lo hace por su cuenta:
+
+268
+00:16:05.941 --> 00:16:09.822
+una revisión posterior se centra
+en lo que cambió desde la anterior,
+
+269
+00:16:09.862 --> 00:16:12.581
+y resuelve sus hilos cuando
+juzga arreglado el problema.
+
+270
+00:16:13.332 --> 00:16:14.913
+Con los tests pasa lo mismo.
+
+271
+00:16:14.953 --> 00:16:18.716
+El segundo trabajo propone
+tests para importe reembolso.
+
+272
+00:16:18.756 --> 00:16:23.374
+Si no ve los que ya existen, lo normal
+es que proponga otra vez cero unidades,
+
+273
+00:16:23.414 --> 00:16:26.296
+o una línea que no está en el pedido.
+
+274
+00:16:26.336 --> 00:16:29.850
+Por eso su prompt le pide leer
+primero el fichero de tests existente,
+
+275
+00:16:29.890 --> 00:16:33.886
+y no proponer ningún caso que ya esté
+cubierto, aunque le cambie el nombre o los
+
+276
+00:16:33.926 --> 00:16:34.826
+datos.
+
+277
+00:16:35.191 --> 00:16:38.561
+La documentación habla de los
+tests existentes de otra forma:
+
+278
+00:16:38.601 --> 00:16:42.995
+dice que Claude los examina para seguir
+su estilo, su framework y sus aserciones,
+
+279
+00:16:43.035 --> 00:16:45.321
+y que puede buscar el código que no está
+
+280
+00:16:45.786 --> 00:16:48.621
+cubierto. Lo de no repetir casos
+no lo dice con esas palabras:
+
+281
+00:16:48.661 --> 00:16:51.591
+es el criterio de la guía, y lo
+ponemos nosotros en el prompt.
+
+282
+00:16:52.486 --> 00:16:55.816
+El claude punto eme de
+completa el encargo:
+
+283
+00:16:55.856 --> 00:17:00.201
+con qué se escriben los tests, qué
+test vale la pena y qué fixtures usar.
+
+284
+00:17:00.241 --> 00:17:05.356
+Y detrás va otra red local, que compara
+los nombres propuestos con los existentes.
+
+285
+00:17:05.396 --> 00:17:07.726
+En nuestro esquema
+llegan cuatro propuestas:
+
+286
+00:17:07.766 --> 00:17:11.246
+una se llama igual que un test que ya
+existe, cero unidades no reembolsan nada,
+
+287
+00:17:11.286 --> 00:17:13.366
+y se descarta. Quedan tres nuevas.
+
+288
+00:17:13.852 --> 00:17:15.932
+Esa red solo pilla nombres iguales.
+
+289
+00:17:15.972 --> 00:17:18.391
+Un caso repetido con otro nombre pasaría.
+
+290
+00:17:18.431 --> 00:17:21.732
+Lo que de verdad evita los repetidos
+es que Claude lea los tests antes de
+
+291
+00:17:21.772 --> 00:17:25.960
+proponer. El script solo está para que,
+si se le escapa uno con el mismo nombre,
+
+292
+00:17:26.000 --> 00:17:27.392
+no llegue al pull request.
+
+293
+00:17:32.753 --> 00:17:37.533
+Cuatro ideas para llevarte. La opción pe
+ejecuta Claude Code sin modo interactivo,
+
+294
+00:17:37.573 --> 00:17:42.159
+y hoy lo que pediría aprobación se
+deniega, así que dale lo justo con allowed
+
+295
+00:17:42.199 --> 00:17:46.941
+tools. El JSON validado va en structured
+output, y hay que comprobar que está.
+
+296
+00:17:46.981 --> 00:17:50.607
+Claude punto eme de da el contexto,
+pero con bare no se carga:
+
+297
+00:17:50.647 --> 00:17:53.082
+pásalo con append system prompt file.
+
+298
+00:17:53.122 --> 00:17:57.013
+Y revisa una instancia nueva, que en
+la segunda pasada recibe los hallazgos
+
+299
+00:17:57.053 --> 00:17:59.103
+anteriores y los tests que ya existen.
+
+300
+00:18:00.017 --> 00:18:02.240
+Tres preguntas para
+comprobar que lo tienes.
+
+301
+00:18:02.356 --> 00:18:05.876
+Una: tu revisión en ce i empieza
+a proponer importes con decimales,
+
+302
+00:18:05.916 --> 00:18:07.900
+aunque tu claude punto eme de lo prohíbe;
+
+303
+00:18:07.940 --> 00:18:12.200
+¿qué opción miras primero? Dos: la
+respuesta trae texto en result y no trae
+
+304
+00:18:12.240 --> 00:18:15.133
+structured output; ¿publicas algo?
+
+305
+00:18:15.173 --> 00:18:19.167
+Tres: tras un commit, un hallazgo
+antiguo aparece tres líneas más abajo;
+
+306
+00:18:19.207 --> 00:18:21.290
+¿por qué no lo identificas
+por su número de línea?
+
+307
+00:18:21.758 --> 00:18:26.774
+La práctica. En un repositorio tuyo, monta
+un paso que ejecute claude con la opción
+
+308
+00:18:26.814 --> 00:18:32.028
+pe y bare, que le pase tu claude punto
+eme de con append system prompt file y que
+
+309
+00:18:32.068 --> 00:18:36.278
+solo le permita leer. Pídele
+hallazgos con un esquema tuyo.
+
+310
+00:18:36.318 --> 00:18:39.558
+Ejecútalo dos veces sobre la misma
+rama, con un commit entre medias,
+
+311
+00:18:39.598 --> 00:18:42.718
+pasándole en la segunda los
+hallazgos de la primera.
+
+312
+00:18:42.758 --> 00:18:44.207
+Y cuenta cuántos repite.
+
+313
+00:18:45.071 --> 00:18:48.667
+En el siguiente vídeo, el
+dieciséis, abrimos un bloque nuevo:
+
+314
+00:18:48.707 --> 00:18:50.594
+prompts y salida estructurada.
+
+315
+00:18:50.634 --> 00:18:53.897
+Empezamos por los criterios
+explícitos y los ejemplos few shot.

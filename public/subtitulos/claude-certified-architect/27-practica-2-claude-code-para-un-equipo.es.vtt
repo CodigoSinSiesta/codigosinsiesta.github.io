@@ -1,0 +1,1667 @@
+WEBVTT
+Kind: captions
+Language: es
+
+1
+00:00:10.220 --> 00:00:14.443
+Código Sin Siesta. Preparando
+Claude Certified Architect,
+
+2
+00:00:14.483 --> 00:00:20.109
+Foundations. Vídeo veintisiete: práctica
+dos, Claude Code para un equipo.
+
+3
+00:00:25.369 --> 00:00:27.859
+Luis acaba de entrar en
+el equipo de la tienda.
+
+4
+00:00:27.899 --> 00:00:32.069
+Clona el repositorio, abre Claude Code
+y quiere que le trabaje igual que a Ana:
+
+5
+00:00:32.109 --> 00:00:36.571
+con las mismas normas, las mismas
+herramientas y los mismos servidores.
+
+6
+00:00:36.611 --> 00:00:41.188
+Y que lo suyo, sus preferencias y sus
+pruebas, no le llegue a nadie más.
+
+7
+00:00:41.228 --> 00:00:44.689
+Esa es la práctica de hoy: dejar un
+repositorio listo para un equipo.
+
+8
+00:00:45.307 --> 00:00:48.457
+No hay nada nuevo. Cada pieza la
+construimos en un vídeo anterior:
+
+9
+00:00:48.497 --> 00:00:52.697
+las normas y las reglas en el once, la
+skill en el doce, los servidores eme ce pe
+
+10
+00:00:52.737 --> 00:00:56.627
+en el diez, y el plan frente a
+la ejecución directa en el trece.
+
+11
+00:00:56.667 --> 00:01:00.857
+Hoy las juntamos en un solo repositorio y,
+sobre todo, comprobamos que cada una hace
+
+12
+00:01:00.897 --> 00:01:01.797
+lo que dice.
+
+13
+00:01:02.216 --> 00:01:06.187
+El ejercicio tiene cinco pasos,
+y cada uno tiene dos mitades:
+
+14
+00:01:06.227 --> 00:01:10.416
+construir y comprobar. Uno,
+las normas del proyecto.
+
+15
+00:01:10.456 --> 00:01:13.937
+Dos, las reglas que solo
+entran con ciertos ficheros.
+
+16
+00:01:13.977 --> 00:01:17.961
+Tres, una skill que trabaja aparte,
+con las herramientas recortadas.
+
+17
+00:01:18.001 --> 00:01:21.576
+Cuatro, un servidor eme ce pe
+del equipo y otro personal.
+
+18
+00:01:21.616 --> 00:01:25.806
+Y cinco, tres encargos de distinta
+dificultad, para ver cuándo compensa
+
+19
+00:01:25.846 --> 00:01:26.746
+planificar.
+
+20
+00:01:27.071 --> 00:01:31.809
+Este es el mapa. En la raíz, el claude
+punto eme de del proyecto y sus normas,
+
+21
+00:01:31.849 --> 00:01:36.425
+del vídeo once. En la carpeta punto
+claude, las reglas, también del once,
+
+22
+00:01:36.465 --> 00:01:39.477
+y la skill y el subagente, del doce.
+
+23
+00:01:39.517 --> 00:01:42.379
+Al lado, punto eme ce pe punto
+json y la carpeta del servidor,
+
+24
+00:01:42.419 --> 00:01:46.337
+del diez. Y fuera del
+árbol, lo que no va a git:
+
+25
+00:01:46.377 --> 00:01:50.979
+la carpeta personal de Ana, la de Luis
+y la configuración eme ce pe de Luis.
+
+26
+00:01:51.518 --> 00:01:55.238
+Cada fichero está copiado de la demo
+de su vídeo, sin tocar el original,
+
+27
+00:01:55.278 --> 00:01:58.718
+y lleva en su primera línea de
+dónde viene y si ha cambiado algo.
+
+28
+00:01:58.758 --> 00:02:01.078
+Han cambiado tres cosas,
+que veremos en su paso:
+
+29
+00:02:01.118 --> 00:02:05.148
+el subagente de la skill, una frase
+del servidor y el número de tests de un
+
+30
+00:02:05.188 --> 00:02:08.754
+encargo. Y hay una pieza nueva,
+la migración del paso cinco.
+
+31
+00:02:09.154 --> 00:02:11.024
+Hay que reconciliar una cosa.
+
+32
+00:02:11.064 --> 00:02:15.014
+El vídeo diez usaba otra rama de la
+tienda, con todo el código en una sola
+
+33
+00:02:15.054 --> 00:02:18.971
+carpeta. Aquí su servidor se copia
+sobre el árbol del vídeo once,
+
+34
+00:02:19.011 --> 00:02:20.714
+que tiene una carpeta
+
+35
+00:02:21.231 --> 00:02:24.204
+por módulo. Las rutas siguen valiendo,
+porque el servidor vive en su propia
+
+36
+00:02:24.244 --> 00:02:27.974
+carpeta, en la raíz. Solo una descripción
+nombraba una carpeta de datos de prueba
+
+37
+00:02:28.014 --> 00:02:29.994
+que aquí no existe, y la hemos cambiado.
+
+38
+00:02:30.469 --> 00:02:33.529
+Y la tienda arranca donde
+la dejó el vídeo catorce:
+
+39
+00:02:33.569 --> 00:02:38.029
+con el cálculo del reembolso de una
+devolución y la función que escribe euros
+
+40
+00:02:38.069 --> 00:02:40.839
+ya arreglados, cada uno con sus tests.
+
+41
+00:02:40.879 --> 00:02:43.789
+En total, dieciséis tests, y pasan todos.
+
+42
+00:02:44.829 --> 00:02:46.855
+Para comprobar hay dos programas.
+
+43
+00:02:46.917 --> 00:02:51.855
+Uno es local y no llama a Claude: lee
+las cabeceras, evalúa los patrones,
+
+44
+00:02:51.895 --> 00:02:54.395
+arranca el servidor y pasa los tests.
+
+45
+00:02:54.435 --> 00:02:59.555
+El otro usa el Agent SDK y lanza los
+encargos sobre una copia de la tienda.
+
+46
+00:02:59.595 --> 00:03:02.565
+Lo que pasa dentro de una sesión
+interactiva lo contamos según la
+
+47
+00:03:02.605 --> 00:03:05.925
+documentación: es lo que se
+espera, no una sesión grabada.
+
+48
+00:03:06.409 --> 00:03:08.289
+Y un aviso práctico antes de empezar.
+
+49
+00:03:08.329 --> 00:03:10.989
+Estos ficheros son
+configuración de verdad.
+
+50
+00:03:11.029 --> 00:03:15.449
+Si abres el repositorio del curso con
+Claude Code y tocas algo de la tienda,
+
+51
+00:03:15.489 --> 00:03:19.290
+sus normas, sus reglas y su
+skill se cargan en tu sesión.
+
+52
+00:03:19.330 --> 00:03:23.419
+Por eso la tienda vive en una carpeta
+de la demo, y los dos programas trabajan
+
+53
+00:03:23.459 --> 00:03:25.141
+sobre una copia fuera del repositorio.
+
+54
+00:03:30.451 --> 00:03:34.421
+Paso uno: un claude punto eme de del
+proyecto con las normas de código y de
+
+55
+00:03:34.461 --> 00:03:37.591
+tests que valen para todos. Es
+el del vídeo once, tal cual.
+
+56
+00:03:37.631 --> 00:03:42.394
+Tres normas: los importes en céntimos,
+los textos de usted y cada módulo con sus
+
+57
+00:03:42.434 --> 00:03:46.971
+tests al lado. Y dos arroba import, uno
+para los comandos del proyecto y otro para
+
+58
+00:03:47.011 --> 00:03:48.121
+el flujo de ramas.
+
+59
+00:03:48.646 --> 00:03:51.436
+Fíjate en el reparto,
+porque es la mitad del paso.
+
+60
+00:03:51.476 --> 00:03:55.236
+En el fichero del proyecto solo va
+lo que vale para cualquier cambio.
+
+61
+00:03:55.276 --> 00:03:58.656
+Cómo se escribe un test va en una
+regla, que vemos en el paso dos.
+
+62
+00:03:58.696 --> 00:04:02.976
+Y lo que solo importa a devoluciones o a
+tickets va en el claude punto eme de de su
+
+63
+00:04:03.016 --> 00:04:05.836
+carpeta, que entra cuando
+Claude toca un fichero de allí.
+
+64
+00:04:06.261 --> 00:04:11.381
+Ahora, lo que no va a git. Ana tiene
+su claude punto eme de de usuario,
+
+65
+00:04:11.421 --> 00:04:14.151
+con sus preferencias, y su
+claude punto local punto eme de,
+
+66
+00:04:14.191 --> 00:04:18.661
+con la dirección de su tienda de
+pruebas, que el gitignore deja fuera.
+
+67
+00:04:18.701 --> 00:04:21.501
+Luis tiene el suyo de usuario,
+con otras preferencias:
+
+68
+00:04:21.541 --> 00:04:25.271
+los pasos numerados, y que Claude le
+diga qué ficheros va a tocar antes de
+
+69
+00:04:25.311 --> 00:04:26.211
+cambiarlos.
+
+70
+00:04:26.731 --> 00:04:29.138
+La comprobación de este
+paso es una pregunta:
+
+71
+00:04:29.178 --> 00:04:31.756
+¿le llega a Luis lo mismo que a Ana?
+
+72
+00:04:32.246 --> 00:04:34.226
+Pon las dos sesiones lado a lado.
+
+73
+00:04:34.268 --> 00:04:38.831
+Arriba, lo del proyecto: el claude punto
+eme de con sus dos imports y la regla de
+
+74
+00:04:38.871 --> 00:04:42.220
+estilo. Es igual en las dos columnas,
+porque viene del repositorio.
+
+75
+00:04:42.260 --> 00:04:45.640
+Abajo, lo personal, y ahí
+cada columna es distinta.
+
+76
+00:04:45.990 --> 00:04:49.046
+Los ficheros no se pisan: se suman.
+
+77
+00:04:49.086 --> 00:04:53.195
+Claude Code junta todos los que encuentra,
+de lo más general a lo más concreto,
+
+78
+00:04:53.235 --> 00:04:58.200
+y ninguno sustituye a otro. Por eso las
+preferencias de Luis no deben contradecir
+
+79
+00:04:58.240 --> 00:05:02.263
+una norma del equipo: si dos instrucciones
+chocan, la documentación avisa de que
+
+80
+00:05:02.303 --> 00:05:04.860
+Claude puede quedarse con
+cualquiera de las dos.
+
+81
+00:05:05.721 --> 00:05:07.408
+¿Cómo lo ve Luis en su sesión?
+
+82
+00:05:07.448 --> 00:05:10.623
+Con el comando context,
+seguido de la palabra all.
+
+83
+00:05:10.663 --> 00:05:14.205
+Bajo el título Memory files salen los
+ficheros de instrucciones que se han
+
+84
+00:05:14.245 --> 00:05:16.974
+cargado al arrancar. Lo
+que se espera en la suya:
+
+85
+00:05:17.014 --> 00:05:20.488
+el claude punto eme de del
+proyecto y su fichero de usuario.
+
+86
+00:05:20.528 --> 00:05:24.072
+Ni el fichero local de Ana ni sus
+preferencias, que están en otra máquina.
+
+87
+00:05:24.422 --> 00:05:28.033
+Y el comando memory lista los ficheros
+de memoria de usuario y de proyecto,
+
+88
+00:05:28.073 --> 00:05:31.755
+también los que todavía no existen,
+y te deja abrirlos para editarlos.
+
+89
+00:05:31.795 --> 00:05:35.395
+Si una norma que Ana da por hecha no está
+en ningún fichero de la lista de Luis,
+
+90
+00:05:35.435 --> 00:05:39.562
+a Luis no le llega. Es justo el fallo del
+vídeo once, ahora comprobado antes de que
+
+91
+00:05:39.602 --> 00:05:40.502
+pase.
+
+92
+00:05:41.398 --> 00:05:43.594
+La parte local la hace el
+programa de comprobación.
+
+93
+00:05:43.634 --> 00:05:47.081
+Mira que cada arroba import
+apunta a un fichero que existe,
+
+94
+00:05:47.121 --> 00:05:52.502
+los seis de los tres claude punto eme de,
+y que el gitignore deja fuera el fichero
+
+95
+00:05:52.569 --> 00:05:55.142
+local. Lo que no puede mirar
+es qué carga Claude Code:
+
+96
+00:05:55.182 --> 00:05:56.491
+eso solo se ve en la sesión.
+
+97
+00:06:01.711 --> 00:06:05.941
+Paso dos: reglas en la carpeta
+rules, dentro de punto claude,
+
+98
+00:06:05.981 --> 00:06:09.741
+con patrones de ruta en la cabecera,
+para distintas zonas del código.
+
+99
+00:06:09.781 --> 00:06:11.181
+Las tres son del vídeo once.
+
+100
+00:06:11.221 --> 00:06:13.701
+La de estilo no tiene
+cabecera y carga siempre.
+
+101
+00:06:13.741 --> 00:06:16.101
+La de envío lleva el patrón de su carpeta:
+
+102
+00:06:16.141 --> 00:06:20.161
+es la regla de un módulo. Y la de tests
+lleva el patrón de todos los ficheros de
+
+103
+00:06:20.201 --> 00:06:21.751
+test, estén donde estén.
+
+104
+00:06:22.970 --> 00:06:26.297
+Recuerda cuándo entran.
+No al abrir la sesión:
+
+105
+00:06:26.337 --> 00:06:30.435
+una regla con paths se carga cuando
+Claude lee, escribe o edita un fichero que
+
+106
+00:06:30.475 --> 00:06:34.885
+coincide, o cuando lo mira desde la
+terminal con un comando que cuenta como
+
+107
+00:06:34.925 --> 00:06:38.765
+lectura. Y el patrón se cuenta desde la
+carpeta que contiene el punto claude de la
+
+108
+00:06:38.805 --> 00:06:40.935
+regla, que aquí es la raíz de la tienda.
+
+109
+00:06:41.456 --> 00:06:43.676
+Primera comprobación, en local.
+
+110
+00:06:43.716 --> 00:06:47.446
+El programa recorre los ficheros de
+código de la tienda, trece en total,
+
+111
+00:06:47.486 --> 00:06:49.876
+y evalúa cada patrón contra
+
+112
+00:06:50.643 --> 00:06:52.856
+cada uno. La regla de
+envío coincide con tres:
+
+113
+00:06:52.896 --> 00:06:55.696
+el código del envío,
+su test y las tarifas.
+
+114
+00:06:55.736 --> 00:06:58.452
+La de tests, con los
+siete ficheros de test.
+
+115
+00:06:58.492 --> 00:07:01.986
+Y cuatro no hacen entrar ninguna:
+el carrito, las devoluciones,
+
+116
+00:07:02.026 --> 00:07:03.696
+el reembolso y el ticket.
+
+117
+00:07:04.667 --> 00:07:06.987
+Esa tabla no dice qué carga Claude Code:
+
+118
+00:07:07.027 --> 00:07:11.577
+dice qué patrones coinciden, con el
+glob de Python, y es orientativa.
+
+119
+00:07:11.617 --> 00:07:15.147
+Pero pilla los errores tontos: un patrón
+que no llega a la carpeta que creías,
+
+120
+00:07:15.187 --> 00:07:19.217
+o una cabecera mal escrita. Ese
+segundo error es silencioso:
+
+121
+00:07:19.257 --> 00:07:23.247
+si el YAML no se puede leer, Claude Code
+ignora la cabecera y carga la regla como
+
+122
+00:07:23.287 --> 00:07:25.467
+si no tuviera paths. O sea, siempre.
+
+123
+00:07:25.957 --> 00:07:28.477
+Segunda comprobación, en la sesión.
+
+124
+00:07:28.557 --> 00:07:31.517
+Luis le pide a Claude que
+lea el código del envío:
+
+125
+00:07:31.557 --> 00:07:34.597
+entra la regla de envío. Después, su test:
+
+126
+00:07:34.637 --> 00:07:37.240
+entran las dos, envío y tests.
+
+127
+00:07:37.280 --> 00:07:39.637
+Y el carrito: ninguna de las dos.
+
+128
+00:07:39.677 --> 00:07:42.205
+Es lo que se espera
+según la documentación.
+
+129
+00:07:42.245 --> 00:07:46.707
+Para dejarlo registrado está el hook
+del vídeo once, instructions loaded,
+
+130
+00:07:46.747 --> 00:07:50.567
+que apunta cada fichero de
+instrucciones que se carga y por qué.
+
+131
+00:07:51.513 --> 00:07:55.532
+Y la ventaja de una regla por tipo
+de fichero se ve en el paso cinco.
+
+132
+00:07:55.572 --> 00:07:59.094
+La migración crea un test
+nuevo, en una carpeta nueva.
+
+133
+00:07:59.134 --> 00:08:03.477
+La regla de tests lo cubre sin tocarla,
+y el programa lo comprueba después de
+
+134
+00:08:03.517 --> 00:08:06.877
+aplicar nuestra solución. Una
+regla que sigue la convención,
+
+135
+00:08:06.917 --> 00:08:10.167
+y no el árbol, vale también
+para el módulo de mañana.
+
+136
+00:08:15.464 --> 00:08:21.204
+Paso tres: una skill de proyecto, en la
+carpeta skills dentro de punto claude,
+
+137
+00:08:21.244 --> 00:08:24.944
+que corre en un contexto aparte
+y con las herramientas acotadas.
+
+138
+00:08:24.984 --> 00:08:29.764
+Es mapa importes, del vídeo doce: recorre
+la tienda y devuelve una tabla con cada
+
+139
+00:08:29.804 --> 00:08:33.244
+sitio donde se calcula, se
+guarda o se enseña un importe.
+
+140
+00:08:33.284 --> 00:08:37.804
+Con context fork, la skill no corre en la
+conversación, sino en un subagente nuevo.
+
+141
+00:08:38.393 --> 00:08:41.644
+En el vídeo doce, ese
+subagente era Explore.
+
+142
+00:08:41.684 --> 00:08:44.844
+En la práctica lo cambiamos
+por uno propio, lector tienda,
+
+143
+00:08:44.884 --> 00:08:48.144
+también del doce. El motivo
+es la segunda mitad del paso:
+
+144
+00:08:48.184 --> 00:08:52.514
+las herramientas acotadas. Y aquí
+vuelve la diferencia entre la guía y la
+
+145
+00:08:52.554 --> 00:08:57.454
+documentación. A noviembre de dos mil
+veintiséis, allowed tools no restringe:
+
+146
+00:08:57.494 --> 00:09:00.834
+preaprueba las herramientas que lista,
+durante el turno en que se lanza la skill.
+
+147
+00:09:01.324 --> 00:09:03.544
+Lo que sí recorta es el subagente.
+
+148
+00:09:03.584 --> 00:09:07.004
+El campo agent de la
+skill elige su entorno:
+
+149
+00:09:07.044 --> 00:09:10.384
+el modelo, las herramientas
+y los permisos.
+
+150
+00:09:10.424 --> 00:09:13.424
+Lector tienda tiene un
+campo tools con tres:
+
+151
+00:09:13.464 --> 00:09:16.624
+leer, buscar texto y buscar ficheros.
+
+152
+00:09:16.664 --> 00:09:20.744
+Es una lista de permitidas: lo que
+no está, el subagente no lo tiene.
+
+153
+00:09:20.784 --> 00:09:25.184
+Ni editar ni la terminal. Esa
+restricción la aplica Claude Code,
+
+154
+00:09:25.224 --> 00:09:27.275
+no depende de que el modelo obedezca.
+
+155
+00:09:27.675 --> 00:09:29.655
+El cambio tiene un segundo efecto.
+
+156
+00:09:29.695 --> 00:09:32.915
+Explore arranca sin tus
+claude punto eme de.
+
+157
+00:09:32.955 --> 00:09:36.945
+Un subagente propio no: según la
+documentación, carga todos los niveles que
+
+158
+00:09:36.985 --> 00:09:40.535
+carga la conversación principal,
+también las reglas del proyecto.
+
+159
+00:09:40.575 --> 00:09:44.015
+Así que a lector tienda la norma
+de los céntimos le llega sola.
+
+160
+00:09:44.055 --> 00:09:46.175
+La dejamos escrita también
+dentro de la skill:
+
+161
+00:09:46.215 --> 00:09:48.823
+es corta y la protege si
+alguien vuelve a Explore.
+
+162
+00:09:49.183 --> 00:09:53.263
+El resto no cambia. El subagente no ve la
+conversación, así que la skill tiene que
+
+163
+00:09:53.303 --> 00:09:59.093
+entenderse sola, y lo hace: dice qué
+recorrer, cuál es la norma y qué devolver.
+
+164
+00:09:59.133 --> 00:10:02.893
+Por defecto corre en segundo plano
+y su resultado llega cuando termina;
+
+165
+00:10:02.933 --> 00:10:05.555
+con background a false,
+la sesión lo espera.
+
+166
+00:10:05.595 --> 00:10:08.063
+Y desde el Agent SDK lo espera siempre.
+
+167
+00:10:08.528 --> 00:10:12.418
+Comprobación local. El programa lee
+el frontmatter de la skill y el del
+
+168
+00:10:12.458 --> 00:10:16.358
+subagente, y mira tres cosas: que
+solo usan campos de las tablas de la
+
+169
+00:10:16.398 --> 00:10:20.458
+documentación, que el nombre del campo
+agent corresponde a un subagente de la
+
+170
+00:10:20.498 --> 00:10:25.238
+carpeta agents, y que su lista de
+herramientas no trae ni la terminal ni
+
+171
+00:10:25.602 --> 00:10:27.630
+editar. Un campo mal escrito no da error:
+
+172
+00:10:27.670 --> 00:10:30.328
+Claude Code lo ignora. Por
+eso merece la pena mirarlo.
+
+173
+00:10:30.824 --> 00:10:37.574
+Comprobación en la sesión. Luis escribe
+barra mapa importes y la carpeta src.
+
+174
+00:10:37.624 --> 00:10:41.744
+Lo que se espera: en su conversación
+aparece la llamada a la skill y,
+
+175
+00:10:41.784 --> 00:10:45.664
+al terminar, la tabla. Las lecturas de
+los ficheros se quedan en el contexto del
+
+176
+00:10:45.704 --> 00:10:50.184
+subagente. El programa de los
+encargos hace lo mismo desde el SDK,
+
+177
+00:10:50.224 --> 00:10:52.904
+y cuenta qué herramientas usa
+la conversación principal:
+
+178
+00:10:52.944 --> 00:10:55.074
+debería ser la skill, sin lecturas.
+
+179
+00:10:55.794 --> 00:10:58.874
+Esa tabla no es un adorno:
+es la entrada del paso cinco.
+
+180
+00:10:58.914 --> 00:11:03.550
+Dice dónde se suman líneas y dónde se
+escriben euros, y la migración sale de
+
+181
+00:11:03.590 --> 00:11:07.764
+ahí. Para eso sirve una skill así: trae el
+resumen a la conversación sin traer todo
+
+182
+00:11:07.804 --> 00:11:09.014
+lo que leyó para hacerlo.
+
+183
+00:11:14.334 --> 00:11:18.644
+Paso cuatro: un servidor eme ce pe del
+equipo, con la credencial sacada de una
+
+184
+00:11:18.684 --> 00:11:22.139
+variable de entorno, y
+otro personal, de pruebas.
+
+185
+00:11:22.179 --> 00:11:25.574
+Y comprobar que los dos
+están disponibles a la vez.
+
+186
+00:11:25.614 --> 00:11:30.084
+Las piezas son del vídeo diez: el servidor
+de la tienda, con dos herramientas,
+
+187
+00:11:30.124 --> 00:11:33.904
+una que busca los pedidos de un cliente
+y otra que busca un pedido por su número.
+
+188
+00:11:34.791 --> 00:11:38.661
+El del equipo va en punto eme
+ce pe punto json, en la raíz,
+
+189
+00:11:38.701 --> 00:11:42.375
+que va a git. Lleva el comando,
+el fichero del servidor y,
+
+190
+00:11:42.415 --> 00:11:45.271
+entre sus variables de
+entorno, tienda token.
+
+191
+00:11:45.311 --> 00:11:48.641
+Pero no su valor: la referencia
+a la variable, entre llaves,
+
+192
+00:11:48.681 --> 00:11:52.031
+con el dólar delante. En el
+repositorio queda la referencia;
+
+193
+00:11:52.071 --> 00:11:54.651
+el valor lo pone cada
+persona en su máquina.
+
+194
+00:11:59.983 --> 00:12:02.863
+El personal es la copia
+de pruebas de Luis.
+
+195
+00:12:02.903 --> 00:12:06.743
+La guía dice que lo personal o
+experimental va en la configuración de
+
+196
+00:12:06.783 --> 00:12:10.743
+usuario. A noviembre de dos mil
+veintiséis, la documentación habla de tres
+
+197
+00:12:10.783 --> 00:12:15.783
+alcances. Lo de Luis, que es solo para
+este proyecto, va en el alcance local,
+
+198
+00:12:15.823 --> 00:12:20.023
+el que se usa con claude eme
+ce pe add sin la opción scope.
+
+199
+00:12:20.063 --> 00:12:23.193
+Con scope user, sería
+para todos sus proyectos.
+
+200
+00:12:24.126 --> 00:12:27.228
+El alcance local y el de usuario
+se guardan en el mismo fichero:
+
+201
+00:12:27.268 --> 00:12:30.777
+punto claude punto json, en
+la carpeta personal de Luis.
+
+202
+00:12:30.817 --> 00:12:33.685
+El local, dentro de la
+entrada de este proyecto.
+
+203
+00:12:33.826 --> 00:12:36.418
+Y le ha puesto otro
+nombre, tienda pruebas.
+
+204
+00:12:36.458 --> 00:12:39.621
+Si se llamara tienda, en su
+máquina taparía al del equipo,
+
+205
+00:12:39.661 --> 00:12:43.510
+porque gana la definición local,
+entera, sin mezclarse con la otra.
+
+206
+00:12:43.860 --> 00:12:47.180
+Comprobación local,
+primero de la credencial.
+
+207
+00:12:47.220 --> 00:12:52.190
+El programa lee punto eme ce pe punto json
+y exige que en las variables de entorno y
+
+208
+00:12:52.230 --> 00:12:56.192
+en las cabeceras solo haya
+referencias, nunca un valor escrito.
+
+209
+00:12:56.232 --> 00:13:00.180
+Y busca el token de pruebas de Luis
+en todos los ficheros de la tienda:
+
+210
+00:13:00.220 --> 00:13:04.350
+no está en ninguno. La credencial
+no entra en el repositorio.
+
+211
+00:13:05.444 --> 00:13:09.464
+Después arranca los dos servidores
+como los arrancaría Claude Code.
+
+212
+00:13:09.504 --> 00:13:13.609
+El del equipo, con el comando, los
+argumentos y las variables de punto eme ce
+
+213
+00:13:13.649 --> 00:13:16.300
+pe punto json, desde la raíz de la tienda;
+
+214
+00:13:16.340 --> 00:13:19.428
+así se comprueba que la ruta
+del vídeo diez sigue valiendo.
+
+215
+00:13:19.468 --> 00:13:21.593
+El de Luis, con su configuración.
+
+216
+00:13:21.633 --> 00:13:24.400
+Los dos dan las mismas dos herramientas.
+
+217
+00:13:24.440 --> 00:13:27.964
+Marta Ruiz tiene dos pedidos en el
+del equipo y ninguno en el de pruebas.
+
+218
+00:13:28.323 --> 00:13:32.393
+Comprobación en la sesión. La primera
+vez que Luis abre Claude Code en el
+
+219
+00:13:32.433 --> 00:13:37.153
+repositorio, le pide aprobación para el
+servidor de punto eme ce pe punto json:
+
+220
+00:13:37.193 --> 00:13:40.968
+en una sesión interactiva, un servidor
+del proyecto no se usa sin preguntar.
+
+221
+00:13:41.008 --> 00:13:45.659
+Cuando lo aprueba, el comando eme ce pe
+enseña los dos, el del equipo y el suyo,
+
+222
+00:13:45.699 --> 00:13:47.483
+cada uno con su número de herramientas.
+
+223
+00:13:47.833 --> 00:13:51.873
+¿Y si a Luis le falta
+tienda token en su entorno?
+
+224
+00:13:51.913 --> 00:13:55.783
+El servidor se carga igual, con el
+texto de la referencia sin sustituir,
+
+225
+00:13:55.823 --> 00:13:59.753
+y Claude Code avisa en la lista de
+servidores y en el comando eme ce pe.
+
+226
+00:13:59.793 --> 00:14:02.486
+Nuestro servidor trata ese
+texto como un token que falta,
+
+227
+00:14:02.526 --> 00:14:04.793
+y devuelve un error que dice qué hacer.
+
+228
+00:14:04.833 --> 00:14:06.083
+Mira esa lista después de clonar.
+
+229
+00:14:06.585 --> 00:14:09.145
+Y un matiz sobre lo de a la vez.
+
+230
+00:14:09.185 --> 00:14:14.022
+La guía dice que las herramientas de todos
+los servidores se descubren al conectar.
+
+231
+00:14:14.062 --> 00:14:18.745
+A noviembre de dos mil veintiséis, con
+tool search, que está activo por defecto,
+
+232
+00:14:18.785 --> 00:14:21.044
+las herramientas eme
+ce pe quedan diferidas:
+
+233
+00:14:21.084 --> 00:14:23.465
+Claude las busca cuando las necesita.
+
+234
+00:14:23.505 --> 00:14:27.097
+Las de los dos servidores están
+disponibles a la vez, en el mismo
+
+235
+00:14:27.137 --> 00:14:29.825
+catálogo. Lo que no están es
+cargadas desde el principio.
+
+236
+00:14:30.317 --> 00:14:34.867
+Desde el Agent SDK no hay pregunta: con
+la fuente de ajustes del proyecto activa,
+
+237
+00:14:34.907 --> 00:14:39.107
+el servidor de punto eme ce pe
+punto json se carga sin aprobación.
+
+238
+00:14:39.147 --> 00:14:43.147
+El programa de los encargos le pasa un
+Python con el paquete eme ce pe y un token
+
+239
+00:14:43.187 --> 00:14:46.677
+de prueba, enseña los servidores
+que trae el mensaje de inicio,
+
+240
+00:14:46.717 --> 00:14:50.637
+con su estado y de dónde viene cada uno,
+y pregunta por los pedidos de Marta Ruiz.
+
+241
+00:14:56.219 --> 00:15:00.879
+Paso cinco: probar el modo plan frente a
+la ejecución directa con tres encargos de
+
+242
+00:15:00.919 --> 00:15:06.285
+distinta dificultad. Un arreglo en un solo
+fichero, una migración que toca varios y
+
+243
+00:15:06.325 --> 00:15:08.899
+una función nueva con
+más de un diseño válido.
+
+244
+00:15:08.939 --> 00:15:12.016
+El criterio es el del vídeo
+trece, con dos preguntas:
+
+245
+00:15:12.056 --> 00:15:13.484
+¿cuántos sitios toca el cambio?
+
+246
+00:15:13.524 --> 00:15:15.789
+¿Y hay más de una forma
+razonable de hacerlo?
+
+247
+00:15:16.697 --> 00:15:21.791
+Antes, qué hace el modo plan, porque
+es fácil pensar que no ejecuta nada.
+
+248
+00:15:21.831 --> 00:15:25.197
+Claude lee, busca y ejecuta
+comandos para explorar;
+
+249
+00:15:25.237 --> 00:15:28.937
+lo que no hace es editar el
+código hasta que apruebas el plan.
+
+250
+00:15:28.977 --> 00:15:33.327
+Y si necesita investigar, lo manda a un
+subagente de solo lectura que se llama
+
+251
+00:15:33.367 --> 00:15:36.537
+Plan, no a Explore. Lo vimos
+con calma en el vídeo trece.
+
+252
+00:15:36.958 --> 00:15:40.403
+Encargo uno, el directo.
+Es el del vídeo trece:
+
+253
+00:15:40.443 --> 00:15:43.538
+la función que calcula el
+envío acepta un total negativo,
+
+254
+00:15:43.578 --> 00:15:48.385
+y tiene que rechazarlo. Lleva el
+fichero, el síntoma y qué es arreglado:
+
+255
+00:15:48.425 --> 00:15:52.788
+un test nuevo que falle primero, y que
+sigan pasando los dieciséis de antes.
+
+256
+00:15:52.828 --> 00:15:56.468
+Ese número es lo único que cambia en la
+copia, porque la tienda de la práctica
+
+257
+00:15:56.508 --> 00:15:58.358
+tiene más tests que la del trece.
+
+258
+00:15:59.435 --> 00:16:03.500
+Aquí el plan sobra. No hay nada que
+explorar, porque el fichero está nombrado.
+
+259
+00:16:03.540 --> 00:16:06.478
+No hay nada que decidir, porque
+el comportamiento está escrito.
+
+260
+00:16:06.518 --> 00:16:11.168
+Y deshacerlo cuesta poco. Nuestra
+solución es una línea y un test,
+
+261
+00:16:11.208 --> 00:16:13.208
+y pasan diecisiete de diecisiete.
+
+262
+00:16:13.248 --> 00:16:16.649
+El programa de los encargos
+lo lanza en modo accept edits,
+
+263
+00:16:16.689 --> 00:16:18.418
+y solo le deja ejecutar los tests.
+
+264
+00:16:18.859 --> 00:16:23.379
+Encargo dos, la migración. Es nuevo en
+la práctica, y sale de la tabla de mapa
+
+265
+00:16:23.419 --> 00:16:26.139
+importes. Hoy cada
+módulo hace sus cuentas:
+
+266
+00:16:26.179 --> 00:16:30.917
+el carrito suma precio por unidades, el
+reembolso hace la misma suma por su lado,
+
+267
+00:16:30.957 --> 00:16:33.379
+y la función que escribe
+euros vive en los tickets.
+
+268
+00:16:33.419 --> 00:16:36.299
+El equipo quiere un solo
+sitio para todo eso:
+
+269
+00:16:36.339 --> 00:16:37.969
+un módulo común de importes.
+
+270
+00:16:38.501 --> 00:16:40.945
+Lo importante es que no
+hay diseño que elegir.
+
+271
+00:16:40.985 --> 00:16:45.411
+El encargo lo fija todo: el módulo, sus
+dos funciones, sumar líneas y formato
+
+272
+00:16:45.451 --> 00:16:49.731
+euros, que nadie más multiplique ni
+escriba euros, que los tests se muevan con
+
+273
+00:16:49.771 --> 00:16:52.658
+la función y que no cambie
+ningún comportamiento.
+
+274
+00:16:52.698 --> 00:16:56.471
+Un solo camino. Por la segunda
+pregunta, iría directo.
+
+275
+00:16:56.511 --> 00:16:58.461
+Por la primera, toca varios sitios.
+
+276
+00:16:59.065 --> 00:17:03.645
+Aquí el plan aporta otra cosa:
+no una elección, sino el alcance.
+
+277
+00:17:03.685 --> 00:17:06.665
+En modo plan, Claude busca
+cada sitio antes de tocar nada,
+
+278
+00:17:06.705 --> 00:17:08.745
+y tú revisas la lista en un minuto.
+
+279
+00:17:08.785 --> 00:17:11.960
+El plan que esperamos toca ocho
+ficheros en cinco carpetas.
+
+280
+00:17:12.000 --> 00:17:16.095
+Y uno no es código: la norma de los
+importes, que dice dónde vive la función
+
+281
+00:17:16.135 --> 00:17:20.285
+de los euros. Si nadie la cambia, la norma
+sigue mandando a Claude al sitio viejo.
+
+282
+00:17:21.447 --> 00:17:24.555
+Revisado el alcance, se
+aprueba y se ejecuta.
+
+283
+00:17:24.595 --> 00:17:27.286
+Con nuestra solución pasan
+dieciocho de dieciocho:
+
+284
+00:17:27.326 --> 00:17:31.148
+los diecisiete de antes, ahora
+repartidos, y uno nuevo de la suma.
+
+285
+00:17:31.188 --> 00:17:33.375
+Y el programa comprueba
+la regla del encargo:
+
+286
+00:17:33.415 --> 00:17:37.565
+fuera del módulo nuevo, ningún fichero
+multiplica precio ni define la función de
+
+287
+00:17:37.605 --> 00:17:39.625
+los euros. Antes lo hacían tres.
+
+288
+00:17:40.051 --> 00:17:42.350
+Encargo tres, la función nueva.
+
+289
+00:17:42.390 --> 00:17:45.491
+Es el del vídeo trece:
+devoluciones parciales.
+
+290
+00:17:45.531 --> 00:17:48.451
+El importe ya lo calcula la
+función del vídeo catorce;
+
+291
+00:17:48.491 --> 00:17:52.032
+falta anotar el reembolso en el
+pedido y escribirlo en el ticket.
+
+292
+00:17:52.072 --> 00:17:55.683
+Hay dos diseños razonables: un
+movimiento nuevo en el pedido,
+
+293
+00:17:55.723 --> 00:17:58.011
+o un registro aparte de reembolsos.
+
+294
+00:17:58.051 --> 00:18:01.811
+El encargo pide compararlos, elegir uno
+y dejar abierto lo que no se resuelva
+
+295
+00:18:01.851 --> 00:18:02.898
+leyendo el código.
+
+296
+00:18:03.307 --> 00:18:06.267
+Este es el caso en que el
+plan vale lo que cuesta.
+
+297
+00:18:06.307 --> 00:18:09.607
+Los dos diseños funcionan, y la
+preferencia está en la cabeza de quien
+
+298
+00:18:09.647 --> 00:18:14.077
+decide. El plan que esperamos elige el
+movimiento nuevo, porque lo pide el claude
+
+299
+00:18:14.117 --> 00:18:18.247
+punto eme de de devoluciones, y
+deja abierta la pregunta del envío.
+
+300
+00:18:18.287 --> 00:18:20.507
+Ana la contesta en el
+plan antes de aprobarlo:
+
+301
+00:18:20.547 --> 00:18:23.057
+no se devuelve, salvo producto defectuoso.
+
+302
+00:18:23.420 --> 00:18:28.800
+En una sesión, eso es el menú de
+aprobación, y Control más G para editar el
+
+303
+00:18:28.840 --> 00:18:30.700
+plan, como en el vídeo trece.
+
+304
+00:18:30.740 --> 00:18:34.530
+En el programa de los encargos, la
+migración y la función nueva se planifican
+
+305
+00:18:34.570 --> 00:18:39.200
+en modo plan: el plan llega en la
+entrada de la herramienta exit plan mode,
+
+306
+00:18:39.240 --> 00:18:43.455
+se guarda, se comprueba que trae sus
+secciones y se ejecuta en una sesión
+
+307
+00:18:43.495 --> 00:18:48.710
+nueva, en accept edits. Al de la función
+nueva le añade la respuesta de Ana.
+
+308
+00:18:49.220 --> 00:18:53.140
+Nuestra solución de la función nueva son
+dos funciones, una en devoluciones y otra
+
+309
+00:18:53.180 --> 00:18:57.334
+en tickets, con sus tests.
+Pasan veintidós de veintidós.
+
+310
+00:18:57.374 --> 00:19:00.460
+Y ojo con esas cifras: son
+las de nuestras soluciones.
+
+311
+00:19:00.500 --> 00:19:04.280
+Lo que haga Claude con cada encargo es lo
+que se espera, no algo que hayamos visto,
+
+312
+00:19:04.320 --> 00:19:05.940
+y puede escribir otros tests.
+
+313
+00:19:06.361 --> 00:19:09.041
+Entonces, ¿en cuáles aporta el plan?
+
+314
+00:19:09.081 --> 00:19:11.961
+En el arreglo, en nada: todo estaba dicho.
+
+315
+00:19:12.001 --> 00:19:16.453
+En la migración, poco y barato: una lista
+de sitios que se revisa en un minuto,
+
+316
+00:19:16.493 --> 00:19:19.201
+y que encuentra una norma
+que nadie había mirado.
+
+317
+00:19:19.241 --> 00:19:24.361
+En la función nueva, mucho: había una
+decisión que solo podía tomar una persona.
+
+318
+00:19:24.401 --> 00:19:28.531
+El plan empieza a valer lo que cuesta
+cuando equivocarse al ejecutar sale más
+
+319
+00:19:28.571 --> 00:19:30.641
+caro que una ronda de revisión.
+
+320
+00:19:31.547 --> 00:19:35.631
+Y si lo que sale no es lo que
+querías, no repitas el encargo igual.
+
+321
+00:19:35.671 --> 00:19:39.601
+Refínalo con lo del vídeo catorce:
+un ejemplo de entrada y salida,
+
+322
+00:19:39.641 --> 00:19:42.751
+los tests primero o una
+entrevista antes de empezar.
+
+323
+00:19:42.791 --> 00:19:45.083
+Aquí los tests ya hacen de comprobación.
+
+324
+00:19:45.123 --> 00:19:47.993
+Lo siguiente sería llevar todo
+esto a la integración continua,
+
+325
+00:19:48.033 --> 00:19:49.041
+que es el vídeo quince.
+
+326
+00:19:54.324 --> 00:19:58.405
+Cuatro ideas para llevarte. Lo
+del equipo va en el repositorio,
+
+327
+00:19:58.445 --> 00:20:02.644
+y lo de cada uno, fuera: los
+ficheros se suman, no se pisan.
+
+328
+00:20:02.684 --> 00:20:06.684
+Las reglas con paths y la skill
+aparte solo cuentan si las compruebas:
+
+329
+00:20:06.724 --> 00:20:09.761
+un patrón o un campo mal
+escrito falla en silencio.
+
+330
+00:20:09.801 --> 00:20:15.474
+Allowed tools preaprueba; lo que recorta
+herramientas es un subagente con su lista.
+
+331
+00:20:15.514 --> 00:20:19.367
+Y el plan aporta en proporción
+a lo que hay que decidir.
+
+332
+00:20:19.845 --> 00:20:22.347
+Tres preguntas para
+comprobar que lo tienes.
+
+333
+00:20:22.476 --> 00:20:27.017
+Una: una compañera dice que Claude no le
+aplica la regla de tests en un módulo que
+
+334
+00:20:27.057 --> 00:20:29.706
+acaba de crear; ¿qué miras primero?
+
+335
+00:20:29.746 --> 00:20:34.196
+Dos: quieres que una skill que recorre
+el código no pueda editar nada;
+
+336
+00:20:34.236 --> 00:20:37.470
+¿qué pones en su cabecera, y qué no basta?
+
+337
+00:20:37.510 --> 00:20:41.408
+Tres: un compañero prueba un servidor
+eme ce pe solo en este repositorio,
+
+338
+00:20:41.448 --> 00:20:45.047
+con su token; ¿en qué alcance
+va, y dónde queda el token?
+
+339
+00:20:45.534 --> 00:20:49.794
+La práctica. Coge un repositorio
+tuyo y monta los cinco pasos:
+
+340
+00:20:49.854 --> 00:20:54.044
+un claude punto eme de con tres
+normas, dos reglas con paths,
+
+341
+00:20:54.084 --> 00:20:57.559
+una skill con context fork y
+un subagente de solo lectura,
+
+342
+00:20:57.599 --> 00:21:02.758
+un servidor eme ce pe con su token por
+variable y otro tuyo en alcance local.
+
+343
+00:21:02.798 --> 00:21:06.105
+Escribe un programa que compruebe
+cada pieza sin llamar a Claude.
+
+344
+00:21:06.145 --> 00:21:08.635
+Y lanza tres encargos
+de dificultad creciente:
+
+345
+00:21:08.675 --> 00:21:10.384
+apunta en cuál te sirvió el plan.
+
+346
+00:21:10.929 --> 00:21:13.919
+En el siguiente vídeo, el
+veintiocho, la tercera práctica:
+
+347
+00:21:13.959 --> 00:21:17.399
+la extracción de datos de los tickets
+de la tienda, de punta a punta.

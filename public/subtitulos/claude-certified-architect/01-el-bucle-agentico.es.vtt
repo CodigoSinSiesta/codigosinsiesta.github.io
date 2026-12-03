@@ -1,0 +1,905 @@
+WEBVTT
+Kind: captions
+Language: es
+
+1
+00:00:10.260 --> 00:00:14.110
+Código Sin Siesta. Preparando
+Claude Certified Architect,
+
+2
+00:00:14.150 --> 00:00:17.540
+Foundations. Vídeo uno: el bucle agéntico.
+
+3
+00:00:22.961 --> 00:00:26.747
+Una llamada a la API de Claude
+es una pregunta y una respuesta.
+
+4
+00:00:26.787 --> 00:00:30.493
+Tú mandas un texto, el modelo te
+devuelve otro, y ahí se acaba.
+
+5
+00:00:30.533 --> 00:00:34.391
+No ha leído ningún fichero, no ha
+consultado ninguna base de datos y no ha
+
+6
+00:00:34.431 --> 00:00:35.761
+hecho nada en el mundo.
+
+7
+00:00:36.206 --> 00:00:41.382
+Un agente es otra cosa. Le pides
+algo, y él decide qué necesita mirar,
+
+8
+00:00:41.422 --> 00:00:45.446
+lo mira, decide el siguiente
+paso y sigue hasta terminar.
+
+9
+00:00:45.486 --> 00:00:47.756
+La diferencia no está en
+el modelo, que es el mismo.
+
+10
+00:00:47.796 --> 00:00:51.406
+Está en un bucle que escribes
+tú alrededor de la llamada.
+
+11
+00:00:51.912 --> 00:00:54.572
+Para quien diseña el sistema,
+esto cambia las preguntas.
+
+12
+00:00:54.612 --> 00:00:56.913
+Ya no decides solo qué le dices al modelo.
+
+13
+00:00:56.953 --> 00:01:02.102
+Decides qué puede hacer, quién ejecuta
+cada cosa, cuándo se detiene y qué pasa
+
+14
+00:01:02.142 --> 00:01:06.352
+cuando algo falla. Todas esas
+decisiones viven en el bucle.
+
+15
+00:01:07.339 --> 00:01:11.174
+Ese bucle es la pieza más pequeña de
+todo lo que vamos a ver en este curso.
+
+16
+00:01:11.214 --> 00:01:17.209
+Los subagentes, los hooks, el Agent SDK y
+el propio Claude Code son este bucle con
+
+17
+00:01:17.249 --> 00:01:21.269
+más cosas encima. Si lo entiendes
+bien, lo demás se ordena solo.
+
+18
+00:01:21.710 --> 00:01:23.846
+Hoy vamos a hacer cuatro cosas.
+
+19
+00:01:23.886 --> 00:01:26.860
+Escribir el bucle a mano, vuelta a vuelta.
+
+20
+00:01:26.900 --> 00:01:31.400
+Ver cuándo tiene que parar, y tres
+formas equivocadas de decidirlo.
+
+21
+00:01:31.440 --> 00:01:35.049
+Repasar todos los motivos por los
+que el modelo puede detenerse,
+
+22
+00:01:35.089 --> 00:01:36.718
+que son más de los que parece.
+
+23
+00:01:36.758 --> 00:01:40.470
+Y terminar con el mismo bucle
+ya hecho, en el Agent SDK.
+
+24
+00:01:45.872 --> 00:01:49.452
+Empezamos por una idea que conviene
+tener clara desde el principio:
+
+25
+00:01:49.492 --> 00:01:51.662
+el modelo nunca ejecuta nada.
+
+26
+00:01:51.702 --> 00:01:55.316
+Solo escribe. Cuando necesita una
+herramienta, lo que hace es pedirla,
+
+27
+00:01:55.356 --> 00:01:57.252
+y quien la ejecuta es tu programa.
+
+28
+00:01:58.144 --> 00:02:02.464
+Para que pueda pedirla, en cada llamada le
+mandas la lista de herramientas que tiene.
+
+29
+00:02:02.504 --> 00:02:07.704
+Cada una lleva un nombre, una descripción
+y un esquema con los datos que necesita.
+
+30
+00:02:07.744 --> 00:02:11.304
+Nuestro ejemplo es el soporte de
+una tienda, con dos herramientas:
+
+31
+00:02:11.344 --> 00:02:15.524
+buscar pedido, que devuelve los
+datos de un pedido, y calcular envío,
+
+32
+00:02:15.564 --> 00:02:17.314
+que dice cuánto cuesta mandarlo.
+
+33
+00:02:17.812 --> 00:02:22.032
+Le preguntamos: ¿cuánto me cuesta el
+envío del pedido mil cuarenta y dos?
+
+34
+00:02:22.072 --> 00:02:26.842
+El modelo no puede saberlo. Así que su
+respuesta no es un texto para el cliente.
+
+35
+00:02:26.882 --> 00:02:31.052
+Es un bloque de tipo tool use, con el
+nombre de la herramienta que quiere,
+
+36
+00:02:31.092 --> 00:02:34.372
+buscar pedido, y los datos de
+entrada, el número de pedido.
+
+37
+00:02:35.567 --> 00:02:38.250
+Y aquí está el campo que
+gobierna todo el bucle.
+
+38
+00:02:38.290 --> 00:02:42.084
+Cada respuesta de la API trae un stop
+reason, el motivo por el que el modelo ha
+
+39
+00:02:42.124 --> 00:02:45.422
+dejado de escribir. En
+este caso vale tool use.
+
+40
+00:02:45.462 --> 00:02:50.374
+Significa: he parado porque necesito que
+ejecutes algo y me cuentes el resultado.
+
+41
+00:02:50.844 --> 00:02:53.604
+Tu programa hace entonces tres cosas.
+
+42
+00:02:53.644 --> 00:02:56.364
+Primero, guarda la respuesta
+del modelo en la conversación,
+
+43
+00:02:56.404 --> 00:03:00.804
+entera y sin tocarla. Segundo,
+ejecuta la herramienta.
+
+44
+00:03:00.844 --> 00:03:05.084
+Y tercero, añade un mensaje nuevo con
+el resultado, en un bloque de tipo tool
+
+45
+00:03:05.124 --> 00:03:09.126
+result que lleva el identificador
+de la petición a la que responde.
+
+46
+00:03:09.526 --> 00:03:11.626
+Con eso vuelves a llamar a la API.
+
+47
+00:03:11.666 --> 00:03:15.556
+Fíjate en que mandas otra vez la
+conversación completa, porque la API no
+
+48
+00:03:15.596 --> 00:03:17.991
+guarda nada entre una
+llamada y la siguiente.
+
+49
+00:03:18.031 --> 00:03:20.981
+Lo que no va en la petición,
+para el modelo no existe.
+
+50
+00:03:21.382 --> 00:03:25.262
+Merece la pena mirar cómo queda
+la conversación en ese momento.
+
+51
+00:03:25.339 --> 00:03:28.482
+Tiene tres mensajes. El primero
+es la pregunta del cliente.
+
+52
+00:03:28.522 --> 00:03:32.100
+El segundo es la respuesta del modelo,
+con su petición de herramienta.
+
+53
+00:03:32.140 --> 00:03:35.242
+Y el tercero es tuyo, con el resultado.
+
+54
+00:03:35.282 --> 00:03:38.432
+Para la API, el resultado de una
+herramienta viaja en un mensaje del
+
+55
+00:03:38.472 --> 00:03:41.602
+usuario. No hay un tipo de mensaje
+aparte para las herramientas.
+
+56
+00:03:42.671 --> 00:03:45.340
+Segunda vuelta. El modelo ya ve el pedido:
+
+57
+00:03:45.380 --> 00:03:50.724
+va a Jaén, pesa dos kilos cuatrocientos
+y no llega al mínimo de envío gratis.
+
+58
+00:03:50.764 --> 00:03:54.504
+Ahora pide la otra herramienta,
+calcular envío, con esos datos.
+
+59
+00:03:54.974 --> 00:03:59.597
+Otra vez stop reason tool use, otra
+vez ejecutas y devuelves el resultado:
+
+60
+00:03:59.637 --> 00:04:01.164
+seis euros con once.
+
+61
+00:04:01.833 --> 00:04:05.257
+Tercera vuelta. El modelo ya
+tiene todo lo que necesitaba,
+
+62
+00:04:05.297 --> 00:04:07.584
+así que escribe la
+respuesta para el cliente.
+
+63
+00:04:07.624 --> 00:04:09.937
+Y esta vez el stop reason vale end turn:
+
+64
+00:04:09.977 --> 00:04:12.683
+he terminado. Ahí sale
+tu programa del bucle.
+
+65
+00:04:13.298 --> 00:04:17.964
+Eso es todo el bucle. Llamar, mirar el
+stop reason, y si pide herramientas,
+
+66
+00:04:18.004 --> 00:04:21.914
+ejecutarlas, devolver los
+resultados y volver a llamar.
+
+67
+00:04:21.954 --> 00:04:26.272
+Nadie le ha dicho al modelo que primero
+buscara el pedido y después calculara el
+
+68
+00:04:26.312 --> 00:04:29.954
+envío. Lo ha decidido él en cada vuelta,
+con lo que había en la conversación.
+
+69
+00:04:29.994 --> 00:04:33.284
+Eso es lo que lo distingue de una
+secuencia de pasos que has programado tú.
+
+70
+00:04:33.792 --> 00:04:37.632
+Dos reglas sobre los resultados,
+porque son las que más errores dan.
+
+71
+00:04:37.672 --> 00:04:41.822
+La primera: un tool result por cada tool
+use, también cuando la herramienta ha
+
+72
+00:04:41.862 --> 00:04:43.812
+fallado. Si falla, no te lo calles.
+
+73
+00:04:43.852 --> 00:04:48.412
+Devuelve el error marcado con is error, y
+el modelo podrá reintentar o explicárselo
+
+74
+00:04:48.452 --> 00:04:52.392
+al cliente. La segunda: si en una
+misma respuesta el modelo pide varias
+
+75
+00:04:52.432 --> 00:04:56.242
+herramientas, todos los resultados
+vuelven juntos, en un solo mensaje.
+
+76
+00:04:57.612 --> 00:05:00.878
+Y un detalle de formato que
+da errores difíciles de leer.
+
+77
+00:05:00.948 --> 00:05:03.348
+En ese mensaje, los
+resultados van primero.
+
+78
+00:05:03.388 --> 00:05:06.388
+Si quieres añadir un texto
+tuyo, va detrás de todos ellos.
+
+79
+00:05:06.428 --> 00:05:08.718
+Con el texto delante, la
+API rechaza la petición.
+
+80
+00:05:14.149 --> 00:05:18.476
+Saber cuándo parar parece lo
+fácil, y es donde más se falla.
+
+81
+00:05:18.516 --> 00:05:22.599
+Hay tres formas equivocadas de decidirlo,
+y las tres funcionan en la primera prueba.
+
+82
+00:05:23.702 --> 00:05:25.612
+La primera es leer el texto.
+
+83
+00:05:25.809 --> 00:05:30.579
+Buscar en la respuesta algo como «he
+terminado» o «tarea completada» y salir
+
+84
+00:05:30.619 --> 00:05:35.070
+cuando aparece. El problema es
+que estás interpretando una frase,
+
+85
+00:05:35.110 --> 00:05:39.709
+y el modelo puede decir lo mismo de veinte
+maneras, o decirlo a mitad del trabajo.
+
+86
+00:05:39.749 --> 00:05:42.668
+Ya tienes un campo que te
+lo dice sin ambigüedad.
+
+87
+00:05:42.708 --> 00:05:43.608
+Úsalo.
+
+88
+00:05:43.779 --> 00:05:48.289
+La segunda es dar por terminado el
+trabajo en cuanto la respuesta trae texto.
+
+89
+00:05:48.329 --> 00:05:53.059
+Pero una respuesta puede traer texto
+y además una petición de herramienta.
+
+90
+00:05:53.099 --> 00:05:57.059
+El modelo suele escribir una frase antes
+de pedirla, algo como «voy a consultar el
+
+91
+00:05:57.099 --> 00:06:01.649
+pedido». Si sales ahí, cortas al
+agente justo antes de que haga nada.
+
+92
+00:06:02.986 --> 00:06:06.734
+La tercera es usar un tope de
+vueltas como forma de parar.
+
+93
+00:06:06.774 --> 00:06:09.641
+Decides que el agente da
+cinco vueltas y se acabó.
+
+94
+00:06:09.681 --> 00:06:12.921
+Si la tarea necesitaba seis, la
+dejas a medias sin enterarte.
+
+95
+00:06:12.961 --> 00:06:15.371
+Y si necesitaba dos,
+no has arreglado nada.
+
+96
+00:06:15.903 --> 00:06:17.933
+Ojo, que esto tiene un matiz.
+
+97
+00:06:17.973 --> 00:06:21.653
+Un tope de vueltas como red
+de seguridad sí tiene sentido,
+
+98
+00:06:21.693 --> 00:06:24.648
+para que un fallo no deje
+al agente girando sin fin.
+
+99
+00:06:24.688 --> 00:06:27.514
+Lo que no puede ser es
+el mecanismo principal.
+
+100
+00:06:27.554 --> 00:06:30.870
+El bucle para porque el
+modelo dice que ha terminado.
+
+101
+00:06:30.910 --> 00:06:33.013
+El tope solo está por si algo va mal.
+
+102
+00:06:33.600 --> 00:06:36.121
+Las tres formas tienen algo en común.
+
+103
+00:06:36.161 --> 00:06:40.800
+Sustituyen una señal que la API
+ya te da por una suposición tuya.
+
+104
+00:06:40.840 --> 00:06:45.387
+Y una suposición funciona hasta el día en
+que el modelo se expresa de otra manera.
+
+105
+00:06:50.646 --> 00:06:53.586
+Hasta aquí hemos visto dos
+valores del stop reason:
+
+106
+00:06:53.626 --> 00:06:58.664
+tool use y end turn. Con esos dos se
+escribe un bucle que funciona casi
+
+107
+00:06:58.704 --> 00:07:01.449
+siempre. Pero a día de hoy la
+documentación lista siete, y los otros
+
+108
+00:07:01.489 --> 00:07:03.726
+cinco son los que aparecen en producción.
+
+109
+00:07:04.308 --> 00:07:08.138
+Max tokens. La respuesta ha llegado al
+límite de salida que tú pusiste en la
+
+110
+00:07:08.178 --> 00:07:11.300
+petición. No ha terminado:
+se ha quedado sin espacio.
+
+111
+00:07:11.340 --> 00:07:14.968
+Si en ese momento estaba pidiendo una
+herramienta, la petición puede estar
+
+112
+00:07:15.008 --> 00:07:17.132
+cortada a la mitad,
+así que no la ejecutes.
+
+113
+00:07:17.172 --> 00:07:19.188
+Sube el límite o pide que continúe.
+
+114
+00:07:19.676 --> 00:07:24.596
+Stop sequence. El modelo ha escrito una de
+las secuencias de parada que tú definiste.
+
+115
+00:07:24.636 --> 00:07:26.036
+Solo ocurre si las usas.
+
+116
+00:07:27.890 --> 00:07:30.170
+Pause turn. Este aparece con las
+herramientas que ejecuta el propio
+
+117
+00:07:30.210 --> 00:07:32.850
+servidor, como la búsqueda web.
+
+118
+00:07:32.890 --> 00:07:35.805
+El servidor tiene su propio
+bucle, con un límite de vueltas,
+
+119
+00:07:35.845 --> 00:07:38.489
+y cuando lo alcanza te
+devuelve el control.
+
+120
+00:07:38.529 --> 00:07:41.950
+No es un error. Vuelves a enviar la
+conversación con esa respuesta y continúa
+
+121
+00:07:41.990 --> 00:07:42.940
+donde estaba.
+
+122
+00:07:43.355 --> 00:07:46.903
+Refusal. El modelo ha declinado responder.
+
+123
+00:07:46.943 --> 00:07:51.225
+Llega como una respuesta normal, no como
+un error, así que si no miras el campo vas
+
+124
+00:07:51.265 --> 00:07:54.515
+a tratar una negativa como si
+fuera una respuesta válida.
+
+125
+00:07:54.555 --> 00:07:58.595
+Lo habitual es leer el detalle que la
+acompaña y reintentar con otro modelo,
+
+126
+00:07:58.635 --> 00:07:59.965
+o avisar a quien preguntó.
+
+127
+00:08:01.362 --> 00:08:04.147
+Y model context window exceeded.
+
+128
+00:08:04.187 --> 00:08:07.419
+La respuesta ha llenado la
+ventana de contexto del modelo.
+
+129
+00:08:07.459 --> 00:08:09.360
+Hay que tratarla como truncada.
+
+130
+00:08:09.775 --> 00:08:12.281
+No hace falta aprenderse
+los siete como una lista.
+
+131
+00:08:12.321 --> 00:08:15.531
+Sirve más agruparlos.
+Dos son el camino normal:
+
+132
+00:08:15.571 --> 00:08:19.575
+seguir y terminar. Dos dicen que
+la respuesta está incompleta:
+
+133
+00:08:19.615 --> 00:08:21.765
+el límite de salida y la ventana de
+
+134
+00:08:22.377 --> 00:08:25.568
+contexto. Uno pide que continúes
+sin hacer nada más, que es la pausa.
+
+135
+00:08:25.608 --> 00:08:28.305
+Y dos dependen de ti o de
+las reglas de seguridad:
+
+136
+00:08:28.345 --> 00:08:30.535
+la secuencia de parada y la negativa.
+
+137
+00:08:31.065 --> 00:08:33.285
+La consecuencia práctica es sencilla.
+
+138
+00:08:33.325 --> 00:08:39.205
+Tu bucle sigue con tool use, sale con end
+turn, y para todo lo demás necesita una
+
+139
+00:08:39.245 --> 00:08:42.556
+rama propia. Lo que no puede
+hacer es seguir adelante a ciegas,
+
+140
+00:08:42.596 --> 00:08:45.385
+como si cualquier respuesta
+fuera una respuesta terminada.
+
+141
+00:08:50.746 --> 00:08:54.366
+Todo esto lo puedes escribir tú,
+y merece la pena hacerlo una vez.
+
+142
+00:08:54.406 --> 00:08:56.276
+Pero no hace falta escribirlo siempre.
+
+143
+00:08:56.316 --> 00:08:59.336
+El Agent SDK de Claude trae
+este mismo bucle ya hecho:
+
+144
+00:08:59.376 --> 00:09:04.710
+las mismas herramientas, el mismo bucle y
+la misma gestión del contexto que mueven
+
+145
+00:09:04.750 --> 00:09:08.966
+Claude Code. Con un matiz: por defecto no
+usa el prompt de sistema de Claude Code,
+
+146
+00:09:09.006 --> 00:09:11.496
+sino uno mínimo. Si lo
+quieres, se lo pides.
+
+147
+00:09:12.200 --> 00:09:17.080
+Con el SDK llamas a una función, query,
+con lo que quieres pedir y unas opciones.
+
+148
+00:09:17.120 --> 00:09:21.469
+Él manda la petición, ejecuta las
+herramientas, devuelve los resultados y
+
+149
+00:09:21.509 --> 00:09:24.520
+repite hasta que el modelo
+responde sin pedir ninguna.
+
+150
+00:09:24.560 --> 00:09:28.360
+Tú recibes los mensajes según van pasando,
+y al final un mensaje de resultado.
+
+151
+00:09:28.818 --> 00:09:32.848
+Nuestras dos herramientas de la tienda se
+definen como funciones normales y se le
+
+152
+00:09:32.888 --> 00:09:37.011
+pasan al SDK. Además trae las
+suyas, las mismas de Claude Code:
+
+153
+00:09:37.051 --> 00:09:40.018
+leer y editar ficheros,
+buscar y ejecutar comandos.
+
+154
+00:09:41.165 --> 00:09:43.725
+Y hay una diferencia
+importante con el bucle a mano:
+
+155
+00:09:43.765 --> 00:09:49.553
+los permisos. En el SDK tú dices qué
+herramientas se aprueban solas y cuáles
+
+156
+00:09:49.593 --> 00:09:53.054
+no. Una herramienta que no está en
+esa lista no se ejecuta por su cuenta:
+
+157
+00:09:53.094 --> 00:09:55.679
+pasa por el modo de
+permisos que hayas elegido.
+
+158
+00:09:55.719 --> 00:09:58.285
+Con el bucle a mano, esa
+decisión es código tuyo.
+
+159
+00:09:58.801 --> 00:10:01.641
+Hay dos opciones que conectan
+con lo que acabamos de ver.
+
+160
+00:10:01.681 --> 00:10:04.821
+La primera es max turns,
+el tope de vueltas.
+
+161
+00:10:04.861 --> 00:10:08.289
+Por defecto no hay límite: el bucle
+sigue hasta que el modelo termina.
+
+162
+00:10:08.329 --> 00:10:11.601
+Si lo pones y se alcanza, el
+resultado no trae respuesta.
+
+163
+00:10:11.641 --> 00:10:15.761
+Trae un subtipo de error que te
+dice que se quedó sin vueltas.
+
+164
+00:10:15.801 --> 00:10:18.341
+Por eso el resultado hay que
+mirarlo siempre antes de leerlo.
+
+165
+00:10:19.494 --> 00:10:22.493
+La segunda es max
+budget, un tope de gasto.
+
+166
+00:10:22.692 --> 00:10:26.653
+La documentación del SDK recomienda
+poner un presupuesto en los agentes de
+
+167
+00:10:26.693 --> 00:10:30.255
+producción. Es la misma idea
+de antes: una red de seguridad,
+
+168
+00:10:30.295 --> 00:10:31.713
+no la forma de terminar.
+
+169
+00:10:32.343 --> 00:10:36.429
+Entonces, ¿cuándo escribes el
+bucle a mano y cuándo usas el SDK?
+
+170
+00:10:36.469 --> 00:10:41.743
+A mano, cuando necesitas controlar cada
+paso o no quieres depender de nada más.
+
+171
+00:10:41.783 --> 00:10:46.223
+Con el SDK, cuando quieres un agente
+que trabaje con ficheros y comandos sin
+
+172
+00:10:46.263 --> 00:10:49.663
+reconstruir todo eso. En los dos
+casos por debajo hay lo mismo,
+
+173
+00:10:49.703 --> 00:10:51.183
+y ahora ya sabes qué es.
+
+174
+00:10:56.536 --> 00:11:01.606
+Cuatro ideas para llevarte. Un agente
+es un bucle alrededor de una llamada.
+
+175
+00:11:01.646 --> 00:11:05.486
+El modelo pide las herramientas
+y tu programa las ejecuta.
+
+176
+00:11:05.526 --> 00:11:09.526
+El bucle lo gobierna el stop
+reason, no el texto de la respuesta.
+
+177
+00:11:09.566 --> 00:11:13.613
+Y un tope de vueltas es una red de
+seguridad, no un criterio para terminar.
+
+178
+00:11:14.013 --> 00:11:16.413
+Tres preguntas para
+comprobar que lo tienes.
+
+179
+00:11:16.453 --> 00:11:20.343
+Una: la respuesta trae una
+frase y un bloque tool use;
+
+180
+00:11:20.383 --> 00:11:25.881
+¿sigue el bucle o sale? Dos: una
+herramienta lanza una excepción;
+
+181
+00:11:25.921 --> 00:11:27.797
+¿qué le devuelves al modelo?
+
+182
+00:11:27.837 --> 00:11:32.783
+Tres: llega un stop reason max tokens
+con una petición de herramienta dentro;
+
+183
+00:11:32.823 --> 00:11:33.723
+¿la ejecutas?
+
+184
+00:11:34.074 --> 00:11:38.048
+La práctica. Escribe el bucle a
+mano con dos herramientas tuyas,
+
+185
+00:11:38.088 --> 00:11:41.582
+las que quieras. Haz una
+pregunta que necesite las dos.
+
+186
+00:11:41.622 --> 00:11:45.514
+Y provoca un fallo en una de ellas para
+ver qué hace el modelo con el error.
+
+187
+00:11:46.440 --> 00:11:50.116
+En el siguiente vídeo ponemos varios
+de estos bucles a trabajar juntos:
+
+188
+00:11:50.156 --> 00:11:53.575
+un coordinador que reparte el trabajo
+y unos subagentes que lo hacen.

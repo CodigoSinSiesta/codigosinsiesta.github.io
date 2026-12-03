@@ -1,0 +1,1570 @@
+WEBVTT
+Kind: captions
+Language: es
+
+1
+00:00:10.240 --> 00:00:13.530
+Código Sin Siesta. Preparando
+Claude Certified Architect,
+
+2
+00:00:13.570 --> 00:00:17.410
+Foundations. Vídeo treinta:
+repaso por escenarios.
+
+3
+00:00:22.667 --> 00:00:26.587
+Llegamos al último vídeo de la serie,
+y hoy no vamos a ver nada nuevo.
+
+4
+00:00:26.627 --> 00:00:30.797
+Vamos a comprobar si lo que has visto te
+sirve cuando una situación mezcla varias
+
+5
+00:00:30.837 --> 00:00:33.784
+decisiones a la vez. Es lo que
+pasa cuando construyes de verdad,
+
+6
+00:00:33.824 --> 00:00:36.957
+y es también como ordena la guía
+de la certificación sus preguntas.
+
+7
+00:00:38.077 --> 00:00:41.217
+Según la guía, las preguntas
+se agrupan en escenarios:
+
+8
+00:00:41.257 --> 00:00:45.067
+una situación de diseño que
+enmarca un grupo de preguntas.
+
+9
+00:00:45.107 --> 00:00:49.107
+Describe seis, y cada examen saca cuatro
+al azar, como contamos en el vídeo cero.
+
+10
+00:00:49.147 --> 00:00:52.217
+No sabemos cuáles te tocarán
+ni si unos salen más que otros,
+
+11
+00:00:52.257 --> 00:00:54.077
+así que repasamos los seis.
+
+12
+00:00:54.507 --> 00:00:58.087
+Cada escenario te lo cuento con nuestras
+palabras y con el caso de la tienda que lo
+
+13
+00:00:58.127 --> 00:01:02.755
+prepara. Después, qué decisiones
+pide y en qué vídeos se explicaron.
+
+14
+00:01:02.795 --> 00:01:06.696
+Y al final, preguntas nuestras,
+abiertas, sin opciones para elegir.
+
+15
+00:01:06.736 --> 00:01:09.865
+No sabemos cómo pregunta el
+examen, porque no lo hemos visto:
+
+16
+00:01:09.905 --> 00:01:13.557
+estas preguntas son para comprobar
+que sabes razonar cada decisión.
+
+17
+00:01:14.297 --> 00:01:19.171
+La mecánica es sencilla. Lanzo la
+pregunta, y en pantalla aparece una cuenta
+
+18
+00:01:19.211 --> 00:01:22.280
+atrás. Para el vídeo y contesta,
+mejor en voz alta o por escrito,
+
+19
+00:01:22.320 --> 00:01:26.907
+porque la diferencia entre creer que
+lo sabes y saberlo se nota al decirlo.
+
+20
+00:01:26.947 --> 00:01:30.327
+Después te doy una respuesta corta,
+orientativa, y el vídeo al que volver si
+
+21
+00:01:30.367 --> 00:01:31.737
+la tuya no se parecía.
+
+22
+00:01:32.257 --> 00:01:35.707
+Todas las preguntas están en la demo de
+este vídeo, en un fichero con su respuesta
+
+23
+00:01:35.747 --> 00:01:40.637
+y sus vídeos. Según el programa de repaso
+que lo lee, son seis escenarios con cuatro
+
+24
+00:01:40.677 --> 00:01:44.184
+preguntas cada uno, veinticuatro
+en total, y tres más para cerrar.
+
+25
+00:01:44.224 --> 00:01:46.014
+Aquí haremos dos o tres de cada escenario.
+
+26
+00:01:46.054 --> 00:01:47.577
+Las demás te quedan para casa.
+
+27
+00:01:48.742 --> 00:01:50.626
+Una advertencia antes de empezar.
+
+28
+00:01:50.666 --> 00:01:54.547
+La guía y la documentación de hoy no van
+a la par, y en las respuestas vas a oír a
+
+29
+00:01:54.587 --> 00:01:56.867
+menudo «a noviembre de
+dos mil veintiséis».
+
+30
+00:01:56.907 --> 00:02:00.184
+Hay cambios que pesan
+mucho en los escenarios.
+
+31
+00:02:00.224 --> 00:02:03.107
+La herramienta que lanza
+subagentes, que la guía llama Task,
+
+32
+00:02:03.147 --> 00:02:06.978
+hoy se llama Agent. Y en varios
+de los modelos más recientes,
+
+33
+00:02:07.018 --> 00:02:09.797
+obligar al modelo a usar
+una herramienta da un error.
+
+34
+00:02:10.315 --> 00:02:15.575
+Más cambios. En una skill, allowed tools
+da permiso a las herramientas que lista,
+
+35
+00:02:15.615 --> 00:02:20.095
+pero no quita las demás. Los servidores
+eme ce pe se configuran en tres alcances,
+
+36
+00:02:20.135 --> 00:02:24.925
+no en dos. Y el modo que la documentación
+recomienda para scripts arranca sin cargar
+
+37
+00:02:24.965 --> 00:02:28.900
+claude punto eme de. Los vimos
+en los vídeos tres, nueve,
+
+38
+00:02:28.940 --> 00:02:31.652
+diez, doce y quince, y
+van a volver a salir.
+
+39
+00:02:36.863 --> 00:02:41.387
+El primer escenario es un agente
+de soporte, hecho con el Agent SDK.
+
+40
+00:02:41.427 --> 00:02:44.153
+Atiende a clientes que no siempre
+explican bien lo que quieren,
+
+41
+00:02:44.193 --> 00:02:49.008
+consulta y actúa sobre los sistemas de la
+empresa con herramientas propias servidas
+
+42
+00:02:49.048 --> 00:02:51.529
+por eme ce pe, y tiene que cerrar
+él mismo todo lo que pueda,
+
+43
+00:02:51.569 --> 00:02:53.573
+sin dejar de pasar a
+una persona lo que toca.
+
+44
+00:02:54.795 --> 00:02:58.285
+Es el agente de soporte de la tienda,
+el de Lucía y sus dos pedidos.
+
+45
+00:02:58.325 --> 00:03:00.245
+Las decisiones que pide son muchas.
+
+46
+00:03:00.285 --> 00:03:02.485
+El bucle y cuándo parar, del vídeo uno.
+
+47
+00:03:02.525 --> 00:03:05.825
+Qué regla garantizas con código y
+cuál basta con pedir, del cuatro.
+
+48
+00:03:05.865 --> 00:03:09.812
+Descripciones que separan
+herramientas parecidas, del siete.
+
+49
+00:03:09.852 --> 00:03:12.295
+Y errores que el agente
+pueda usar, del ocho.
+
+50
+00:03:12.838 --> 00:03:17.098
+Además, qué herramientas tiene y
+en qué orden las llama, del nueve.
+
+51
+00:03:17.138 --> 00:03:20.928
+No perder los datos del caso en una
+conversación larga, del veintiuno.
+
+52
+00:03:20.968 --> 00:03:25.252
+Y cuándo escalar a una persona, y qué
+hacer cuando no está claro quién te
+
+53
+00:03:25.292 --> 00:03:28.788
+escribe, del veintidós. La práctica
+del veintiséis lo junta todo en un solo
+
+54
+00:03:28.828 --> 00:03:29.728
+agente.
+
+55
+00:03:30.530 --> 00:03:34.687
+Primera pregunta. La tienda decide que
+ningún reembolso por encima de cierto
+
+56
+00:03:34.727 --> 00:03:37.321
+importe sale sin que lo mire una persona.
+
+57
+00:03:37.361 --> 00:03:41.867
+¿Dónde pones esa regla, por qué ahí y no
+en el prompt, y qué tiene que recibir la
+
+58
+00:03:41.907 --> 00:03:43.307
+persona que lo revisa?
+
+59
+00:03:48.104 --> 00:03:51.684
+La regla va en un hook antes
+de la herramienta de reembolso.
+
+60
+00:03:51.724 --> 00:03:56.064
+Lee el importe y, si pasa del límite,
+deniega la llamada con un motivo que
+
+61
+00:03:56.104 --> 00:03:59.544
+redirige: no lo hagas tú,
+pásaselo a una persona.
+
+62
+00:03:59.584 --> 00:04:04.175
+En el prompt se cumpliría casi siempre,
+pero si incumplirla una vez cuesta dinero,
+
+63
+00:04:04.215 --> 00:04:05.115
+va en
+
+64
+00:04:05.586 --> 00:04:09.064
+código. Y la persona no ha visto la
+conversación, así que recibe una ficha:
+
+65
+00:04:09.104 --> 00:04:15.464
+cliente, pedido, problema, importe,
+lo comprobado y la acción recomendada.
+
+66
+00:04:15.504 --> 00:04:16.463
+Es el vídeo cuatro.
+
+67
+00:04:16.903 --> 00:04:20.455
+Segunda. El servicio
+de envíos no responde.
+
+68
+00:04:20.495 --> 00:04:24.923
+Y esa misma tarde, otro cliente quiere
+devolver unas zapatillas fuera de plazo.
+
+69
+00:04:24.963 --> 00:04:28.523
+¿Qué tiene que devolver la herramienta en
+cada caso para que el agente haga cosas
+
+70
+00:04:28.563 --> 00:04:29.463
+distintas?
+
+71
+00:04:33.745 --> 00:04:37.879
+Las dos devuelven un resultado marcado
+como error, pero distinto por dentro.
+
+72
+00:04:37.919 --> 00:04:41.704
+Envíos caído es un fallo pasajero:
+la herramienta ya lo reintentó,
+
+73
+00:04:41.744 --> 00:04:45.975
+y su detalle dice que no se sabe el
+estado, para que el agente no afirme nada.
+
+74
+00:04:46.015 --> 00:04:50.015
+Fuera de plazo es un error de negocio:
+no se reintenta, y trae el motivo para
+
+75
+00:04:50.055 --> 00:04:55.876
+explicárselo al cliente. Esa convención de
+tipo, reintentable y frase para el cliente
+
+76
+00:04:55.916 --> 00:04:57.085
+es nuestra, y
+
+77
+00:04:57.937 --> 00:04:58.837
+va dentro del texto. Vídeo ocho.
+
+78
+00:04:59.267 --> 00:05:04.597
+Tercera. Un cliente muy enfadado pide algo
+que la política cubre sin ningún problema.
+
+79
+00:05:04.637 --> 00:05:06.387
+¿Escalas el caso a una persona?
+
+80
+00:05:06.427 --> 00:05:09.627
+¿Y qué cambia si lo que pide, sin
+más, es hablar con una persona?
+
+81
+00:05:14.301 --> 00:05:16.850
+El enfado no es motivo para escalar.
+
+82
+00:05:16.890 --> 00:05:20.803
+Se reconoce en una frase y se
+resuelve lo que la política cubre:
+
+83
+00:05:20.843 --> 00:05:26.141
+a alguien enfadado por algo sencillo, lo
+que más le ayuda es que se lo arreglen ya.
+
+84
+00:05:26.181 --> 00:05:30.701
+Pero si pide una persona, se le traspasa
+en el acto, sin intentar resolverlo antes.
+
+85
+00:05:30.741 --> 00:05:35.371
+Los motivos para traspasar son tres: lo
+pide el cliente, la política no cubre el
+
+86
+00:05:35.411 --> 00:05:38.781
+caso o haría falta una
+excepción, o no se avanza.
+
+87
+00:05:38.821 --> 00:05:39.831
+Vídeo veintidós.
+
+88
+00:05:45.084 --> 00:05:49.084
+El segundo escenario es un equipo de
+desarrollo que mete Claude Code en su
+
+89
+00:05:49.124 --> 00:05:52.446
+trabajo de cada día, y tiene que
+dejarlo configurado para todos:
+
+90
+00:05:52.486 --> 00:05:56.654
+las instrucciones del proyecto, atajos
+propios para lo que se repite y el
+
+91
+00:05:56.694 --> 00:06:00.384
+criterio de cuándo pensar
+un plan antes de tocar nada.
+
+92
+00:06:00.424 --> 00:06:02.894
+Es el repositorio de la
+tienda, con Ana y Luis.
+
+93
+00:06:03.346 --> 00:06:07.026
+Las decisiones: dónde va cada
+instrucción y qué ve cada persona,
+
+94
+00:06:07.066 --> 00:06:11.706
+y las reglas que solo cargan con
+ciertas rutas, del vídeo once.
+
+95
+00:06:11.746 --> 00:06:15.378
+Las herramientas integradas y los
+servidores eme ce pe, del diez.
+
+96
+00:06:15.418 --> 00:06:17.690
+Comandos y skills, del doce.
+
+97
+00:06:17.730 --> 00:06:20.586
+Plan o ejecución directa, del trece.
+
+98
+00:06:20.626 --> 00:06:23.760
+Refinar con ejemplos, tests
+y entrevista, del catorce.
+
+99
+00:06:23.800 --> 00:06:26.476
+Y el contexto en sesiones
+largas, del veinticuatro.
+
+100
+00:06:26.516 --> 00:06:28.686
+La práctica del veintisiete
+lo monta entero.
+
+101
+00:06:29.144 --> 00:06:33.724
+Primera pregunta. Luis dice que Claude no
+respeta la norma de que los importes van
+
+102
+00:06:33.764 --> 00:06:38.224
+en céntimos. A Ana sí se la
+respeta, en el mismo repositorio.
+
+103
+00:06:38.264 --> 00:06:40.914
+¿Dónde miras primero, y
+qué puede estar pasando?
+
+104
+00:06:45.579 --> 00:06:47.939
+Miras en qué fichero está la norma.
+
+105
+00:06:47.979 --> 00:06:52.529
+Si Ana la escribió en su claude punto eme
+de de usuario, el de su carpeta personal,
+
+106
+00:06:52.569 --> 00:06:55.059
+solo le llega a ella: no viaja con git.
+
+107
+00:06:55.099 --> 00:06:57.819
+Lo compruebas en la sesión de
+Luis con el comando memory,
+
+108
+00:06:57.859 --> 00:07:01.419
+o con el comando context, en
+la lista de ficheros cargados.
+
+109
+00:07:01.459 --> 00:07:03.949
+Una norma de equipo va en el del proyecto.
+
+110
+00:07:03.989 --> 00:07:08.619
+Y si es una regla por ruta, quizá Luis aún
+no ha abierto un fichero que la active.
+
+111
+00:07:08.659 --> 00:07:09.809
+Vídeo once.
+
+112
+00:07:10.268 --> 00:07:13.908
+Segunda. Hay una convención
+que solo vale para los tests,
+
+113
+00:07:13.948 --> 00:07:17.948
+y los tests están repartidos por
+todas las carpetas del repositorio.
+
+114
+00:07:17.988 --> 00:07:20.268
+¿Dónde la escribes, y en
+qué momento la ve Claude?
+
+115
+00:07:24.868 --> 00:07:28.738
+En la carpeta rules, dentro de punto
+claude, con una cabecera paths que cubra
+
+116
+00:07:28.778 --> 00:07:32.228
+los tests. No se carga al
+arrancar: entra cuando Claude lee,
+
+117
+00:07:32.268 --> 00:07:35.222
+escribe o edita un fichero
+que coincide con el patrón.
+
+118
+00:07:35.262 --> 00:07:39.708
+Si la sesión se compacta, sale, y vuelve
+a entrar con el siguiente test que abra.
+
+119
+00:07:39.748 --> 00:07:43.628
+Un claude punto eme de en cada carpeta
+te obligaría a repetirla en todas.
+
+120
+00:07:43.668 --> 00:07:44.628
+Vídeo once.
+
+121
+00:07:45.088 --> 00:07:48.798
+Tercera. Cada vez que la tienda
+abre una zona de envío nueva,
+
+122
+00:07:48.838 --> 00:07:51.768
+alguien repite a mano
+los mismos tres pasos.
+
+123
+00:07:51.808 --> 00:07:54.968
+¿Qué construyes para eso, y qué
+decides en su configuración?
+
+124
+00:07:59.762 --> 00:08:02.971
+Una skill de proyecto, que
+viaja con el repositorio.
+
+125
+00:08:03.011 --> 00:08:06.366
+Con su descripción, una pista
+para el argumento de la zona,
+
+126
+00:08:06.406 --> 00:08:10.952
+y que solo la puedas lanzar tú, porque
+cambia código y el momento lo decides tú.
+
+127
+00:08:11.092 --> 00:08:14.302
+Y cuidado con allowed tools: a
+noviembre de dos mil veintiséis,
+
+128
+00:08:14.342 --> 00:08:18.502
+da permiso a las herramientas que
+lista, pero no quita las demás.
+
+129
+00:08:18.542 --> 00:08:23.062
+Para quitarlas está disallowed tools,
+o una regla deny en los ajustes.
+
+130
+00:08:23.102 --> 00:08:24.002
+Vídeo doce.
+
+131
+00:08:29.226 --> 00:08:32.394
+El tercer escenario es una
+investigación repartida.
+
+132
+00:08:32.434 --> 00:08:36.946
+Un agente principal, hecho con el Agent
+SDK, reparte el trabajo entre otros
+
+133
+00:08:36.986 --> 00:08:41.346
+agentes, cada uno con su especialidad,
+junta lo que traen y entrega un informe en
+
+134
+00:08:41.386 --> 00:08:44.026
+el que cada afirmación dice de dónde sale.
+
+135
+00:08:44.066 --> 00:08:47.606
+Nuestro caso: por qué subieron las
+devoluciones de la tienda en octubre.
+
+136
+00:08:48.349 --> 00:08:51.680
+Pide decidir el reparto y buscar
+sus huecos, del vídeo dos.
+
+137
+00:08:51.720 --> 00:08:54.756
+Qué contexto va en cada encargo
+y cómo se lanza en paralelo,
+
+138
+00:08:54.796 --> 00:08:58.496
+del tres y del cinco. Sesiones
+que se reanudan o se bifurcan,
+
+139
+00:08:58.536 --> 00:09:01.926
+del seis. Qué herramientas
+tiene cada papel, del nueve.
+
+140
+00:09:01.966 --> 00:09:05.752
+Errores que suben junto con lo
+que sí se leyó, del veintitrés.
+
+141
+00:09:05.792 --> 00:09:08.586
+Y la procedencia y los
+conflictos, del veinticinco.
+
+142
+00:09:08.626 --> 00:09:10.286
+La práctica es la del veintinueve.
+
+143
+00:09:10.678 --> 00:09:14.758
+Primera pregunta. El informe
+final no dice nada de las tallas,
+
+144
+00:09:14.798 --> 00:09:17.158
+y luego resulta que eran la causa.
+
+145
+00:09:17.198 --> 00:09:22.078
+¿Dónde buscas el fallo: en los subagentes,
+en el reparto o en la síntesis?
+
+146
+00:09:22.118 --> 00:09:23.150
+¿Y qué cambias?
+
+147
+00:09:27.720 --> 00:09:32.206
+Empiezas por el reparto, comparándolo
+con los criterios escritos.
+
+148
+00:09:32.246 --> 00:09:35.730
+Si nadie respondía de producto y
+talla, es un hueco del reparto,
+
+149
+00:09:35.770 --> 00:09:39.000
+y se cubre delegando solo eso: vídeo dos.
+
+150
+00:09:39.040 --> 00:09:41.421
+Si alguien respondía, miras su informe.
+
+151
+00:09:41.461 --> 00:09:45.230
+Y si el informe traía las tallas y la
+síntesis no, el fallo está en lo que
+
+152
+00:09:45.270 --> 00:09:49.630
+recibió el sintetizador: un resumen, en
+vez de los hallazgos completos con su
+
+153
+00:09:49.670 --> 00:09:51.470
+procedencia. Vídeo tres.
+
+154
+00:09:51.966 --> 00:09:55.969
+Segunda. La fuente de reseñas no responde.
+
+155
+00:09:56.009 --> 00:09:59.836
+¿Qué tiene que recibir el coordinador
+del subagente que la consultaba?
+
+156
+00:10:00.086 --> 00:10:02.576
+¿Y cómo se tiene que notar
+eso en el informe final?
+
+157
+00:10:07.535 --> 00:10:12.195
+Un error con forma, no una
+lista vacía: qué tipo de fallo,
+
+158
+00:10:12.235 --> 00:10:17.285
+qué se intentó y cuántas veces, lo que
+se llegó a leer antes de caer y qué
+
+159
+00:10:17.325 --> 00:10:22.695
+alternativas hay. El coordinador sigue sin
+esa fuente, no cancela la investigación,
+
+160
+00:10:22.735 --> 00:10:25.805
+y decide si busca en otra
+o reintenta más tarde.
+
+161
+00:10:25.845 --> 00:10:31.255
+Y en el informe, las reseñas salen como
+un hueco, no como que nadie se queja.
+
+162
+00:10:31.295 --> 00:10:32.255
+Vídeo veintitrés.
+
+163
+00:10:32.683 --> 00:10:37.393
+Tercera. Dos fuentes dan cifras
+distintas de devoluciones en octubre.
+
+164
+00:10:37.433 --> 00:10:41.413
+¿Qué necesitas saber de cada cifra
+antes de decir que se contradicen?
+
+165
+00:10:41.453 --> 00:10:43.893
+¿Y qué hace el informe si
+de verdad se contradicen?
+
+166
+00:10:48.569 --> 00:10:52.069
+Necesitas saber cómo y
+cuándo se contó cada una.
+
+167
+00:10:52.109 --> 00:10:55.479
+En la tienda, una contaba por la
+fecha en que se pidió la devolución,
+
+168
+00:10:55.519 --> 00:10:58.109
+y la otra por la fecha en
+que entró en el almacén.
+
+169
+00:10:58.149 --> 00:11:01.989
+Las dos eran correctas. Por eso
+cada hallazgo viaja con su fuente,
+
+170
+00:11:02.029 --> 00:11:06.639
+su fecha y su método. Y si de verdad se
+contradicen, el informe enseña las dos y
+
+171
+00:11:06.679 --> 00:11:10.209
+anota el conflicto: no elige una ni hace
+
+172
+00:11:10.814 --> 00:11:11.909
+la media. Vídeo veinticinco.
+
+173
+00:11:17.246 --> 00:11:20.091
+Los dos escenarios siguientes
+pasan en el mismo repositorio,
+
+174
+00:11:20.131 --> 00:11:24.676
+así que van juntos. El cuarto es un
+asistente, hecho con el Agent SDK,
+
+175
+00:11:24.716 --> 00:11:27.866
+que acompaña a quien programa
+en un código que no escribió.
+
+176
+00:11:27.906 --> 00:11:31.476
+Lo recorre, explica cómo está
+montado y hace el trabajo mecánico,
+
+177
+00:11:31.516 --> 00:11:34.656
+con las herramientas integradas
+de ficheros, búsqueda y terminal,
+
+178
+00:11:34.696 --> 00:11:36.186
+y con servidores eme ce pe.
+
+179
+00:11:36.896 --> 00:11:40.676
+Nuestro caso es la tienda grande del vídeo
+veinticuatro, con un total del ticket que
+
+180
+00:11:40.716 --> 00:11:44.878
+no cuadra. Pide elegir la herramienta
+integrada para cada búsqueda o cambio,
+
+181
+00:11:44.918 --> 00:11:48.726
+y saber cuándo hace falta un
+servidor eme ce pe, del diez.
+
+182
+00:11:48.766 --> 00:11:52.646
+Explorar poco a poco y delegar la
+exploración, del trece y del veinticuatro.
+
+183
+00:11:52.686 --> 00:11:55.846
+Notas y estado para no perder
+el hilo, del veinticuatro.
+
+184
+00:11:55.886 --> 00:11:58.386
+Y descomponer el trabajo,
+del tres y del cinco.
+
+185
+00:11:58.787 --> 00:12:02.757
+Pregunta. Tienes que averiguar
+quién llama al cálculo del envío,
+
+186
+00:12:02.797 --> 00:12:05.277
+en un código que no conoces de nada.
+
+187
+00:12:05.511 --> 00:12:06.557
+¿Por dónde
+
+188
+00:12:07.191 --> 00:12:09.677
+empiezas? ¿Y qué es lo
+que no haces de entrada?
+
+189
+00:12:15.059 --> 00:12:18.501
+Empiezas buscando el nombre de la
+función dentro de los ficheros,
+
+190
+00:12:18.541 --> 00:12:23.081
+sin leerlos enteros. Si alguno
+la reexporta con otro nombre,
+
+191
+00:12:23.121 --> 00:12:26.291
+buscas también ese nombre,
+o la lista se queda corta.
+
+192
+00:12:26.394 --> 00:12:29.901
+En un código grande, pides primero
+un mapa, o mandas la exploración a un
+
+193
+00:12:29.941 --> 00:12:34.139
+subagente con una pregunta concreta,
+que te devuelve un resumen.
+
+194
+00:12:34.179 --> 00:12:37.401
+Lo que no haces es leerlo
+todo ni tocar nada.
+
+195
+00:12:37.664 --> 00:12:40.404
+Vídeos diez, trece y veinticuatro.
+
+196
+00:12:40.754 --> 00:12:46.411
+Otra del mismo escenario. La exploración
+se corta después del segundo explorador.
+
+197
+00:12:46.451 --> 00:12:49.967
+¿Qué tiene que haber dejado escrito
+cada uno para no empezar de cero?
+
+198
+00:12:50.007 --> 00:12:51.704
+¿Y qué hace el coordinador al volver?
+
+199
+00:12:57.676 --> 00:13:02.034
+Cada explorador deja su informe en disco,
+y un manifiesto dice cuál es la pregunta,
+
+200
+00:13:02.074 --> 00:13:04.570
+qué fases hay y qué
+está hecho o pendiente.
+
+201
+00:13:04.610 --> 00:13:09.014
+Al volver, el coordinador lo lee primero,
+relanza solo lo pendiente y mete en cada
+
+202
+00:13:09.054 --> 00:13:11.156
+encargo lo que ya se encontró.
+
+203
+00:13:11.196 --> 00:13:16.154
+El manifiesto es un patrón nuestro, no una
+función de Claude Code ni del Agent SDK.
+
+204
+00:13:16.817 --> 00:13:17.717
+Vídeo veinticuatro.
+
+205
+00:13:18.252 --> 00:13:22.242
+El quinto escenario es Claude Code
+ejecutándose solo, sin nadie delante,
+
+206
+00:13:22.282 --> 00:13:24.536
+cada vez que llega un
+cambio al repositorio.
+
+207
+00:13:24.576 --> 00:13:28.591
+Revisa, sugiere pruebas y deja
+comentarios que el equipo pueda aplicar,
+
+208
+00:13:28.631 --> 00:13:31.715
+sin tantas falsas alarmas
+que acaben ignorándolo.
+
+209
+00:13:31.755 --> 00:13:34.902
+Nuestro caso es el cambio de las
+devoluciones parciales, revisado en la
+
+210
+00:13:34.942 --> 00:13:36.172
+integración continua.
+
+211
+00:13:36.876 --> 00:13:41.159
+Pide ejecutar sin interfaz, con
+una salida que cumpla un esquema,
+
+212
+00:13:41.199 --> 00:13:45.019
+y llevar hasta allí el contexto del
+proyecto, de los vídeos once y quince.
+
+213
+00:13:45.059 --> 00:13:48.248
+Criterios explícitos y
+ejemplos, del dieciséis.
+
+214
+00:13:48.288 --> 00:13:52.126
+Un revisor que no escribió el
+código, y varias pasadas, del veinte.
+
+215
+00:13:52.166 --> 00:13:54.781
+No repetir lo que ya dijo, del quince.
+
+216
+00:13:54.821 --> 00:13:57.972
+Y aprender de los hallazgos que
+el equipo descarta, del dieciocho.
+
+217
+00:13:59.037 --> 00:14:03.386
+Pregunta. El revisor comenta cada bucle
+como un posible problema de rendimiento,
+
+218
+00:14:03.426 --> 00:14:04.847
+y el equipo ha dejado de leerlo.
+
+219
+00:14:04.887 --> 00:14:09.097
+¿Qué cambias en el prompt? ¿Y qué haces
+con esa categoría mientras lo arreglas?
+
+220
+00:14:13.814 --> 00:14:17.654
+Cambias el «sé conservador»
+por criterios explícitos:
+
+221
+00:14:17.694 --> 00:14:22.974
+qué se informa y qué no, con su porqué, y
+cada severidad con un ejemplo de código.
+
+222
+00:14:23.014 --> 00:14:27.114
+Mientras reescribes ese criterio, apagas
+la categoría, porque una que mete ruido
+
+223
+00:14:27.154 --> 00:14:29.983
+hace que el equipo deje de
+fiarse del revisor entero.
+
+224
+00:14:30.023 --> 00:14:34.104
+Y apuntas los descartes con su patrón,
+para saber qué falla y comprobar el
+
+225
+00:14:34.144 --> 00:14:36.634
+arreglo. Vídeos dieciséis y dieciocho.
+
+226
+00:14:37.095 --> 00:14:41.785
+Y otra. El trabajo de la integración
+continua no aplica las normas del claude
+
+227
+00:14:41.825 --> 00:14:45.685
+punto eme de de la tienda, las mismas
+que Claude respeta en el portátil de Ana.
+
+228
+00:14:45.725 --> 00:14:46.825
+¿Qué puede estar pasando?
+
+229
+00:14:51.485 --> 00:14:55.289
+Lo primero que miras es si
+el paso usa la opción bare.
+
+230
+00:14:55.329 --> 00:14:58.933
+A noviembre de dos mil veintiséis, la
+documentación la recomienda para scripts,
+
+231
+00:14:58.973 --> 00:15:02.449
+y con ella Claude Code arranca
+sin cargar claude punto eme de,
+
+232
+00:15:02.489 --> 00:15:05.665
+ni hooks, ni skills, ni
+servidores eme ce pe.
+
+233
+00:15:05.705 --> 00:15:08.805
+Se lo pasas a mano, con
+append system prompt file.
+
+234
+00:15:08.845 --> 00:15:12.359
+Si no es eso, la norma puede estar
+en el fichero de usuario de alguien.
+
+235
+00:15:12.399 --> 00:15:13.445
+Vídeos quince y once.
+
+236
+00:15:18.866 --> 00:15:23.099
+El sexto escenario es un sistema que
+convierte documentos escritos de cualquier
+
+237
+00:15:23.139 --> 00:15:26.366
+manera en datos con una forma fija,
+comprobados contra un esquema,
+
+238
+00:15:26.406 --> 00:15:28.490
+que otros programas van
+a usar sin mirarlos.
+
+239
+00:15:28.530 --> 00:15:32.329
+Los documentos raros no pueden romperlo,
+ni colarse con datos inventados.
+
+240
+00:15:32.369 --> 00:15:34.866
+Nuestro caso son los tickets
+de compra de la tienda.
+
+241
+00:15:35.390 --> 00:15:38.475
+Pide un esquema que no obligue
+a inventar, del diecisiete.
+
+242
+00:15:38.515 --> 00:15:41.681
+Validar y reintentar solo
+cuando sirve, del dieciocho.
+
+243
+00:15:41.721 --> 00:15:43.850
+Ejemplos para formatos
+distintos, del dieciséis.
+
+244
+00:15:43.890 --> 00:15:47.037
+Lotes para lo que puede
+esperar, del diecinueve.
+
+245
+00:15:47.077 --> 00:15:48.570
+Recortar lo que entra, del veintiuno.
+
+246
+00:15:48.610 --> 00:15:52.230
+Y una confianza calibrada, con
+revisión humana donde hace falta,
+
+247
+00:15:52.270 --> 00:15:54.980
+del veinticinco. La práctica
+es la del veintiocho.
+
+248
+00:15:55.419 --> 00:15:59.219
+Primera pregunta. La extracción
+de un ticket cumple el esquema,
+
+249
+00:15:59.259 --> 00:16:01.389
+pero las líneas no suman el total.
+
+250
+00:16:01.429 --> 00:16:07.159
+¿La reintentas? ¿Y si, donde va el envío,
+el ticket dice «portes según albarán»?
+
+251
+00:16:12.924 --> 00:16:15.919
+Si el dato está en el ticket, sí:
+un reintento con el documento,
+
+252
+00:16:15.959 --> 00:16:20.405
+la extracción fallida y los
+errores concretos, y con un tope.
+
+253
+00:16:20.445 --> 00:16:23.200
+Pero con portes según albarán,
+el dato no está en el papel,
+
+254
+00:16:23.240 --> 00:16:28.939
+y no se reintenta. El envío va a null, y
+se pide el albarán o pasa a una persona.
+
+255
+00:16:28.979 --> 00:16:32.660
+Reintentar ahí puede acabar en un envío
+de cero que cuadra por casualidad.
+
+256
+00:16:32.700 --> 00:16:34.349
+Vídeos diecisiete y dieciocho.
+
+257
+00:16:34.807 --> 00:16:38.437
+Segunda. ¿Qué tickets mandas
+por lotes y cuáles no?
+
+258
+00:16:38.477 --> 00:16:42.947
+Y si te comprometes a registrar cada
+ticket en un día, ¿cada cuánto tienes que
+
+259
+00:16:43.094 --> 00:16:44.057
+enviar el lote?
+
+260
+00:16:48.932 --> 00:16:52.712
+Por lotes, lo que no espera nadie,
+como el registro de los tickets;
+
+261
+00:16:52.752 --> 00:16:55.462
+lo que bloquea a alguien, como
+la respuesta a un cliente,
+
+262
+00:16:55.502 --> 00:16:59.982
+en síncrono. A noviembre de dos mil
+veintiséis, un lote cuesta la mitad,
+
+263
+00:17:00.022 --> 00:17:03.132
+pero puede tardar hasta veinticuatro
+horas, y entonces caduca.
+
+264
+00:17:03.172 --> 00:17:06.420
+Así que con un día de compromiso
+no hay intervalo que lo garantice:
+
+265
+00:17:06.460 --> 00:17:08.780
+el lote solo ya puede
+gastar el día entero.
+
+266
+00:17:08.820 --> 00:17:11.936
+O alargas el compromiso, o
+esos tickets van en síncrono.
+
+267
+00:17:11.976 --> 00:17:12.982
+Vídeo diecinueve.
+
+268
+00:17:13.414 --> 00:17:17.804
+Tercera. La precisión global de la
+extracción es alta, pero el envío de los
+
+269
+00:17:17.844 --> 00:17:20.654
+tickets escaneados falla mucho.
+
+270
+00:17:20.856 --> 00:17:24.854
+¿Cómo lo habrías visto antes de
+automatizar, y qué haces con esos
+
+271
+00:17:25.324 --> 00:17:26.224
+tickets?
+
+272
+00:17:30.344 --> 00:17:34.374
+Midiendo por tipo de documento y
+por campo, y cruzando las dos cosas,
+
+273
+00:17:34.414 --> 00:17:37.454
+porque la media tapa un
+segmento pequeño que va mal.
+
+274
+00:17:37.494 --> 00:17:41.364
+Ese segmento no se automatiza: el envío
+de los escaneados va a revisión aunque el
+
+275
+00:17:41.404 --> 00:17:44.894
+modelo diga estar seguro, porque esa
+seguridad solo vale cuando la has
+
+276
+00:17:44.934 --> 00:17:46.821
+calibrado con datos etiquetados.
+
+277
+00:17:46.861 --> 00:17:50.978
+Y lo que pasa sin revisar se sigue
+midiendo con una muestra por tipo.
+
+278
+00:17:51.018 --> 00:17:51.918
+Vídeo veinticinco.
+
+279
+00:17:57.190 --> 00:17:59.930
+Cuatro ideas para
+llevarte de toda la serie.
+
+280
+00:17:59.970 --> 00:18:03.163
+Lo que tiene que cumplirse
+siempre lo garantiza tu código,
+
+281
+00:18:03.203 --> 00:18:07.570
+y el prompt guía. Cada agente
+solo sabe lo que tú le pasas.
+
+282
+00:18:07.610 --> 00:18:11.260
+Que falte un dato tiene que verse:
+un error con forma, un null,
+
+283
+00:18:11.300 --> 00:18:15.732
+un hueco en el informe. Y donde la
+guía y la documentación no coinciden,
+
+284
+00:18:15.772 --> 00:18:18.480
+aprende las dos cosas,
+cada una con su fecha.
+
+285
+00:18:19.450 --> 00:18:23.819
+Tres preguntas que cruzan escenarios,
+con el mismo juego de antes.
+
+286
+00:18:23.859 --> 00:18:27.500
+Una: el límite del reembolso, que
+el agente de soporte lea primero el
+
+287
+00:18:27.540 --> 00:18:31.340
+formulario del ticket, y las
+cuentas de un ticket de compra.
+
+288
+00:18:31.380 --> 00:18:34.017
+¿Qué tienen en común,
+y dónde vive cada uno?
+
+289
+00:18:38.587 --> 00:18:42.837
+Los tres tienen que cumplirse siempre,
+así que ninguno se deja solo en manos del
+
+290
+00:18:42.877 --> 00:18:46.487
+prompt. El límite, en
+un hook: vídeo cuatro.
+
+291
+00:18:46.527 --> 00:18:50.837
+El primer paso, hecho por tu código
+antes del bucle o vigilado por un hook:
+
+292
+00:18:50.877 --> 00:18:54.607
+vídeo nueve. Y las cuentas, en una
+comprobación de tu programa después de
+
+293
+00:18:54.647 --> 00:18:56.257
+extraer: vídeo dieciocho.
+
+294
+00:18:58.108 --> 00:19:01.628
+Dos: el subagente de tallas, el revisor
+de la integración continua y el revisor
+
+295
+00:19:01.668 --> 00:19:05.168
+independiente. ¿Qué saben de lo que
+pasó antes de que ellos llegaran?
+
+296
+00:19:10.092 --> 00:19:14.152
+Solo lo que les pasas. El
+subagente, lo que pone su encargo:
+
+297
+00:19:14.192 --> 00:19:18.572
+vídeo tres. El revisor de la integración
+continua, lo que le das por opciones si
+
+298
+00:19:18.612 --> 00:19:21.185
+arranca sin cargar nada: vídeo quince.
+
+299
+00:19:21.225 --> 00:19:25.422
+Y el independiente, el diff
+y los criterios, a propósito:
+
+300
+00:19:25.462 --> 00:19:28.462
+vídeo veinte. El contexto se diseña.
+
+301
+00:19:28.502 --> 00:19:30.812
+Lo que no va en el encargo,
+para ellos no existe.
+
+302
+00:19:32.936 --> 00:19:38.182
+Tres: una lista vacía de reseñas, un
+ticket sin fecha y un envío escaneado con
+
+303
+00:19:38.222 --> 00:19:42.362
+mucha confianza. ¿Qué error de
+diseño se repite en los tres casos?
+
+304
+00:19:47.041 --> 00:19:48.741
+Que la falta de un dato no se ve.
+
+305
+00:19:48.781 --> 00:19:51.961
+Un fallo de acceso que parece un
+vacío: vídeos ocho y veintitrés.
+
+306
+00:19:52.001 --> 00:19:55.101
+Una fecha que se inventa porque
+el esquema no admite null:
+
+307
+00:19:55.141 --> 00:19:59.511
+vídeo diecisiete. Y una seguridad
+declarada que nadie ha calibrado:
+
+308
+00:19:59.551 --> 00:20:02.891
+vídeo veinticinco. En los
+tres, la solución es la misma:
+
+309
+00:20:02.931 --> 00:20:05.231
+que el no lo sé tenga su propia forma.
+
+310
+00:20:06.491 --> 00:20:09.515
+La práctica. Ejecuta el
+programa de repaso de la demo:
+
+311
+00:20:09.555 --> 00:20:12.631
+te saca una pregunta al azar de cada
+escenario y espera tu respuesta antes de
+
+312
+00:20:12.671 --> 00:20:16.340
+enseñarte la orientativa.
+Contesta por escrito, sin mirar.
+
+313
+00:20:16.380 --> 00:20:18.809
+Las que no te salgan te
+dicen a qué vídeos volver.
+
+314
+00:20:18.849 --> 00:20:21.911
+Y después, construye las cuatro
+prácticas, del veintiséis al veintinueve,
+
+315
+00:20:21.951 --> 00:20:24.331
+con datos tuyos en vez
+de los de la tienda.
+
+316
+00:20:24.831 --> 00:20:27.551
+Aquí termina la serie.
+No hay vídeo siguiente.
+
+317
+00:20:27.591 --> 00:20:31.011
+Si te vas a examinar, comprueba antes que
+la guía sigue siendo la misma versión,
+
+318
+00:20:31.051 --> 00:20:34.691
+la uno punto uno, porque los
+escenarios y las tareas pueden cambiar.
+
+319
+00:20:34.731 --> 00:20:36.562
+Y repasa con la documentación de ese día:
+
+320
+00:20:36.602 --> 00:20:37.901
+ya has visto cuánto se mueve.
+
+321
+00:20:38.691 --> 00:20:41.271
+Una última cosa. Esta
+serie es independiente:
+
+322
+00:20:41.311 --> 00:20:43.771
+no es de Anthropic, y
+Anthropic no la respalda.
+
+323
+00:20:43.811 --> 00:20:46.771
+La hemos escrito con la documentación
+pública y con ejemplos y preguntas
+
+324
+00:20:46.811 --> 00:20:48.681
+nuestros, sin haber visto el examen.
+
+325
+00:20:48.721 --> 00:20:50.474
+Verla no basta para aprobar.
+
+326
+00:20:50.514 --> 00:20:54.051
+Lo que sí te deja es una costumbre:
+preguntarte, en cada sistema que
+
+327
+00:20:54.091 --> 00:20:57.531
+construyas, quién decide cada
+cosa y qué pasa cuando algo falla.

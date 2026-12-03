@@ -1,0 +1,1336 @@
+WEBVTT
+Kind: captions
+Language: es
+
+1
+00:00:10.190 --> 00:00:14.240
+Código Sin Siesta. Preparando
+Claude Certified Architect,
+
+2
+00:00:14.280 --> 00:00:17.749
+Foundations. Vídeo diecinueve: lotes.
+
+3
+00:00:22.999 --> 00:00:26.719
+En los dos últimos vídeos sacamos los
+datos de un ticket de la tienda con salida
+
+4
+00:00:26.759 --> 00:00:31.599
+estructurada, comprobamos que las cuentas
+salían y vimos qué hacer cuando no salen.
+
+5
+00:00:31.639 --> 00:00:34.322
+Una llamada por ticket, y la
+respuesta en unos segundos.
+
+6
+00:00:34.362 --> 00:00:38.755
+Funciona. Pero la tienda recibe cada
+día más de mil tickets por correo,
+
+7
+00:00:38.795 --> 00:00:42.799
+y hoy la pregunta es otra: ¿hace falta
+que cada uno se registre en el momento?
+
+8
+00:00:44.170 --> 00:00:47.072
+Para decidirlo hay una
+sola pregunta que importa:
+
+9
+00:00:47.112 --> 00:00:49.483
+¿quién está esperando la respuesta?
+
+10
+00:00:49.523 --> 00:00:52.539
+Piensa en el cliente que escribe en
+el chat para saber si le aceptan una
+
+11
+00:00:52.579 --> 00:00:55.092
+devolución. Está ahí, mirando la pantalla.
+
+12
+00:00:55.132 --> 00:00:59.234
+O en el revisor del vídeo dieciséis, que
+comprueba un cambio antes de fusionarlo:
+
+13
+00:00:59.274 --> 00:01:01.711
+mientras no responde, nadie fusiona.
+
+14
+00:01:01.751 --> 00:01:03.979
+Esas llamadas bloquean a alguien.
+
+15
+00:01:04.376 --> 00:01:06.656
+Ahora piensa en los tickets del día.
+
+16
+00:01:06.696 --> 00:01:08.273
+Nadie espera a que se registren.
+
+17
+00:01:08.313 --> 00:01:10.636
+Basta con que estén en
+la base de datos mañana.
+
+18
+00:01:10.676 --> 00:01:14.546
+Ese trabajo puede esperar, y para el
+trabajo que puede esperar existe la
+
+19
+00:01:14.586 --> 00:01:18.416
+Message Batches API: mandas
+muchas peticiones de una vez,
+
+20
+00:01:18.456 --> 00:01:22.186
+se procesan por su cuenta, y
+recoges los resultados más tarde.
+
+21
+00:01:22.917 --> 00:01:25.496
+¿Qué ganas? Que cuesta la mitad.
+
+22
+00:01:25.668 --> 00:01:29.176
+A noviembre de dos mil veintiséis, la
+documentación dice que todo el uso de un
+
+23
+00:01:29.216 --> 00:01:33.496
+lote se cobra al cincuenta por ciento del
+precio normal, tanto lo que entra como lo
+
+24
+00:01:33.536 --> 00:01:37.616
+que sale. Con la misma extracción del
+vídeo diecisiete y los mismos parámetros,
+
+25
+00:01:37.656 --> 00:01:39.366
+solo por cambiar de carril.
+
+26
+00:01:39.746 --> 00:01:44.496
+¿Y qué pierdes? La prisa. La documentación
+dice que la mayoría de los lotes termina
+
+27
+00:01:44.536 --> 00:01:48.370
+en menos de una hora. Pero un lote
+puede tardar hasta veinticuatro horas,
+
+28
+00:01:48.410 --> 00:01:50.580
+y lo que no ha terminado entonces caduca.
+
+29
+00:01:50.620 --> 00:01:52.926
+No hay ninguna latencia garantizada.
+
+30
+00:01:52.966 --> 00:01:56.873
+Ojo con la lectura: esas veinticuatro
+horas no son una promesa de terminar.
+
+31
+00:01:56.913 --> 00:01:59.886
+Son el momento en que lo
+pendiente se da por perdido.
+
+32
+00:02:00.642 --> 00:02:05.054
+Así que la regla para elegir no es el
+volumen, es la latencia que necesita el
+
+33
+00:02:05.094 --> 00:02:08.333
+flujo. Lo que bloquea a
+alguien va en síncrono:
+
+34
+00:02:08.373 --> 00:02:11.455
+la comprobación antes de fusionar,
+aunque sean dos ficheros,
+
+35
+00:02:11.495 --> 00:02:13.554
+y la respuesta al cliente del chat.
+
+36
+00:02:13.594 --> 00:02:16.814
+Lo que nadie espera va en lote:
+el registro nocturno de tickets,
+
+37
+00:02:16.854 --> 00:02:21.214
+el informe semanal de devoluciones, una
+auditoría, los tests que corren de noche.
+
+38
+00:02:21.254 --> 00:02:22.694
+Aunque sean miles.
+
+39
+00:02:23.142 --> 00:02:25.436
+Hoy vamos a ver cinco cosas.
+
+40
+00:02:25.476 --> 00:02:29.415
+Cómo se monta un lote y para qué sirve
+el identificador de cada petición.
+
+41
+00:02:29.455 --> 00:02:32.222
+Qué pasa con las herramientas
+dentro de un lote.
+
+42
+00:02:32.262 --> 00:02:34.784
+Por qué se prueba una
+muestra antes de mandarlo.
+
+43
+00:02:34.824 --> 00:02:37.024
+Qué hacer por la mañana
+con lo que ha fallado.
+
+44
+00:02:37.064 --> 00:02:39.592
+Y cada cuánto enviar lotes
+para cumplir un plazo.
+
+45
+00:02:44.854 --> 00:02:49.298
+Un lote es una lista de peticiones,
+y cada petición tiene dos partes.
+
+46
+00:02:49.338 --> 00:02:52.869
+La primera es un identificador
+que pones tú, el custom ID.
+
+47
+00:02:52.909 --> 00:02:57.654
+La segunda son los params, que son
+exactamente los parámetros de una llamada
+
+48
+00:02:57.724 --> 00:03:02.191
+normal: el modelo, el máximo de tokens,
+los mensajes y la salida estructurada.
+
+49
+00:03:02.231 --> 00:03:04.114
+No hay nada nuevo que
+aprender en la petición.
+
+50
+00:03:04.718 --> 00:03:06.998
+En la demo eso se nota en el código.
+
+51
+00:03:07.038 --> 00:03:09.958
+Hay una sola función que
+construye los params de un ticket,
+
+52
+00:03:09.998 --> 00:03:13.231
+y la usan las dos cosas: la
+llamada síncrona y el lote.
+
+53
+00:03:13.271 --> 00:03:15.788
+Es la misma petición en los dos carriles.
+
+54
+00:03:15.828 --> 00:03:17.688
+Más adelante veremos por qué eso importa.
+
+55
+00:03:18.160 --> 00:03:19.850
+¿Para qué sirve el custom ID?
+
+56
+00:03:19.890 --> 00:03:22.625
+Para emparejar cada
+resultado con su petición.
+
+57
+00:03:22.665 --> 00:03:25.720
+Los resultados de un lote no vuelven
+en el orden en que los mandaste,
+
+58
+00:03:25.760 --> 00:03:29.808
+y la documentación lo dice claro:
+usa el custom ID para emparejarlos.
+
+59
+00:03:29.848 --> 00:03:31.500
+Por eso tiene que significar algo.
+
+60
+00:03:31.540 --> 00:03:33.000
+El nuestro es el número del ticket.
+
+61
+00:03:33.040 --> 00:03:37.282
+Cuando vuelva un resultado, sabes de
+qué ticket es sin buscar nada más.
+
+62
+00:03:37.632 --> 00:03:41.493
+Y tiene reglas. Es obligatorio, no
+se puede repetir dentro del lote,
+
+63
+00:03:41.533 --> 00:03:45.222
+y tiene de uno a sesenta y
+cuatro caracteres, solo letras,
+
+64
+00:03:45.262 --> 00:03:47.062
+números, guion y guion bajo.
+
+65
+00:03:47.102 --> 00:03:51.022
+El ticket dos mil doscientos noventa y
+uno, escrito con su letra y su guion,
+
+66
+00:03:51.062 --> 00:03:55.262
+cumple. Un identificador con
+espacios o con una barra, no.
+
+67
+00:03:55.302 --> 00:03:58.545
+En la demo, la función que construye
+cada petición comprueba el patrón,
+
+68
+00:03:58.585 --> 00:04:00.742
+y el lote comprueba que ninguno se repite.
+
+69
+00:04:01.211 --> 00:04:04.662
+Casi todo lo que vale en una
+llamada normal vale en un lote:
+
+70
+00:04:04.702 --> 00:04:09.831
+imágenes, herramientas, prompt de sistema,
+razonamiento y salidas estructuradas.
+
+71
+00:04:09.871 --> 00:04:14.210
+Unas pocas cosas no. No admite respuesta
+en streaming, ni el modo rápido,
+
+72
+00:04:14.250 --> 00:04:19.179
+ni fallbacks, un parámetro en beta que en
+síncrono reintenta las negativas con otro
+
+73
+00:04:19.219 --> 00:04:21.151
+modelo, ni un máximo de cero tokens.
+
+74
+00:04:21.191 --> 00:04:23.831
+Si una petición lleva alguna, la
+documentación dice que da un error de
+
+75
+00:04:23.871 --> 00:04:24.771
+validación.
+
+76
+00:04:25.357 --> 00:04:30.157
+Crear el lote es una sola llamada, batches
+create, con la lista de peticiones.
+
+77
+00:04:30.197 --> 00:04:35.017
+Responde enseguida con un identificador
+del lote, y su processing status vale in
+
+78
+00:04:35.716 --> 00:04:39.147
+progress. Hay dos topes por lote: cien mil
+peticiones o doscientos cincuenta y seis
+
+79
+00:04:39.187 --> 00:04:43.287
+megas, lo que llegue antes. El día de
+nuestra demo son mil doscientas una
+
+80
+00:04:43.327 --> 00:04:45.207
+peticiones y unos dos coma tres megas.
+
+81
+00:04:45.247 --> 00:04:46.527
+Cabe de sobra.
+
+82
+00:04:46.972 --> 00:04:51.081
+Después, a esperar. Con batches
+retrieve preguntas por el lote,
+
+83
+00:04:51.121 --> 00:04:55.982
+y su processing status pasa de in progress
+a ended cuando han terminado todas las
+
+84
+00:04:56.022 --> 00:05:01.018
+peticiones. Mientras tanto, request counts
+te dice cuántas siguen procesándose.
+
+85
+00:05:01.058 --> 00:05:02.988
+La demo pregunta cada minuto.
+
+86
+00:05:03.028 --> 00:05:06.052
+Y un detalle: un lote enviado
+no se puede modificar.
+
+87
+00:05:06.092 --> 00:05:10.272
+Si te has equivocado, lo cancelas y mandas
+otro, y la cancelación puede tardar en
+
+88
+00:05:10.312 --> 00:05:11.392
+hacerse efectiva.
+
+89
+00:05:12.542 --> 00:05:16.065
+Cuando acaba, lees los
+resultados con batches results.
+
+90
+00:05:16.105 --> 00:05:20.856
+Llega una línea por petición, cada
+una con su custom ID y su resultado.
+
+91
+00:05:20.896 --> 00:05:24.305
+Los resultados se guardan veintinueve
+días desde que creaste el lote.
+
+92
+00:05:24.345 --> 00:05:27.121
+Después puedes ver el lote,
+pero ya no descargarlos.
+
+93
+00:05:27.161 --> 00:05:31.310
+En la demo se guardan en un fichero,
+línea a línea, para tratarlos con calma.
+
+94
+00:05:31.659 --> 00:05:33.664
+Una decisión de diseño de esta demo.
+
+95
+00:05:33.704 --> 00:05:36.897
+En el vídeo diecisiete vimos
+dos formas de sacar un JSON:
+
+96
+00:05:36.937 --> 00:05:39.666
+la herramienta que hace de
+molde y la salida estructurada.
+
+97
+00:05:39.706 --> 00:05:42.744
+Aquí usamos la segunda, con
+el mismo esquema del ticket.
+
+98
+00:05:42.784 --> 00:05:46.189
+La documentación dice que las salidas
+estructuradas funcionan con los lotes.
+
+99
+00:05:46.768 --> 00:05:50.908
+¿Por qué no la herramienta? Porque con
+tool choice en auto nada garantiza que el
+
+100
+00:05:50.948 --> 00:05:55.238
+modelo la llame. En síncrono, si no la
+llama, se lo vuelves a pedir en el acto.
+
+101
+00:05:55.278 --> 00:05:59.081
+En un lote, volver a pedirlo es
+otro lote, y puede ser otro día.
+
+102
+00:05:59.121 --> 00:06:02.738
+Además, con los modelos más recientes,
+forzar la herramienta con tool choice da
+
+103
+00:06:02.778 --> 00:06:05.698
+error, y la referencia de la
+API dice que también en lotes.
+
+104
+00:06:11.042 --> 00:06:14.972
+La guía de la certificación dice que
+dentro de una petición de un lote no se
+
+105
+00:06:15.012 --> 00:06:18.582
+puede ejecutar una herramienta y
+devolverle el resultado al modelo.
+
+106
+00:06:18.622 --> 00:06:20.642
+No hay herramientas de varios turnos.
+
+107
+00:06:20.682 --> 00:06:23.862
+Vamos a ver por qué, y luego el matiz
+que trae la documentación de hoy.
+
+108
+00:06:25.245 --> 00:06:28.453
+Cada petición del lote
+devuelve un mensaje, y ya está.
+
+109
+00:06:28.493 --> 00:06:31.697
+Recuerda el bucle del vídeo uno:
+el modelo pide una herramienta,
+
+110
+00:06:31.737 --> 00:06:35.744
+tu programa la ejecuta y le devuelve
+el resultado en la siguiente llamada.
+
+111
+00:06:35.784 --> 00:06:39.502
+En un lote no hay nadie a mitad
+de la petición para ejecutar nada.
+
+112
+00:06:39.542 --> 00:06:43.021
+Si la respuesta es un tool use,
+la petición ha terminado ahí,
+
+113
+00:06:43.061 --> 00:06:45.277
+y seguir exigiría una petición nueva.
+
+114
+00:06:46.102 --> 00:06:49.522
+Un caso de la tienda. Imagina
+que, al registrar un ticket,
+
+115
+00:06:49.562 --> 00:06:52.772
+quisieras comprobar el precio
+contra el pedido con buscar pedido,
+
+116
+00:06:52.812 --> 00:06:54.782
+la herramienta del vídeo uno.
+
+117
+00:06:54.822 --> 00:06:57.396
+Dentro del lote no puede ir y volver.
+
+118
+00:06:57.436 --> 00:07:01.302
+Tienes dos salidas. O haces la
+consulta antes, en tu programa,
+
+119
+00:07:01.342 --> 00:07:03.264
+y pones el resultado en el prompt.
+
+120
+00:07:03.304 --> 00:07:06.452
+O la dejas para después del lote,
+cuando ya tienes los datos del ticket.
+
+121
+00:07:07.527 --> 00:07:11.629
+Ahora el matiz, con fecha. A
+noviembre de dos mil veintiséis,
+
+122
+00:07:11.669 --> 00:07:15.842
+la documentación dice que las herramientas
+de servidor sí funcionan dentro de un
+
+123
+00:07:15.894 --> 00:07:20.207
+lote: la búsqueda web, la lectura de
+páginas, la ejecución de código y otras.
+
+124
+00:07:20.247 --> 00:07:24.452
+Esas las ejecuta el propio servidor, y
+dentro del lote da las mismas vueltas que
+
+125
+00:07:24.492 --> 00:07:28.542
+en síncrono. Incluso puede dar más
+antes de devolverte un pause turn.
+
+126
+00:07:29.055 --> 00:07:32.725
+Si vuelve un pause turn, el turno no
+ha terminado, y lo continúas en otra
+
+127
+00:07:32.765 --> 00:07:35.155
+petición, de lote o síncrona.
+
+128
+00:07:35.198 --> 00:07:38.945
+Y una conversación de varios turnos
+sí puedes mandarla, como historial de
+
+129
+00:07:38.985 --> 00:07:42.205
+entrada. Así que la frase exacta es esta:
+
+130
+00:07:42.495 --> 00:07:45.855
+las herramientas del servidor
+dan sus vueltas dentro del lote;
+
+131
+00:07:45.895 --> 00:07:48.635
+las tuyas no se pueden ejecutar
+a mitad de una petición.
+
+132
+00:07:53.941 --> 00:07:56.685
+Hay un detalle del lote
+que cambia cómo trabajas.
+
+133
+00:07:56.725 --> 00:08:00.582
+La API valida los params de cada
+petición de forma asíncrona,
+
+134
+00:08:00.622 --> 00:08:03.598
+y los errores llegan cuando
+ha terminado el lote entero.
+
+135
+00:08:03.638 --> 00:08:07.008
+Si la forma de la petición está
+mal, no te enteras al enviarlo.
+
+136
+00:08:07.048 --> 00:08:10.791
+Te enteras por la mañana, con mil
+doscientos errores y un día perdido.
+
+137
+00:08:11.521 --> 00:08:15.841
+Por eso la documentación recomienda probar
+antes la forma de la petición con una
+
+138
+00:08:15.881 --> 00:08:20.991
+llamada normal. Una llamada síncrona con
+los mismos params te dice en el acto si
+
+139
+00:08:21.031 --> 00:08:26.121
+algo sobra o falta. Y aquí se ve por qué
+la demo construye los params en una sola
+
+140
+00:08:26.196 --> 00:08:29.961
+función: lo que pruebas en síncrono
+es exactamente lo que va al lote.
+
+141
+00:08:30.394 --> 00:08:33.104
+La guía de la certificación
+pide algo más, y es de calidad,
+
+142
+00:08:33.144 --> 00:08:37.485
+no de forma: afinar el prompt con una
+muestra antes de procesar el volumen
+
+143
+00:08:37.525 --> 00:08:39.256
+grande, para que salga bien a la primera.
+
+144
+00:08:39.296 --> 00:08:42.597
+En la demo eso es la muestra:
+veinte tickets elegidos al azar,
+
+145
+00:08:42.637 --> 00:08:46.404
+mandados en síncrono con los mismos
+params, y cada respuesta pasada por las
+
+146
+00:08:46.444 --> 00:08:48.394
+comprobaciones del vídeo diecisiete.
+
+147
+00:08:49.509 --> 00:08:54.164
+Si algo sale mal en la muestra, ajustas el
+prompt o el esquema y repites la muestra.
+
+148
+00:08:54.204 --> 00:08:56.531
+Solo cuando sale limpia, lanzas el lote.
+
+149
+00:08:56.571 --> 00:09:00.806
+Es un embudo: veinte tickets,
+ajuste, y después los mil doscientos.
+
+150
+00:09:00.846 --> 00:09:04.724
+Y hay una razón de coste. Según la
+documentación, lo que vuelve con error,
+
+151
+00:09:04.764 --> 00:09:06.797
+cancelado o caducado no se cobra.
+
+152
+00:09:06.837 --> 00:09:10.429
+Lo que vuelve bien hecho pero mal
+extraído, en cambio, ya lo has pagado,
+
+153
+00:09:10.469 --> 00:09:12.095
+y además hay que repetirlo.
+
+154
+00:09:17.305 --> 00:09:20.098
+Es por la mañana y el lote ha terminado.
+
+155
+00:09:20.138 --> 00:09:24.705
+Cada petición tiene su resultado,
+y la documentación da cuatro tipos:
+
+156
+00:09:24.745 --> 00:09:28.823
+succeeded, que ha ido bien;
+errored, que ha dado un error;
+
+157
+00:09:28.863 --> 00:09:33.966
+canceled, porque cancelaste el lote; y
+expired, porque caducó antes de llegar al
+
+158
+00:09:34.006 --> 00:09:36.736
+modelo. El fallo de una
+petición no afecta a las demás.
+
+159
+00:09:37.586 --> 00:09:42.615
+La regla de la guía es reenviar solo lo
+que falló, localizado por su custom ID.
+
+160
+00:09:42.845 --> 00:09:46.445
+Es correcta, pero fallar
+no es solo dar error.
+
+161
+00:09:46.485 --> 00:09:50.125
+Para verlo, en la demo hay un fichero
+de resultados escrito por nosotros,
+
+162
+00:09:50.165 --> 00:09:54.465
+no por la API, con ocho líneas:
+un resultado de cada caso.
+
+163
+00:09:54.505 --> 00:09:59.608
+Un programa, reenviar, lee cada línea con
+el mismo tipo que te da el SDK y la mete
+
+164
+00:09:59.648 --> 00:10:00.548
+en un cajón.
+
+165
+00:10:01.963 --> 00:10:06.059
+Fíjate primero en el orden. En el
+fichero, el primero es el ticket dos mil
+
+166
+00:10:06.099 --> 00:10:08.803
+trescientos treinta y
+el segundo, el extracto.
+
+167
+00:10:08.843 --> 00:10:10.723
+No es el orden en que se mandaron.
+
+168
+00:10:10.763 --> 00:10:14.123
+Por eso cada decisión que toma
+el programa sale del custom ID:
+
+169
+00:10:14.163 --> 00:10:16.353
+de ahí saca el documento
+original para reenviarlo.
+
+170
+00:10:17.177 --> 00:10:21.307
+Primer cajón, errored. Aquí
+hay dos casos muy distintos.
+
+171
+00:10:21.347 --> 00:10:24.215
+Si es una petición inválida,
+la petición está mal:
+
+172
+00:10:24.255 --> 00:10:27.891
+reenviarla igual daría el mismo
+error, así que primero se corrige.
+
+173
+00:10:27.931 --> 00:10:31.685
+Imagina que esa petición llevaba
+fallbacks, que en un lote no se admite.
+
+174
+00:10:31.725 --> 00:10:34.247
+Se lo quitas y entonces se reenvía.
+
+175
+00:10:34.287 --> 00:10:37.197
+Si en cambio es un error del
+servidor, por ejemplo por sobrecarga,
+
+176
+00:10:37.237 --> 00:10:38.167
+se reenvía tal cual.
+
+177
+00:10:38.658 --> 00:10:41.779
+Un detalle del código que
+da errores sin avisar.
+
+178
+00:10:41.819 --> 00:10:45.058
+El tipo del error está
+dentro de otro objeto error:
+
+179
+00:10:45.098 --> 00:10:48.302
+resultado, error, error, type.
+
+180
+00:10:48.342 --> 00:10:52.138
+El de fuera vale siempre error, así
+que si comparas ese, nunca casa,
+
+181
+00:10:52.178 --> 00:10:54.595
+y todo te parece un fallo del servidor.
+
+182
+00:10:54.635 --> 00:10:57.498
+El de dentro vale invalid request error.
+
+183
+00:10:57.538 --> 00:11:02.485
+Y no compares con el texto del mensaje:
+la documentación avisa de que su redacción
+
+184
+00:11:02.525 --> 00:11:03.425
+puede cambiar.
+
+185
+00:11:03.651 --> 00:11:07.068
+Segundo cajón, expired y canceled.
+
+186
+00:11:07.108 --> 00:11:09.978
+Esas peticiones no llegaron al
+modelo, así que se reenvían igual,
+
+187
+00:11:10.018 --> 00:11:13.888
+sin cambios. El cancelado solo
+aparece si cancelaste tú el lote.
+
+188
+00:11:13.928 --> 00:11:16.978
+Y ninguno de los dos, igual que
+los que dan error, se cobra.
+
+189
+00:11:17.415 --> 00:11:21.695
+Y ahora lo que más se olvida: succeeded
+no quiere decir que esté bien.
+
+190
+00:11:21.735 --> 00:11:23.953
+Quiere decir que el mensaje se creó.
+
+191
+00:11:23.993 --> 00:11:27.915
+Falta mirar por qué paró, con el
+stop reason, como en el vídeo uno.
+
+192
+00:11:27.955 --> 00:11:31.925
+La documentación dice que una negativa
+dentro de un lote vuelve como succeeded,
+
+193
+00:11:31.965 --> 00:11:36.225
+con stop reason refusal. Si solo mirases
+los errored, la darías por buena.
+
+194
+00:11:36.739 --> 00:11:40.099
+Con un ticket, una negativa sería rara,
+pero el programa tiene que saber dónde
+
+195
+00:11:40.139 --> 00:11:43.989
+ponerla. Para las negativas, la
+documentación propone reenviarlas a otro
+
+196
+00:11:44.029 --> 00:11:47.829
+modelo, en un lote nuevo o en llamadas
+directas, porque al mismo modelo lo normal
+
+197
+00:11:47.869 --> 00:11:50.839
+es que vuelva a negarse. En
+la demo van a su propio cajón.
+
+198
+00:11:51.394 --> 00:11:54.014
+El caso más interesante es un corte.
+
+199
+00:11:54.054 --> 00:11:57.744
+Entre los tickets de ese día llegó el
+extracto anual de un cliente empresa,
+
+200
+00:11:57.784 --> 00:12:00.914
+el extracto cuarenta y dos, con
+trescientas líneas de compras.
+
+201
+00:12:00.954 --> 00:12:04.204
+La salida no cabía en el
+máximo de tokens que pusimos.
+
+202
+00:12:04.244 --> 00:12:09.794
+El mensaje de un succeeded trae su stop
+reason, y uno de sus valores posibles es
+max
+
+203
+00:12:10.256 --> 00:12:13.314
+tokens. Ese es el que esperamos
+aquí, y con el JSON a medias.
+
+204
+00:12:14.354 --> 00:12:17.524
+¿Subir el límite? Solo
+ayuda si la salida cabe.
+
+205
+00:12:17.564 --> 00:12:21.884
+El máximo de tokens tiene un techo, y un
+documento lo bastante largo no cabe por
+
+206
+00:12:21.924 --> 00:12:26.094
+mucho que lo subas. Lo que sí
+funciona es partir el documento.
+
+207
+00:12:26.134 --> 00:12:30.527
+La demo lo corta en trozos de cien líneas,
+y cada trozo va en su propia petición,
+
+208
+00:12:30.567 --> 00:12:35.684
+con su propio custom ID: el del extracto,
+con guion uno, guion dos y guion tres.
+
+209
+00:12:36.311 --> 00:12:39.851
+Cada trozo pide solo sus líneas,
+con un esquema más pequeño.
+
+210
+00:12:39.891 --> 00:12:43.931
+Las sumas las hace tu programa al juntar
+los trozos, y las compara con el total del
+
+211
+00:12:43.971 --> 00:12:49.281
+año que trae el extracto. El sufijo del
+custom ID te dice de qué documento es cada
+
+212
+00:12:49.321 --> 00:12:51.161
+trozo y en qué orden va.
+
+213
+00:12:51.661 --> 00:12:55.124
+El caso que plantea la guía es
+parecido, pero por la entrada:
+
+214
+00:12:55.164 --> 00:12:58.221
+un documento que no cabe
+en la ventana de contexto.
+
+215
+00:12:58.261 --> 00:13:02.561
+La documentación dice que, en síncrono,
+una entrada más larga que la ventana da un
+
+216
+00:13:02.601 --> 00:13:06.901
+error de petición inválida, con el aviso
+de que el prompt es demasiado largo.
+
+217
+00:13:06.941 --> 00:13:10.381
+Cómo llega exactamente dentro de
+un lote no lo hemos comprobado.
+
+218
+00:13:10.421 --> 00:13:13.911
+La solución es la misma: partir
+el documento antes de enviarlo,
+
+219
+00:13:13.951 --> 00:13:15.461
+cada trozo con su custom ID.
+
+220
+00:13:15.887 --> 00:13:21.907
+Último cajón. Un succeeded que paró con
+end turn, cuyo JSON se lee bien y cumple
+
+221
+00:13:21.947 --> 00:13:25.284
+el esquema, pero no pasa las
+comprobaciones de sentido:
+
+222
+00:13:25.324 --> 00:13:29.187
+el ticket dos mil trescientos
+cuatro, con un total que no suma.
+
+223
+00:13:29.227 --> 00:13:31.107
+Eso no se arregla reenviando igual.
+
+224
+00:13:31.147 --> 00:13:34.207
+Va al reintento del vídeo
+dieciocho, con el error delante.
+
+225
+00:13:34.766 --> 00:13:36.806
+Resultado de las ocho líneas.
+
+226
+00:13:36.846 --> 00:13:41.357
+Una se registra tal cual, el ticket
+dos mil doscientos noventa y uno.
+
+227
+00:13:41.397 --> 00:13:45.686
+Tres se reenvían igual. El extracto
+se convierte en tres trozos.
+
+228
+00:13:45.726 --> 00:13:48.846
+Eso hace un lote de
+reenvío de seis peticiones.
+
+229
+00:13:48.886 --> 00:13:53.426
+Y quedan tres aparte: una para corregir,
+una para otro modelo y una para el
+
+230
+00:13:53.466 --> 00:13:55.126
+reintento con el error.
+
+231
+00:14:00.404 --> 00:14:03.742
+Falta la última pregunta:
+cada cuánto mandar el lote.
+
+232
+00:14:03.782 --> 00:14:05.804
+Depende del plazo que hayas prometido.
+
+233
+00:14:05.844 --> 00:14:09.174
+La tienda se ha puesto este compromiso,
+que es suyo y no viene de ninguna
+
+234
+00:14:09.214 --> 00:14:13.774
+documentación: todo ticket recibido queda
+registrado en setenta y dos horas como
+
+235
+00:14:13.814 --> 00:14:14.714
+mucho.
+
+236
+00:14:14.785 --> 00:14:17.184
+La cuenta se hace con el peor caso.
+
+237
+00:14:17.224 --> 00:14:21.605
+Un ticket llega justo después de un envío,
+así que espera el intervalo entero hasta
+
+238
+00:14:21.645 --> 00:14:24.935
+el siguiente. Luego el lote puede
+tardar hasta veinticuatro horas,
+
+239
+00:14:24.975 --> 00:14:29.035
+que es cuando caduca. Y si ese ticket
+falla, el reenvío sale en cuanto se ve el
+
+240
+00:14:29.075 --> 00:14:31.985
+fallo y puede tardar otras veinticuatro.
+
+241
+00:14:32.025 --> 00:14:35.845
+El intervalo, más el lote, más el
+reenvío, tiene que caber en el compromiso.
+
+242
+00:14:36.770 --> 00:14:39.967
+Con setenta y dos horas sale un
+intervalo de veinticuatro como mucho:
+
+243
+00:14:40.007 --> 00:14:44.848
+un lote al día, de noche. El peor caso
+es veinticuatro más veinticuatro más
+
+244
+00:14:44.888 --> 00:14:47.311
+veinticuatro, justo setenta y dos.
+
+245
+00:14:47.351 --> 00:14:49.480
+Cabe, pero sin una hora de sobra.
+
+246
+00:14:50.038 --> 00:14:53.348
+Ahora aprieta el compromiso
+a treinta y seis horas.
+
+247
+00:14:53.388 --> 00:14:56.848
+El lote y un reenvío por lote
+ya suman cuarenta y ocho:
+
+248
+00:14:56.888 --> 00:14:59.108
+no cabe, ni con un lote cada minuto.
+
+249
+00:14:59.148 --> 00:15:01.628
+La salida es cambiar el reenvío de carril.
+
+250
+00:15:01.668 --> 00:15:05.201
+Lo que falle se reintenta en
+síncrono, que son minutos.
+
+251
+00:15:05.241 --> 00:15:09.244
+Entonces el intervalo más el lote
+tienen que caber en treinta y seis,
+
+252
+00:15:09.284 --> 00:15:11.988
+y sale un lote cada doce horas como mucho.
+
+253
+00:15:12.028 --> 00:15:12.928
+Dos al día.
+
+254
+00:15:13.127 --> 00:15:17.300
+¿Por qué el peor caso, si la mayoría de
+los lotes acaba en menos de una hora?
+
+255
+00:15:17.340 --> 00:15:21.560
+Porque un compromiso es una promesa,
+y lo habitual no es una promesa.
+
+256
+00:15:21.600 --> 00:15:26.407
+La propia documentación avisa de que, con
+mucha demanda, puede caducar más de lo
+
+257
+00:15:26.701 --> 00:15:30.099
+normal. Y recuerda que esta cuenta
+es nuestra, no de la documentación.
+
+258
+00:15:30.139 --> 00:15:32.670
+Es aritmética con los dos datos que sí da:
+
+259
+00:15:32.710 --> 00:15:36.247
+el lote puede tardar hasta veinticuatro
+horas, y lo que falla hay que volver a
+
+260
+00:15:36.287 --> 00:15:37.187
+mandarlo.
+
+261
+00:15:42.413 --> 00:15:46.833
+Cuatro ideas para llevarte. El carril
+lo decide quién espera la respuesta:
+
+262
+00:15:46.873 --> 00:15:50.313
+lo que bloquea va en síncrono, y
+lo que puede esperar va en lote,
+
+263
+00:15:50.353 --> 00:15:53.233
+a mitad de coste y sin
+latencia garantizada.
+
+264
+00:15:53.273 --> 00:15:56.609
+El custom ID es lo que te devuelve
+cada resultado a su documento,
+
+265
+00:15:56.649 --> 00:15:58.753
+así que hazlo con significado.
+
+266
+00:15:58.793 --> 00:16:02.833
+Fallar no es solo dar error:
+mira el tipo y el stop reason.
+
+267
+00:16:02.873 --> 00:16:05.263
+Y el intervalo se
+calcula con el peor caso.
+
+268
+00:16:05.613 --> 00:16:08.253
+Tres preguntas para
+comprobar que lo tienes.
+
+269
+00:16:08.493 --> 00:16:12.778
+Una: el informe semanal de devoluciones
+y la respuesta al cliente del chat;
+
+270
+00:16:12.818 --> 00:16:15.343
+¿qué va en lote y qué no, y por
+
+271
+00:16:15.842 --> 00:16:20.693
+qué? Dos: un resultado vuelve como
+succeeded, pero el JSON está a medias;
+
+272
+00:16:20.733 --> 00:16:23.546
+¿qué miras, y qué cambias
+antes de reenviarlo?
+
+273
+00:16:23.586 --> 00:16:27.653
+Tres: tu compromiso es de cuarenta y
+ocho horas y quieres reenviar por lote;
+
+274
+00:16:27.693 --> 00:16:29.263
+¿cada cuánto tienes que enviar?
+
+275
+00:16:29.688 --> 00:16:34.508
+La práctica. Coge un trabajo tuyo que
+hagas petición a petición y que nadie
+
+276
+00:16:34.548 --> 00:16:38.948
+espere. Escribe la función que construye
+los params y prueba veinte casos en
+
+277
+00:16:38.988 --> 00:16:43.726
+síncrono con ella. Monta el lote con
+custom IDs que digan de qué documento es
+
+278
+00:16:43.766 --> 00:16:48.794
+cada petición. Escribe a mano un fichero
+de resultados con un caso de cada tipo,
+
+279
+00:16:48.834 --> 00:16:52.053
+y haz que tu programa diga qué
+reenviaría y con qué cambio.
+
+280
+00:16:52.854 --> 00:16:55.827
+En el siguiente vídeo hablamos de
+revisión con varias instancias:
+
+281
+00:16:55.867 --> 00:16:59.233
+por qué quien escribe no
+debería ser el único que revisa.

@@ -1,0 +1,1547 @@
+WEBVTT
+Kind: captions
+Language: es
+
+1
+00:00:10.210 --> 00:00:13.720
+Código Sin Siesta. Preparando
+Claude Certified Architect,
+
+2
+00:00:13.760 --> 00:00:17.130
+Foundations. Vídeo
+doce: comandos y skills.
+
+3
+00:00:22.463 --> 00:00:25.275
+En el vídeo once dejamos
+la tienda ordenada.
+
+4
+00:00:25.315 --> 00:00:29.187
+La norma de los céntimos está en el
+claude punto eme de del proyecto,
+
+5
+00:00:29.227 --> 00:00:33.243
+y les llega a Ana y a Luis. Pero
+hay otra cosa que se repite,
+
+6
+00:00:33.283 --> 00:00:38.603
+y no es una norma. Es un procedimiento:
+cada vez que la tienda empieza a enviar a
+
+7
+00:00:38.643 --> 00:00:41.763
+una zona nueva, hay que
+hacer los mismos pasos.
+
+8
+00:00:42.182 --> 00:00:47.282
+Son tres pasos. Añadir la tarifa de la
+zona en el fichero de tarifas del envío.
+
+9
+00:00:47.482 --> 00:00:53.220
+Escribir su test al lado. Y comprobar cómo
+sale ese envío en el ticket del cliente.
+
+10
+00:00:53.260 --> 00:00:57.506
+Ana se los ha explicado a Claude tantas
+veces que los tiene guardados en un texto,
+
+11
+00:00:57.546 --> 00:00:59.002
+y lo pega en el chat cada vez.
+
+12
+00:00:59.445 --> 00:01:01.285
+Ese texto pegado es la señal.
+
+13
+00:01:01.325 --> 00:01:03.488
+La documentación de
+Claude Code lo dice así:
+
+14
+00:01:03.528 --> 00:01:07.125
+cuando pegas una y otra vez las mismas
+instrucciones, la misma lista o el mismo
+
+15
+00:01:07.165 --> 00:01:10.505
+procedimiento de varios
+pasos, crea una skill.
+
+16
+00:01:10.579 --> 00:01:12.645
+Y separa lo que va en claude punto eme de:
+
+17
+00:01:12.685 --> 00:01:16.035
+un hecho que vale siempre. Un
+procedimiento se usa cuando toca.
+
+18
+00:01:16.604 --> 00:01:18.895
+Hoy vamos a ver cinco cosas.
+
+19
+00:01:19.136 --> 00:01:23.708
+Cómo pasar un comando antiguo a skill, y
+dónde guardarla para que la tenga todo el
+
+20
+00:01:23.748 --> 00:01:27.275
+equipo. Cómo se configura con
+su frontmatter, campo a campo.
+
+21
+00:01:27.545 --> 00:01:32.145
+Cómo mandar una skill a un subagente
+aparte para que no llene la conversación.
+
+22
+00:01:32.185 --> 00:01:35.244
+Cómo hace Luis su propia
+versión sin tapar la del equipo.
+
+23
+00:01:35.284 --> 00:01:37.995
+Y qué va en una skill y
+qué en claude punto eme de.
+
+24
+00:01:38.487 --> 00:01:41.407
+Qué es una skill por dentro,
+y cómo la carga cada agente,
+
+25
+00:01:41.447 --> 00:01:43.487
+ya lo contamos en el curso de skills.
+
+26
+00:01:43.527 --> 00:01:47.527
+Aquí vamos a lo que necesita quien
+configura Claude Code para un equipo.
+
+27
+00:01:47.567 --> 00:01:52.077
+Y un aviso para todo el vídeo: lo que
+digamos que se carga o se ejecuta es lo
+
+28
+00:01:52.117 --> 00:01:55.712
+que se espera según la
+documentación, no una sesión grabada.
+
+29
+00:02:00.923 --> 00:02:04.507
+Antes de las skills, Claude
+Code tenía comandos propios.
+
+30
+00:02:04.547 --> 00:02:08.793
+Un comando es un fichero markdown con
+instrucciones, y el nombre del fichero es
+
+31
+00:02:08.833 --> 00:02:10.873
+lo que escribes después de la barra.
+
+32
+00:02:10.963 --> 00:02:15.973
+La guía de la certificación los coloca en
+dos sitios, y el sitio decide quién los
+
+33
+00:02:16.013 --> 00:02:16.913
+tiene.
+
+34
+00:02:17.026 --> 00:02:21.273
+Los comandos de proyecto van en la carpeta
+commands, dentro del punto claude del
+
+35
+00:02:21.313 --> 00:02:25.237
+repositorio. Como están en el
+repositorio, viajan con git:
+
+36
+00:02:25.277 --> 00:02:27.457
+quien clone la tienda, los tiene.
+
+37
+00:02:27.497 --> 00:02:31.563
+Los comandos de usuario van en la carpeta
+commands del punto claude de tu carpeta
+
+38
+00:02:31.603 --> 00:02:36.963
+personal. Esos son solo tuyos: están en
+tu máquina y valen en todos tus proyectos.
+
+39
+00:02:37.455 --> 00:02:40.815
+Ana tenía su procedimiento
+como comando de proyecto:
+
+40
+00:02:40.855 --> 00:02:45.374
+un fichero llamado nueva zona, punto
+eme de, en la carpeta commands.
+
+41
+00:02:45.414 --> 00:02:50.321
+Dentro van los pasos y un marcador,
+arguments, que Claude Code cambia por lo
+
+42
+00:02:50.361 --> 00:02:52.001
+que escribas detrás
+
+43
+00:02:52.512 --> 00:02:57.506
+del comando. Si Ana escribe barra nueva
+zona, Baleares, novecientos noventa,
+
+44
+00:02:57.546 --> 00:03:01.141
+a Claude le llega el texto con
+la zona y la tarifa dentro.
+
+45
+00:03:02.080 --> 00:03:05.491
+A noviembre de dos mil veintiséis, la
+documentación dice que los comandos
+
+46
+00:03:05.531 --> 00:03:08.211
+propios se han fusionado con las skills.
+
+47
+00:03:08.251 --> 00:03:11.171
+Los ficheros de la carpeta
+commands siguen funcionando.
+
+48
+00:03:11.211 --> 00:03:15.211
+Pero son el formato antiguo, y
+para lo nuevo recomienda una skill.
+
+49
+00:03:15.251 --> 00:03:18.431
+La razón que da: una skill
+puede llevar ficheros de apoyo,
+
+50
+00:03:18.471 --> 00:03:21.421
+como un script, y un comando
+es un fichero suelto.
+
+51
+00:03:21.850 --> 00:03:24.970
+Hay un detalle del comando
+de Ana que conviene saber.
+
+52
+00:03:25.010 --> 00:03:28.960
+Según la documentación, Claude puede
+lanzar esos comandos por su cuenta,
+
+53
+00:03:29.000 --> 00:03:32.490
+sin que tú los escribas. El de
+Ana cambia el código de la tienda,
+
+54
+00:03:32.530 --> 00:03:36.370
+y ella no quiere que Claude
+decida solo dar de alta una zona.
+
+55
+00:03:36.410 --> 00:03:38.398
+Eso lo arreglaremos en el frontmatter.
+
+56
+00:03:38.798 --> 00:03:41.278
+Pasarlo a skill es mover el fichero.
+
+57
+00:03:41.318 --> 00:03:45.208
+Se crea la carpeta skills, dentro de
+punto claude, y en ella una carpeta con el
+
+58
+00:03:45.248 --> 00:03:47.418
+nombre del comando: nueva zona.
+
+59
+00:03:47.478 --> 00:03:51.818
+El fichero antiguo entra ahí y
+pasa a llamarse skill punto eme de,
+
+60
+00:03:51.858 --> 00:03:55.158
+en mayúsculas. El nombre de la
+carpeta es el nombre del comando,
+
+61
+00:03:55.198 --> 00:03:57.955
+así que Ana sigue
+escribiendo barra nueva zona.
+
+62
+00:03:58.305 --> 00:04:03.075
+Y ahora sí cabe el script. Ana añade en
+la misma carpeta un programa pequeño que
+
+63
+00:04:03.115 --> 00:04:06.915
+calcula el envío de una zona y
+escribe cómo sale en el ticket.
+
+64
+00:04:06.955 --> 00:04:12.265
+Para Canarias escribe: una unidad, envío
+a Canarias, catorce euros con noventa.
+
+65
+00:04:12.305 --> 00:04:15.715
+El tercer paso del procedimiento ya no
+depende de que Claude lo haga a mano.
+
+66
+00:04:16.655 --> 00:04:20.792
+Si durante el cambio quedaran los dos, el
+comando y la skill con el mismo nombre,
+
+67
+00:04:20.832 --> 00:04:23.286
+la documentación es clara: gana la skill.
+
+68
+00:04:23.326 --> 00:04:27.263
+Aun así, lo limpio es borrar el comando
+antiguo, para que nadie siga editando un
+
+69
+00:04:27.303 --> 00:04:28.713
+fichero que ya no se usa.
+
+70
+00:04:29.292 --> 00:04:32.652
+Para que la tenga todo el equipo
+no hace falta nada más que git.
+
+71
+00:04:32.692 --> 00:04:37.462
+La carpeta skills del proyecto viaja con
+el repositorio, igual que viajaban los
+
+72
+00:04:37.502 --> 00:04:42.622
+comandos. Ana hace commit, Luis se trae el
+cambio, y barra nueva zona aparece en su
+
+73
+00:04:42.662 --> 00:04:44.966
+sesión. Incluso en una
+que ya tenga abierta:
+
+74
+00:04:45.006 --> 00:04:48.905
+Claude Code vigila esa carpeta y
+recoge los cambios sin reiniciar.
+
+75
+00:04:49.255 --> 00:04:52.328
+Y la versión personal va donde
+iban los comandos de usuario:
+
+76
+00:04:52.368 --> 00:04:55.955
+en la carpeta skills del
+punto claude de tu carpeta
+
+77
+00:04:56.539 --> 00:05:00.045
+personal. Vale para todos tus proyectos
+en esa máquina, y no viaja con ningún
+
+78
+00:05:00.085 --> 00:05:03.025
+repositorio. Volveremos a ella
+con Luis, al final del vídeo.
+
+79
+00:05:08.317 --> 00:05:12.197
+Una skill es markdown con una cabecera
+YAML arriba, entre dos líneas de tres
+
+80
+00:05:12.237 --> 00:05:17.195
+guiones: el frontmatter. Es la misma idea
+que la cabecera de las reglas por ruta del
+
+81
+00:05:17.235 --> 00:05:20.157
+vídeo once. Todos los campos son
+opcionales, pero la documentación
+
+82
+00:05:20.197 --> 00:05:24.217
+recomienda uno: description, que le dice a
+Claude qué hace la skill y cuándo usarla.
+
+83
+00:05:25.217 --> 00:05:28.005
+La guía de la certificación
+nombra tres campos:
+
+84
+00:05:28.045 --> 00:05:30.437
+context, allowed tools y argument
+
+85
+00:05:30.888 --> 00:05:34.947
+hint. A noviembre de dos mil veintiséis,
+la tabla de la documentación tiene veinte.
+
+86
+00:05:34.987 --> 00:05:38.096
+Vemos los tres de la guía y los
+que los acompañan en la tienda.
+
+87
+00:05:38.136 --> 00:05:40.457
+Y un aviso: un campo
+mal escrito no da error.
+
+88
+00:05:40.497 --> 00:05:42.737
+Claude Code lo ignora sin decir nada.
+
+89
+00:05:43.235 --> 00:05:45.339
+Empezamos por quién la lanza.
+
+90
+00:05:45.379 --> 00:05:49.887
+Por defecto, una skill la puedes lanzar
+tú, y la puede lanzar Claude cuando la ve
+
+91
+00:05:49.927 --> 00:05:53.415
+útil. Con disable model
+invocation a true, solo tú.
+
+92
+00:05:53.455 --> 00:05:55.735
+La documentación lo recomienda
+para lo que tiene efectos,
+
+93
+00:05:55.775 --> 00:05:58.413
+o cuando quieres decidir tú el momento.
+
+94
+00:05:58.453 --> 00:06:01.253
+Dar de alta una zona cambia el
+código, así que Ana la marca así.
+
+95
+00:06:01.653 --> 00:06:03.333
+Ese campo tiene otro efecto.
+
+96
+00:06:03.373 --> 00:06:06.723
+Una skill normal deja su descripción
+en el contexto de cada sesión,
+
+97
+00:06:06.763 --> 00:06:08.563
+para que Claude sepa que existe.
+
+98
+00:06:08.603 --> 00:06:12.123
+Con disable model invocation, la
+descripción sale del contexto,
+
+99
+00:06:12.163 --> 00:06:14.523
+y la skill no ocupa nada
+hasta que la llamas.
+
+100
+00:06:14.563 --> 00:06:18.177
+Y si Claude intenta lanzarla sin que
+tú la hayas escrito en tu mensaje,
+
+101
+00:06:18.217 --> 00:06:19.876
+Claude Code bloquea la llamada.
+
+102
+00:06:20.225 --> 00:06:25.345
+Ahora, los argumentos. Ana quiere escribir
+la zona y la tarifa detrás del nombre.
+
+103
+00:06:25.385 --> 00:06:29.985
+El campo arguments les pone nombre:
+zona y tarifa, en ese orden.
+
+104
+00:06:30.025 --> 00:06:34.665
+En el cuerpo de la skill escribe el
+marcador zona y el marcador tarifa,
+
+105
+00:06:34.705 --> 00:06:38.765
+cada uno con un dólar delante, y Claude
+Code pone en su sitio lo que Ana haya
+
+106
+00:06:38.805 --> 00:06:39.705
+escrito.
+
+107
+00:06:40.225 --> 00:06:42.735
+El que nombra la guía es argument hint.
+
+108
+00:06:42.775 --> 00:06:47.531
+Es el texto que sale al autocompletar,
+cuando Ana empieza a escribir barra nueva
+
+109
+00:06:47.571 --> 00:06:51.601
+zona: entre corchetes, zona, y
+entre corchetes, tarifa en céntimos.
+
+110
+00:06:51.641 --> 00:06:55.585
+Sirve para que quien la lanza sepa
+qué tiene que darle y en qué orden.
+
+111
+00:06:56.059 --> 00:06:59.199
+Lo que argument hint no hace es preguntar.
+
+112
+00:06:59.239 --> 00:07:02.844
+La guía lo presenta como la forma
+de pedir los parámetros que faltan.
+
+113
+00:07:02.884 --> 00:07:06.949
+A noviembre de dos mil veintiséis, la
+documentación lo describe solo como una
+
+114
+00:07:06.989 --> 00:07:11.821
+pista al autocompletar. Si Ana escribe
+barra nueva zona sin nada detrás,
+
+115
+00:07:11.861 --> 00:07:15.599
+la skill se ejecuta igual, y los
+marcadores con nombre quedan vacíos.
+
+116
+00:07:16.721 --> 00:07:19.481
+Por eso, justo después del
+encargo, el cuerpo dice:
+
+117
+00:07:19.521 --> 00:07:24.309
+si falta la zona o la tarifa, para
+y pregúntala, no inventes ninguna.
+
+118
+00:07:24.349 --> 00:07:27.847
+Si quieres que una skill pida lo
+que falta, eso se escribe en sus
+
+119
+00:07:27.887 --> 00:07:30.799
+instrucciones. Y cuidado con
+los marcadores por posición,
+
+120
+00:07:30.839 --> 00:07:34.522
+los que van con un número: si no les
+llega argumento, no quedan vacíos.
+
+121
+00:07:34.562 --> 00:07:35.959
+Quedan escritos tal cual.
+
+122
+00:07:36.388 --> 00:07:39.333
+Un detalle de YAML que nos ha
+salido al preparar la demo.
+
+123
+00:07:39.373 --> 00:07:43.860
+La pista empieza por un corchete, y
+en YAML un corchete abre una lista.
+
+124
+00:07:43.900 --> 00:07:47.991
+Sin comillas, un lector de YAML
+corriente rechaza nuestra cabecera.
+
+125
+00:07:48.031 --> 00:07:52.322
+Y la documentación avisa: si el YAML
+no se lee, la skill carga igual,
+
+126
+00:07:52.362 --> 00:07:55.861
+pero sin ningún campo, tampoco
+disable model invocation.
+
+127
+00:07:55.901 --> 00:07:59.118
+Con comillas no hay duda. Por
+eso la pista va entre ellas.
+
+128
+00:07:59.594 --> 00:08:02.564
+El tercer campo de la
+guía es allowed tools.
+
+129
+00:08:02.604 --> 00:08:07.504
+Durante el alta, Claude va a leer
+ficheros, editar dos y ejecutar los tests.
+
+130
+00:08:07.544 --> 00:08:12.088
+Según cómo tenga Ana sus permisos, eso
+pueden ser varias preguntas antes de cada
+
+131
+00:08:12.128 --> 00:08:15.854
+paso. Con allowed tools, la skill lista
+las herramientas que Claude puede usar sin
+
+132
+00:08:15.894 --> 00:08:16.794
+preguntar.
+
+133
+00:08:17.214 --> 00:08:19.304
+La de Ana lista cuatro cosas.
+
+134
+00:08:19.344 --> 00:08:22.701
+Leer ficheros y editarlos.
+Ejecutar node con la opción test,
+
+135
+00:08:22.741 --> 00:08:26.624
+con lo que venga detrás. Y
+ejecutar el script de su carpeta.
+
+136
+00:08:26.664 --> 00:08:29.874
+Para la ruta del script usa
+una variable, claude skill dir,
+
+137
+00:08:29.914 --> 00:08:33.354
+que Claude Code cambia por la
+carpeta de la skill, esté donde esté.
+
+138
+00:08:33.394 --> 00:08:36.651
+Así la regla coincide con el
+comando exacto que pide el cuerpo.
+
+139
+00:08:37.051 --> 00:08:40.941
+Y aquí está la diferencia más importante
+entre la guía y la documentación en este
+
+140
+00:08:40.981 --> 00:08:44.671
+vídeo. La guía usa allowed
+tools para restringir:
+
+141
+00:08:44.711 --> 00:08:48.785
+que durante la skill Claude solo
+pueda usar ciertas herramientas.
+
+142
+00:08:48.825 --> 00:08:51.694
+A noviembre de dos mil veintiséis,
+la documentación dice otra cosa:
+
+143
+00:08:51.734 --> 00:08:55.111
+allowed tools da permiso a las
+herramientas que lista, y no restringe
+
+144
+00:08:55.151 --> 00:08:56.691
+cuáles hay disponibles.
+
+145
+00:08:57.216 --> 00:09:00.776
+Con la skill de Ana, Claude sigue
+teniendo todas sus herramientas.
+
+146
+00:09:00.816 --> 00:09:02.616
+Las de la lista no preguntan.
+
+147
+00:09:02.656 --> 00:09:05.866
+Las demás siguen las reglas
+de siempre: si piden permiso,
+
+148
+00:09:05.906 --> 00:09:10.176
+lo piden. Y ese permiso dura poco:
+solo el turno en que se lanza la skill.
+
+149
+00:09:10.216 --> 00:09:13.906
+Cuando Ana manda su siguiente mensaje,
+se acaba, aunque las instrucciones de la
+
+150
+00:09:13.946 --> 00:09:15.366
+skill sigan en la conversación.
+
+151
+00:09:15.846 --> 00:09:20.246
+Si lo que quieres es quitar herramientas,
+la documentación da tres caminos.
+
+152
+00:09:20.286 --> 00:09:24.636
+En la propia skill, disallowed tools: las
+herramientas que lista salen del juego
+
+153
+00:09:24.676 --> 00:09:28.166
+mientras la skill está activa,
+también hasta el siguiente mensaje.
+
+154
+00:09:28.206 --> 00:09:31.657
+En tus ajustes, reglas
+deny, que valen siempre.
+
+155
+00:09:31.697 --> 00:09:35.026
+Y mandar el trabajo a un subagente
+con su propia lista de herramientas,
+
+156
+00:09:35.066 --> 00:09:36.726
+que vemos en el capítulo siguiente.
+
+157
+00:09:37.092 --> 00:09:40.005
+Un aviso de seguridad que
+da la propia documentación.
+
+158
+00:09:40.045 --> 00:09:44.972
+Claude Code aplica el allowed tools de una
+skill de proyecto incluso en una ejecución
+
+159
+00:09:45.012 --> 00:09:49.092
+sin interacción, de las que veremos en el
+vídeo quince, y en una carpeta en la que
+
+160
+00:09:49.132 --> 00:09:53.459
+nunca has confiado. Una skill puede
+darse a sí misma mucho acceso.
+
+161
+00:09:53.499 --> 00:09:57.092
+Antes de ejecutar Claude Code en un
+repositorio ajeno, revisa el allowed tools
+
+162
+00:09:57.132 --> 00:09:58.182
+de sus skills.
+
+163
+00:10:03.472 --> 00:10:06.792
+La segunda skill de la
+tienda es otra cosa.
+
+164
+00:10:06.832 --> 00:10:10.662
+Antes de tocar algo que maneja dinero,
+Ana quiere saber dónde se calculan,
+
+165
+00:10:10.702 --> 00:10:14.312
+se guardan o se enseñan
+importes en todo el código.
+
+166
+00:10:14.352 --> 00:10:17.920
+Eso es leer muchos ficheros
+y producir mucha salida.
+
+167
+00:10:17.960 --> 00:10:21.605
+Si lo hace la conversación principal,
+todo eso se queda en su contexto,
+
+168
+00:10:21.645 --> 00:10:23.312
+y Ana solo quería el resumen.
+
+169
+00:10:23.882 --> 00:10:28.989
+Para eso está context fork. Con context
+a fork, la skill no se ejecuta en la
+
+170
+00:10:29.029 --> 00:10:32.949
+conversación. Claude Code arranca un
+subagente nuevo y le da el contenido de la
+
+171
+00:10:32.989 --> 00:10:37.359
+skill como encargo. El subagente lee lo
+que haga falta en su propio contexto,
+
+172
+00:10:37.399 --> 00:10:39.999
+y a la conversación de Ana
+vuelve solo el resultado.
+
+173
+00:10:40.444 --> 00:10:43.064
+El campo agent elige qué subagente.
+
+174
+00:10:43.104 --> 00:10:48.064
+Puede ser uno de los integrados, como
+Explore, o uno tuyo de la carpeta agents.
+
+175
+00:10:48.209 --> 00:10:50.500
+Sin agent, es el de propósito general.
+
+176
+00:10:50.540 --> 00:10:55.044
+Ana elige Explore, que la documentación
+describe como un agente rápido y de solo
+
+177
+00:10:55.084 --> 00:10:58.294
+lectura, pensado para
+buscar y analizar código.
+
+178
+00:10:59.165 --> 00:11:02.924
+Ahora, lo que no cruza. El
+subagente no ve tu conversación,
+
+179
+00:11:02.964 --> 00:11:05.964
+así que la skill tiene
+que entenderse sola.
+
+180
+00:11:06.004 --> 00:11:10.454
+La documentación avisa de que, pese al
+nombre, esto no es el fork del vídeo dos,
+
+181
+00:11:10.494 --> 00:11:12.637
+el que copiaba la conversación entera.
+
+182
+00:11:12.677 --> 00:11:16.724
+Y de otra cosa: si la skill son
+unas pautas sin una tarea concreta,
+
+183
+00:11:16.764 --> 00:11:19.134
+el subagente vuelve sin nada útil.
+
+184
+00:11:19.586 --> 00:11:23.236
+Con Explore falta algo más. A
+noviembre de dos mil veintiséis,
+
+185
+00:11:23.276 --> 00:11:27.732
+Explore arranca sin tus claude punto eme
+de, para que su contexto sea pequeño.
+
+186
+00:11:27.772 --> 00:11:30.516
+Si lee ficheros de una carpeta
+con su propio claude punto eme de,
+
+187
+00:11:30.556 --> 00:11:34.546
+o que coinciden con una regla
+por ruta, esos sí le entran.
+
+188
+00:11:34.586 --> 00:11:38.556
+El de la raíz, no. Y en el de la
+raíz está la norma de los céntimos.
+
+189
+00:11:39.384 --> 00:11:43.992
+La documentación da la solución: pon en
+la skill todo lo que la tarea necesita.
+
+190
+00:11:44.032 --> 00:11:47.046
+Por eso mapa importes lleva la
+norma dentro, en dos líneas:
+
+191
+00:11:47.086 --> 00:11:51.066
+un importe es un entero de
+céntimos, nunca decimales.
+
+192
+00:11:51.169 --> 00:11:54.196
+Es repetir una norma, sí.
+Pero está justificado:
+
+193
+00:11:54.288 --> 00:11:57.046
+le llegaría por los ficheros
+de tickets y de devoluciones,
+
+194
+00:11:57.086 --> 00:12:01.006
+que la importan, pero no si solo
+recorre el carrito o el envío.
+
+195
+00:12:01.176 --> 00:12:02.546
+No se puede contar con ella.
+
+196
+00:12:03.048 --> 00:12:06.251
+Y lo que pide de vuelta
+es corto a propósito:
+
+197
+00:12:06.291 --> 00:12:10.468
+una tabla de veinte filas como
+mucho, con el fichero, la función,
+
+198
+00:12:10.508 --> 00:12:14.928
+qué hace con el importe y si cumple la
+norma, y una línea con los sitios que no
+
+199
+00:12:14.968 --> 00:12:19.058
+la cumplen. Todo lo que el subagente lea
+por el camino se queda en su contexto.
+
+200
+00:12:20.059 --> 00:12:24.437
+Otro detalle de hoy. A noviembre de dos
+mil veintiséis, el subagente de una skill
+
+201
+00:12:24.477 --> 00:12:27.013
+con context fork corre en segundo plano:
+
+202
+00:12:27.053 --> 00:12:31.057
+Ana sigue trabajando, y el resultado
+llega a la conversación cuando termina.
+
+203
+00:12:31.333 --> 00:12:34.579
+Para esperarlo en el mismo
+turno, background a false.
+
+204
+00:12:34.619 --> 00:12:36.603
+En segundo plano tiene menos herramientas:
+
+205
+00:12:36.643 --> 00:12:39.737
+si la skill necesita una que
+falta, también background a false.
+
+206
+00:12:40.450 --> 00:12:43.410
+La tercera skill es exploratoria.
+
+207
+00:12:43.450 --> 00:12:47.222
+Ana y Luis quieren ofrecer
+envío urgente y no saben cómo.
+
+208
+00:12:47.262 --> 00:12:50.322
+Ideas envío pide tres formas
+que se diferencien de verdad,
+
+209
+00:12:50.362 --> 00:12:53.432
+y que vuelvan comparadas
+en una tabla de tres filas.
+
+210
+00:12:53.472 --> 00:12:56.690
+Las ideas descartadas y el
+razonamiento se quedan en el subagente.
+
+211
+00:12:56.730 --> 00:12:58.580
+A la conversación solo
+llega la comparación.
+
+212
+00:12:59.423 --> 00:13:03.146
+Esta no usa Explore. Usa un
+subagente propio de la tienda,
+
+213
+00:13:03.186 --> 00:13:07.470
+lector tienda, definido en la carpeta
+agents, dentro de punto claude.
+
+214
+00:13:07.510 --> 00:13:10.809
+Su cabecera tiene un campo
+tools con tres herramientas:
+
+215
+00:13:10.849 --> 00:13:13.418
+leer, buscar texto y buscar ficheros.
+
+216
+00:13:13.458 --> 00:13:17.755
+Y eso sí restringe. Según la
+documentación, tools es la lista de las
+
+217
+00:13:17.795 --> 00:13:21.254
+permitidas: lo que no está en
+ella, el subagente no lo tiene.
+
+218
+00:13:21.684 --> 00:13:24.234
+Fíjate en lo que no lleva: Bash.
+
+219
+00:13:24.274 --> 00:13:27.284
+La documentación pone el ejemplo
+de un subagente con leer,
+
+220
+00:13:27.324 --> 00:13:32.064
+buscar y Bash, y avisa de que, con
+Bash, todavía puede cambiar ficheros.
+
+221
+00:13:32.104 --> 00:13:34.414
+Lector tienda solo puede mirar.
+
+222
+00:13:34.454 --> 00:13:38.824
+Y una diferencia con Explore: un subagente
+propio carga los claude punto eme de igual
+
+223
+00:13:38.864 --> 00:13:43.054
+que la conversación principal, así que
+la norma de los céntimos le llega sola.
+
+224
+00:13:43.944 --> 00:13:46.674
+¿Cuándo usar context fork, entonces?
+
+225
+00:13:46.714 --> 00:13:49.994
+La guía da dos casos, y la
+tienda tiene uno de cada.
+
+226
+00:13:50.034 --> 00:13:53.441
+Las skills que sueltan mucha
+salida, como recorrer el código.
+
+227
+00:13:53.481 --> 00:13:56.274
+Y las que exploran, como
+buscar alternativas.
+
+228
+00:13:56.314 --> 00:14:00.044
+En las dos, lo que pasa por el camino
+no le sirve a la conversación principal:
+
+229
+00:14:00.084 --> 00:14:01.189
+solo le sirve el resultado.
+
+230
+00:14:01.559 --> 00:14:04.359
+Nueva zona, en cambio, se
+queda en la conversación.
+
+231
+00:14:04.399 --> 00:14:07.679
+Edita ficheros, y Ana
+quiere ver cada paso.
+
+232
+00:14:07.719 --> 00:14:12.003
+Además, la documentación avisa de que lo
+que edita una skill en segundo plano queda
+
+233
+00:14:12.043 --> 00:14:14.287
+fuera de los puntos de
+control de la sesión:
+
+234
+00:14:14.327 --> 00:14:16.466
+el comando rewind no lo deshace.
+
+235
+00:14:16.506 --> 00:14:18.352
+Para eso tendrías que tirar de git.
+
+236
+00:14:23.612 --> 00:14:28.402
+Luis usa barra nueva zona como
+todos, pero quiere un paso más:
+
+237
+00:14:28.442 --> 00:14:33.167
+apuntar cada alta en sus notas, un
+fichero suyo, fuera del repositorio.
+
+238
+00:14:33.207 --> 00:14:37.256
+Eso no es del equipo. Ana no quiere
+ese paso en la skill compartida,
+
+239
+00:14:37.296 --> 00:14:40.622
+y tiene razón: es una costumbre de
+Luis, no una norma de la tienda.
+
+240
+00:14:41.576 --> 00:14:43.975
+Luis hace su versión
+en su carpeta personal:
+
+241
+00:14:44.015 --> 00:14:48.302
+la carpeta skills, dentro del punto
+claude de su carpeta de usuario.
+
+242
+00:14:48.342 --> 00:14:53.465
+Copia los pasos y el frontmatter de la del
+equipo, y añade un último paso que apunta
+
+243
+00:14:53.505 --> 00:14:56.575
+la fecha, la zona y la
+tarifa en sus notas.
+
+244
+00:14:56.615 --> 00:14:58.928
+Esa carpeta no está en ningún repositorio.
+
+245
+00:14:58.968 --> 00:15:01.865
+Ana no la recibe nunca, la
+llame Luis como la llame.
+
+246
+00:15:02.276 --> 00:15:05.196
+Entonces, ¿por qué la
+guía pide otro nombre?
+
+247
+00:15:05.236 --> 00:15:08.242
+No es por los compañeros.
+Es por el propio Luis.
+
+248
+00:15:08.282 --> 00:15:12.006
+A noviembre de dos mil veintiséis, cuando
+una skill personal y una de proyecto se
+
+249
+00:15:12.046 --> 00:15:16.082
+llaman igual, la documentación
+dice que gana la personal.
+
+250
+00:15:16.122 --> 00:15:20.656
+Si Luis la hubiera llamado nueva zona, en
+su máquina barra nueva zona ejecutaría la
+
+251
+00:15:20.696 --> 00:15:21.596
+suya.
+
+252
+00:15:22.126 --> 00:15:26.172
+Y el día que Ana mejorara la del
+equipo, Luis no se enteraría.
+
+253
+00:15:26.212 --> 00:15:29.806
+Seguiría ejecutando su copia,
+convencido de que es la de todos.
+
+254
+00:15:29.846 --> 00:15:32.966
+Con otro nombre, nueva
+zona luis, tiene las dos:
+
+255
+00:15:33.006 --> 00:15:36.496
+la del equipo, con todos sus
+cambios, y la suya, cuando la quiera.
+
+256
+00:15:36.956 --> 00:15:39.516
+El precio de una copia es
+que hay que mantenerla.
+
+257
+00:15:39.556 --> 00:15:42.324
+De hecho, la de la demo
+ya va un paso por detrás:
+
+258
+00:15:42.364 --> 00:15:45.706
+Luis la copió antes de que Ana
+añadiera el script del ticket,
+
+259
+00:15:45.746 --> 00:15:50.256
+y no lo tiene. Es el mismo criterio
+del vídeo once, ahora con skills.
+
+260
+00:15:50.296 --> 00:15:52.266
+Lo del equipo, en el repositorio.
+
+261
+00:15:52.306 --> 00:15:56.386
+Lo tuyo, en tu carpeta personal, y con
+un nombre que no tape lo del equipo.
+
+262
+00:16:01.776 --> 00:16:05.756
+Queda la decisión de fondo.
+Ana tiene dos cosas escritas:
+
+263
+00:16:05.796 --> 00:16:09.756
+que los importes van en céntimos,
+y cómo se da de alta una zona.
+
+264
+00:16:09.876 --> 00:16:11.726
+¿Las dos en claude punto eme de?
+
+265
+00:16:11.766 --> 00:16:15.796
+¿Las dos en skills? La documentación
+tiene una tabla que los compara,
+
+266
+00:16:15.836 --> 00:16:18.194
+y la diferencia está en cuándo se cargan.
+
+267
+00:16:19.464 --> 00:16:22.964
+Claude punto eme de se carga en todas
+las sesiones, y su contenido va en cada
+
+268
+00:16:23.004 --> 00:16:26.552
+petición. Sirve para lo que
+Claude tiene que saber siempre:
+
+269
+00:16:26.592 --> 00:16:30.834
+las convenciones, los comandos para
+construir y probar, las reglas de haz
+
+270
+00:16:30.874 --> 00:16:33.554
+siempre esto o nunca hagas aquello.
+
+271
+00:16:33.774 --> 00:16:35.334
+La norma de los céntimos es eso.
+
+272
+00:16:35.374 --> 00:16:37.985
+Vale para cualquier cambio,
+en cualquier fichero.
+
+273
+00:16:38.335 --> 00:16:40.375
+Una skill se carga bajo demanda.
+
+274
+00:16:40.415 --> 00:16:44.195
+Al empezar la sesión, Claude ve como
+mucho su nombre y su descripción,
+
+275
+00:16:44.235 --> 00:16:46.415
+y el cuerpo entra cuando se lanza.
+
+276
+00:16:46.455 --> 00:16:50.055
+Sirve para material de consulta que hace
+falta a veces, y para procedimientos que
+
+277
+00:16:50.095 --> 00:16:54.355
+se lanzan por su nombre. Dar de
+alta una zona pasa de vez en cuando.
+
+278
+00:16:54.395 --> 00:16:56.945
+No tiene sentido que ocupe
+contexto en cada sesión.
+
+279
+00:16:57.460 --> 00:17:00.210
+La página de buenas prácticas
+lo resume en una línea:
+
+280
+00:17:00.250 --> 00:17:02.872
+los procedimientos del equipo, en skills.
+
+281
+00:17:02.912 --> 00:17:06.460
+Y explica por qué pesan menos: un
+procedimiento largo guardado en una skill
+
+282
+00:17:06.500 --> 00:17:10.540
+no estorba cuando estás arreglando
+un fallo que no tiene nada que ver.
+
+283
+00:17:10.580 --> 00:17:12.500
+En claude punto eme de, sí.
+
+284
+00:17:12.978 --> 00:17:18.518
+Dos matices de coste. Una skill que Claude
+puede lanzar sola deja su descripción en
+
+285
+00:17:18.558 --> 00:17:21.698
+todas las sesiones: poco, pero en todas.
+
+286
+00:17:21.738 --> 00:17:24.730
+Con disable model invocation, ni eso.
+
+287
+00:17:24.770 --> 00:17:28.818
+Y cuando una skill se lanza, su cuerpo
+entra en la conversación y se queda en los
+
+288
+00:17:28.858 --> 00:17:32.657
+turnos siguientes. Por eso la
+documentación pide cuerpos cortos:
+
+289
+00:17:32.697 --> 00:17:34.348
+cada línea se vuelve a pagar.
+
+290
+00:17:35.694 --> 00:17:40.118
+Con esto, la pregunta para decidir
+se parece a la del vídeo once.
+
+291
+00:17:40.158 --> 00:17:43.478
+¿Tiene que saberlo Claude
+siempre, haga lo que haga?
+
+292
+00:17:43.518 --> 00:17:45.598
+Claude punto eme de, o una regla.
+
+293
+00:17:45.638 --> 00:17:49.848
+¿Es un procedimiento, o material que
+solo hace falta para cierta tarea?
+
+294
+00:17:49.888 --> 00:17:53.798
+Una skill. Y si tiene que
+cumplirse siempre, sin excepción,
+
+295
+00:17:53.838 --> 00:17:56.468
+ninguna de las dos: eso
+es trabajo de un hook.
+
+296
+00:17:56.940 --> 00:18:00.170
+Y una pista de cuándo dar el
+paso, también de la documentación.
+
+297
+00:18:00.210 --> 00:18:03.500
+La tercera vez que pegas en el
+chat el mismo procedimiento,
+
+298
+00:18:03.540 --> 00:18:07.880
+guárdalo como skill. Si Claude se equivoca
+dos veces con la misma convención,
+
+299
+00:18:07.920 --> 00:18:09.230
+eso va a claude punto eme de.
+
+300
+00:18:14.553 --> 00:18:18.713
+Cuatro ideas para llevarte. Los comandos
+de la carpeta commands siguen funcionando,
+
+301
+00:18:18.753 --> 00:18:22.353
+pero lo nuevo es una skill: en
+el proyecto si es del equipo,
+
+302
+00:18:22.393 --> 00:18:24.785
+en tu carpeta personal si es solo tuya.
+
+303
+00:18:24.825 --> 00:18:29.313
+Allowed tools preaprueba, no restringe;
+para quitar herramientas están disallowed
+
+304
+00:18:29.353 --> 00:18:32.513
+tools, las reglas deny o un subagente con
+
+305
+00:18:32.984 --> 00:18:37.433
+tools. Context fork manda la skill a
+un subagente que no ve tu conversación.
+
+306
+00:18:37.473 --> 00:18:39.713
+Y lo que vale siempre va
+en claude punto eme de;
+
+307
+00:18:39.753 --> 00:18:42.194
+lo que se usa a veces, en una skill.
+
+308
+00:18:42.594 --> 00:18:44.944
+Tres preguntas para
+comprobar que lo tienes.
+
+309
+00:18:44.984 --> 00:18:48.975
+Una: alguien lanza sin argumentos
+una skill que tiene argument hint;
+
+310
+00:18:49.015 --> 00:18:52.744
+¿qué pasa, y qué tendrías que
+haber escrito para que pregunte?
+
+311
+00:18:52.784 --> 00:18:57.654
+Dos: una skill con context fork y agent
+Explore devuelve resultados que ignoran
+
+312
+00:18:57.694 --> 00:19:00.054
+una norma del claude
+punto eme de de la raíz;
+
+313
+00:19:00.094 --> 00:19:01.979
+¿por qué, y cómo lo arreglas?
+
+314
+00:19:02.019 --> 00:19:06.234
+Tres: un compañero tiene una skill
+personal con el mismo nombre que una del
+
+315
+00:19:06.274 --> 00:19:07.795
+equipo; ¿a quién afecta?
+
+316
+00:19:08.145 --> 00:19:12.415
+La práctica. Busca el texto que más
+veces pegas en el chat de Claude Code y
+
+317
+00:19:12.455 --> 00:19:16.065
+conviértelo en una skill de
+proyecto, con su description y,
+
+318
+00:19:16.105 --> 00:19:19.718
+si cambia cosas, con
+disable model invocation.
+
+319
+00:19:19.758 --> 00:19:24.245
+Ponle argument hint y escribe en el
+cuerpo qué hacer si falta un argumento.
+
+320
+00:19:24.285 --> 00:19:29.145
+Después haz otra que recorra tu código
+con context fork, y mira qué vuelve a la
+
+321
+00:19:29.285 --> 00:19:29.945
+conversación.
+
+322
+00:19:29.965 --> 00:19:33.145
+En el siguiente vídeo, el
+trece, seguimos con Claude Code:
+
+323
+00:19:33.185 --> 00:19:37.265
+cuándo pedirle que planifique antes de
+tocar nada, y cuándo dejarle ir directo.

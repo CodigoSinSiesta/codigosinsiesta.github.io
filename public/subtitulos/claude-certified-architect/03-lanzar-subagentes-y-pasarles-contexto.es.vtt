@@ -1,0 +1,1183 @@
+WEBVTT
+Kind: captions
+Language: es
+
+1
+00:00:10.220 --> 00:00:13.947
+Código Sin Siesta. Preparando
+Claude Certified Architect,
+
+2
+00:00:13.987 --> 00:00:18.740
+Foundations. Vídeo tres: lanzar
+subagentes y pasarles contexto.
+
+3
+00:00:24.073 --> 00:00:28.623
+En el vídeo dos vimos el diseño: un
+coordinador que reparte una investigación
+
+4
+00:00:28.663 --> 00:00:33.133
+entre subagentes, reúne lo que encuentran
+y vuelve a delegar lo que falta.
+
+5
+00:00:33.173 --> 00:00:37.909
+El caso era el de la tienda, que quiere
+saber por qué subieron las devoluciones en
+
+6
+00:00:37.949 --> 00:00:41.884
+octubre. Hoy escribimos ese diseño en
+código, con el Agent SDK de Python.
+
+7
+00:00:42.970 --> 00:00:45.598
+Para el código nos basta
+con tres subagentes.
+
+8
+00:00:45.638 --> 00:00:49.533
+El de soporte lee los tickets, para
+saber qué cuentan los clientes.
+
+9
+00:00:49.573 --> 00:00:53.569
+El de tallas cuenta las devoluciones
+por producto, talla y motivo.
+
+10
+00:00:53.609 --> 00:00:57.953
+Y el sintetizador une lo que encuentran
+los otros dos en una explicación con sus
+
+11
+00:00:57.993 --> 00:01:01.763
+fuentes. Los datos son los mismos del
+vídeo dos, inventados por nosotros.
+
+12
+00:01:02.186 --> 00:01:06.028
+Para que esto funcione hay que resolver
+cuatro cosas, y son las de hoy.
+
+13
+00:01:06.068 --> 00:01:07.967
+Cómo se define cada subagente.
+
+14
+00:01:08.007 --> 00:01:11.535
+Con qué herramienta los lanza el
+coordinador y qué permiso necesita.
+
+15
+00:01:11.575 --> 00:01:15.206
+Qué contexto le llega a cada uno,
+que es mucho menos de lo que parece.
+
+16
+00:01:15.246 --> 00:01:17.366
+Y cómo se lanzan dos a la vez.
+
+17
+00:01:17.406 --> 00:01:21.378
+Al final veremos cómo se escribe el
+encargo del coordinador para que todo eso
+
+18
+00:01:21.418 --> 00:01:22.318
+salga bien.
+
+19
+00:01:26.877 --> 00:01:28.557
+Empezamos por la definición.
+
+20
+00:01:28.597 --> 00:01:33.277
+En el Agent SDK de Python, cada
+subagente es un agent definition,
+
+21
+00:01:33.317 --> 00:01:37.101
+y se le pasa al coordinador en las
+opciones, dentro de un diccionario llamado
+
+22
+00:01:37.141 --> 00:01:41.327
+agents. La clave es el nombre del
+subagente, y el valor, su definición.
+
+23
+00:01:42.570 --> 00:01:45.414
+Una definición tiene
+dos campos obligatorios.
+
+24
+00:01:45.454 --> 00:01:49.533
+El primero es description, y sirve para
+que el coordinador sepa cuándo usar ese
+
+25
+00:01:49.573 --> 00:01:54.223
+subagente. Como vimos en el vídeo dos,
+Claude decide a quién delegar leyendo esas
+
+26
+00:01:54.263 --> 00:01:58.733
+descripciones. Por eso la del agente
+de soporte no dice solo qué es.
+
+27
+00:01:58.783 --> 00:02:02.843
+Dice para qué sirve: saber qué cuentan los
+clientes cuando se quejan o devuelven un
+
+28
+00:02:02.883 --> 00:02:03.772
+pedido.
+
+29
+00:02:03.792 --> 00:02:08.252
+El segundo obligatorio es prompt, que
+es el prompt de sistema del subagente:
+
+30
+00:02:08.292 --> 00:02:12.592
+su papel y sus reglas. Al de
+soporte le decimos de dónde lee,
+
+31
+00:02:12.632 --> 00:02:16.926
+que informe cada hallazgo con su
+fuente, su documento y su fecha,
+
+32
+00:02:16.966 --> 00:02:20.109
+y que no invente tickets
+ni redondee cifras.
+
+33
+00:02:20.149 --> 00:02:22.392
+Y le recordamos algo
+que veremos enseguida:
+
+34
+00:02:22.432 --> 00:02:24.662
+no ve la conversación del coordinador.
+
+35
+00:02:26.150 --> 00:02:27.964
+Después vienen los opcionales.
+
+36
+00:02:28.004 --> 00:02:31.952
+El que más importa aquí es tools, la lista
+de herramientas a las que se limita el
+
+37
+00:02:31.992 --> 00:02:35.880
+subagente. Los de soporte y
+tallas solo pueden leer y buscar:
+
+38
+00:02:35.920 --> 00:02:39.916
+read, grep y glob. No pueden
+editar ni ejecutar comandos.
+
+39
+00:02:39.956 --> 00:02:43.472
+Si no pones tools, el subagente recibe
+todas las herramientas que hay disponibles
+
+40
+00:02:43.512 --> 00:02:44.782
+para subagentes.
+
+41
+00:02:45.563 --> 00:02:48.452
+Ojo con un matiz que la
+documentación deja escrito:
+
+42
+00:02:48.492 --> 00:02:52.883
+poner una herramienta en tools la
+deja disponible, pero no la aprueba.
+
+43
+00:02:52.923 --> 00:02:57.373
+Limitar lo que un agente puede usar y
+aprobar que lo use sin preguntar son dos
+
+44
+00:02:57.413 --> 00:03:01.964
+cosas distintas. La aprobación va por otro
+lado, y la vemos en el capítulo siguiente.
+
+45
+00:03:02.364 --> 00:03:07.221
+Hay más campos opcionales: el
+modelo, el esfuerzo, las skills,
+
+46
+00:03:07.261 --> 00:03:10.596
+los servidores MCP o un
+tope de vueltas propio.
+
+47
+00:03:10.636 --> 00:03:13.244
+Y un detalle que da
+errores tontos en Python.
+
+48
+00:03:13.284 --> 00:03:16.496
+Estos campos se escriben en camel
+case, igual que en TypeScript:
+
+49
+00:03:16.536 --> 00:03:19.065
+max turns va junto, con la te mayúscula.
+
+50
+00:03:19.105 --> 00:03:22.724
+Si lo escribes con guion bajo, la clase
+lanza un type error al construirse.
+
+51
+00:03:23.239 --> 00:03:26.939
+Una nota más. Lo mismo se puede
+escribir fuera del código,
+
+52
+00:03:26.979 --> 00:03:31.239
+como ficheros markdown en la carpeta
+agents, dentro de punto claude.
+
+53
+00:03:31.279 --> 00:03:34.899
+Si hay un subagente en fichero y
+otro en código con el mismo nombre,
+
+54
+00:03:34.939 --> 00:03:37.617
+gana el del código. Hoy
+nos quedamos con el código.
+
+55
+00:03:42.847 --> 00:03:46.567
+Con los subagentes definidos, el
+coordinador necesita una forma de
+
+56
+00:03:46.607 --> 00:03:49.377
+lanzarlos, y es una herramienta más.
+
+57
+00:03:49.607 --> 00:03:53.184
+Cuando quiere delegar, escribe un
+bloque tool use con esa herramienta,
+
+58
+00:03:53.224 --> 00:03:56.322
+el tipo de subagente
+que quiere y el encargo.
+
+59
+00:03:56.362 --> 00:03:59.267
+Como vimos en el vídeo uno,
+el modelo solo lo pide:
+
+60
+00:03:59.307 --> 00:04:00.717
+lo ejecuta el SDK.
+
+61
+00:04:01.687 --> 00:04:05.174
+La guía de la certificación
+llama Task a esa herramienta,
+
+62
+00:04:05.214 --> 00:04:08.907
+y dice que tiene que estar entre las
+herramientas permitidas del coordinador
+
+63
+00:04:08.947 --> 00:04:10.807
+para que pueda lanzar subagentes.
+
+64
+00:04:10.847 --> 00:04:14.777
+Conviene saberlo tal cual lo cuenta:
+el coordinador lanza con Task,
+
+65
+00:04:14.817 --> 00:04:17.377
+y Task va en la lista de allowed tools.
+
+66
+00:04:17.886 --> 00:04:20.816
+Ahora, lo que ha cambiado. A
+noviembre de dos mil veintiséis,
+
+67
+00:04:20.856 --> 00:04:23.136
+la herramienta se llama Agent.
+
+68
+00:04:23.246 --> 00:04:27.145
+Se renombró en la versión dos punto uno
+punto sesenta y tres de Claude Code,
+
+69
+00:04:27.185 --> 00:04:30.006
+y el nombre Task se sigue
+aceptando como alias.
+
+70
+00:04:30.046 --> 00:04:33.116
+Hay una rareza: en los bloques
+tool use aparece como Agent,
+
+71
+00:04:33.156 --> 00:04:36.586
+pero en la lista de herramientas del
+mensaje de arranque sigue saliendo como
+
+72
+00:04:36.626 --> 00:04:37.526
+Task.
+
+73
+00:04:37.759 --> 00:04:41.809
+Por eso, si tu código quiere detectar que
+el coordinador ha lanzado un subagente,
+
+74
+00:04:41.849 --> 00:04:44.239
+compara el nombre con los dos valores.
+
+75
+00:04:44.279 --> 00:04:46.619
+Es lo que hace nuestra
+función lanzamientos:
+
+76
+00:04:46.659 --> 00:04:50.709
+recorre los bloques de la respuesta, se
+queda con los que se llaman Task o Agent
+
+77
+00:04:50.749 --> 00:04:53.259
+y, de cada uno, apunta el subagent type.
+
+78
+00:04:53.766 --> 00:04:55.966
+Lo segundo que ha cambiado es el permiso.
+
+79
+00:04:56.006 --> 00:04:58.606
+Hoy, allowed tools no da acceso a nada.
+
+80
+00:04:58.646 --> 00:05:02.171
+Solo preaprueba: lo que está en esa
+lista se ejecuta sin pedir permiso,
+
+81
+00:05:02.211 --> 00:05:04.164
+y lo que no está sigue existiendo.
+
+82
+00:05:04.204 --> 00:05:07.986
+Y Agent es de las herramientas que
+no piden permiso antes de ejecutarse,
+
+83
+00:05:08.026 --> 00:05:11.984
+así que el coordinador puede lanzar
+subagentes aunque no la pongas en la
+
+84
+00:05:12.024 --> 00:05:12.924
+lista.
+
+85
+00:05:13.040 --> 00:05:16.490
+Entonces, ¿qué hacemos? Lo mismo que
+los ejemplos de la documentación:
+
+86
+00:05:16.530 --> 00:05:19.180
+la ponemos igualmente,
+junto a las de lectura.
+
+87
+00:05:19.220 --> 00:05:21.924
+No estorba y deja claro
+qué esperas que use.
+
+88
+00:05:21.964 --> 00:05:25.450
+Y si lo que quieres es que el
+coordinador no pueda delegar nunca,
+
+89
+00:05:25.490 --> 00:05:27.270
+no basta con quitarla de allowed tools.
+
+90
+00:05:27.310 --> 00:05:30.360
+Hay que ponerla en disallowed
+tools, que la quita del todo.
+
+91
+00:05:30.815 --> 00:05:35.325
+Resumiendo, con fecha. La guía cuenta
+que la herramienta es Task y que va en la
+
+92
+00:05:35.365 --> 00:05:39.981
+lista de permitidas. Lo que dice la
+documentación a noviembre de dos mil
+
+93
+00:05:40.021 --> 00:05:44.494
+veintiséis es que la herramienta se llama
+Agent, que está disponible sin listarla y
+
+94
+00:05:44.534 --> 00:05:47.795
+que, para quitársela al coordinador,
+se usa la lista de prohibidas.
+
+95
+00:05:53.054 --> 00:05:57.454
+En el vídeo dos vimos la regla: un
+subagente no hereda la conversación del
+
+96
+00:05:57.494 --> 00:06:00.594
+coordinador. Hoy la vemos desde el código.
+
+97
+00:06:00.634 --> 00:06:04.405
+Al arrancar recibe su propio prompt
+de sistema, el de la definición,
+
+98
+00:06:04.445 --> 00:06:08.051
+y el encargo que el coordinador
+escribe en la llamada a Agent.
+
+99
+00:06:08.091 --> 00:06:11.254
+También las definiciones de sus
+herramientas y el claude punto eme de del
+
+100
+00:06:11.294 --> 00:06:13.729
+proyecto, si se cargan
+los ajustes del proyecto.
+
+101
+00:06:14.129 --> 00:06:18.139
+Lo que no recibe es el historial del
+coordinador, los resultados de sus
+
+102
+00:06:18.179 --> 00:06:21.029
+herramientas ni su prompt de sistema.
+
+103
+00:06:21.069 --> 00:06:25.015
+No ve lo que preguntó el usuario ni lo
+que encontraron los otros subagentes.
+
+104
+00:06:25.055 --> 00:06:27.369
+Y cada lanzamiento nuevo empieza de cero:
+
+105
+00:06:27.409 --> 00:06:31.249
+si el agente de soporte ya trabajó antes,
+el nuevo no sabe nada que no le pongas en
+
+106
+00:06:31.289 --> 00:06:32.189
+el encargo.
+
+107
+00:06:32.559 --> 00:06:37.563
+La documentación lo dice sin rodeos: lo
+único que pasa del padre al subagente es
+
+108
+00:06:37.603 --> 00:06:42.841
+el texto del encargo. Así que las rutas,
+los errores y las decisiones que necesite
+
+109
+00:06:42.881 --> 00:06:47.143
+van ahí dentro. Si el coordinador ya
+sabe que el producto sospechoso es la
+
+110
+00:06:47.183 --> 00:06:51.873
+zapatilla, el subagente de tallas solo
+lo sabrá si va escrito en su encargo.
+
+111
+00:06:52.695 --> 00:06:55.113
+Esto tiene una consecuencia
+que no es obvia.
+
+112
+00:06:55.191 --> 00:06:58.523
+El encargo del subagente lo
+escribe el coordinador, no tú:
+
+113
+00:06:58.574 --> 00:07:00.503
+tu código no toca ese texto.
+
+114
+00:07:00.600 --> 00:07:04.653
+Lo que sí controlas es el prompt del
+coordinador, y ahí le dices qué tiene que
+
+115
+00:07:04.693 --> 00:07:09.283
+llevar cada encargo: el objetivo, los
+criterios y el fichero que le toca a cada
+
+116
+00:07:09.323 --> 00:07:10.223
+uno.
+
+117
+00:07:10.385 --> 00:07:14.845
+El caso más delicado es el sintetizador,
+porque trabaja con lo que encontraron los
+
+118
+00:07:14.885 --> 00:07:19.605
+otros. Si el coordinador le pasa un
+resumen, algo como «muchas devoluciones
+
+119
+00:07:19.645 --> 00:07:24.185
+son por la talla», el sintetizador no
+puede comprobar nada ni citar nada.
+
+120
+00:07:24.225 --> 00:07:27.775
+Por eso nuestro prompt pide pasarle
+completos los hallazgos de los dos
+
+121
+00:07:27.815 --> 00:07:29.365
+agentes, sin resumir.
+
+122
+00:07:30.221 --> 00:07:34.595
+Y completos no basta. Si los pegas como
+un párrafo, se pierde de dónde sale cada
+
+123
+00:07:34.635 --> 00:07:40.175
+cosa. La solución es un formato que
+separa el contenido de sus metadatos.
+
+124
+00:07:40.215 --> 00:07:44.155
+Cada hallazgo lleva su fuente, los
+documentos concretos, que pueden ser un
+
+125
+00:07:44.195 --> 00:07:47.785
+ticket o unas devoluciones,
+la fecha de esos documentos y,
+
+126
+00:07:47.825 --> 00:07:49.285
+aparte, el contenido.
+
+127
+00:07:49.879 --> 00:07:53.739
+En la demo lo escribimos con
+etiquetas: un bloque de hallazgos y,
+
+128
+00:07:53.779 --> 00:07:56.921
+dentro, un hallazgo por
+cada cosa encontrada.
+
+129
+00:07:56.961 --> 00:08:00.739
+La idea viene de la guía de prompts de la
+documentación, que propone envolver cada
+
+130
+00:08:00.779 --> 00:08:05.074
+documento en sus etiquetas, con la
+fuente y el contenido por separado.
+
+131
+00:08:05.114 --> 00:08:07.810
+Allí lo cuenta para prompts
+con varios documentos.
+
+132
+00:08:07.850 --> 00:08:10.569
+Aquí aplicamos lo mismo
+al paso entre agentes.
+
+133
+00:08:11.469 --> 00:08:15.159
+Con los datos de la demo, sacados en
+local y sin llamar a ningún modelo,
+
+134
+00:08:15.199 --> 00:08:19.239
+queda así. De los doce tickets de
+octubre, cuatro hablan de la zapatilla,
+
+135
+00:08:19.279 --> 00:08:22.309
+y cada uno va con su
+identificador y su fecha.
+
+136
+00:08:22.349 --> 00:08:25.729
+Las devoluciones dan dos
+hallazgos, uno por talla:
+
+137
+00:08:25.769 --> 00:08:28.469
+nueve de la cuarenta y dos y
+siete de la cuarenta y tres.
+
+138
+00:08:28.509 --> 00:08:31.269
+Son seis hallazgos, y de cada
+uno se sabe de dónde sale.
+
+139
+00:08:31.749 --> 00:08:34.992
+Fíjate en que una cifra
+también lleva su procedencia.
+
+140
+00:08:35.032 --> 00:08:38.321
+El hallazgo de las nueve
+devoluciones no dice solo nueve:
+
+141
+00:08:38.361 --> 00:08:42.084
+lleva los nueve identificadores
+y el intervalo de fechas.
+
+142
+00:08:42.124 --> 00:08:46.159
+Así el sintetizador puede afirmar que
+dieciséis devoluciones son de la misma
+
+143
+00:08:46.199 --> 00:08:50.196
+zapatilla y citarlas, y quien lea el
+informe puede abrir el ticket doscientos
+
+144
+00:08:50.236 --> 00:08:53.979
+ocho y comprobarlo. Sin metadatos,
+sería una frase sin respaldo.
+
+145
+00:08:55.210 --> 00:08:58.669
+Hay una excepción a todo esto, y
+también la vimos en el vídeo dos:
+
+146
+00:08:58.709 --> 00:09:03.810
+el fork, un subagente que hereda la
+conversación entera del coordinador.
+
+147
+00:09:03.850 --> 00:09:07.679
+A noviembre de dos mil veintiséis, desde
+la versión dos punto uno punto trescientos
+
+148
+00:09:07.719 --> 00:09:12.229
+dos de Claude Code, Claude puede
+lanzarlo sin que configures nada.
+
+149
+00:09:12.269 --> 00:09:16.189
+En nuestra demo lo prohibimos, como en el
+vídeo dos, para que ningún subagente vea
+
+150
+00:09:16.229 --> 00:09:17.129
+más que su encargo.
+
+151
+00:09:17.514 --> 00:09:20.674
+La guía de la certificación
+lo plantea con sesiones:
+
+152
+00:09:20.714 --> 00:09:25.684
+bifurcar una sesión para probar enfoques
+distintos desde un mismo análisis de
+
+153
+00:09:25.724 --> 00:09:29.384
+partida. Con el análisis de las
+devoluciones ya hecho, reanudas la sesión
+
+154
+00:09:29.424 --> 00:09:33.534
+con fork session y pruebas en una rama
+una explicación centrada en la horma de la
+
+155
+00:09:33.574 --> 00:09:37.454
+zapatilla, y en otra, una centrada
+en la tabla de tallas de la web.
+
+156
+00:09:37.494 --> 00:09:40.784
+La original no se toca. Eso lo
+vemos a fondo en el vídeo seis.
+
+157
+00:09:46.060 --> 00:09:50.510
+En nuestro caso, los agentes de soporte
+y de tallas no dependen el uno del otro.
+
+158
+00:09:50.550 --> 00:09:52.937
+Ninguno necesita nada
+del otro para empezar.
+
+159
+00:09:52.977 --> 00:09:56.540
+Así que no tiene sentido que el segundo
+espere a que termine el primero.
+
+160
+00:09:57.092 --> 00:09:58.722
+Hay dos formas de lanzarlos.
+
+161
+00:09:58.762 --> 00:10:02.872
+En turnos separados: el coordinador
+lanza soporte, espera su informe y,
+
+162
+00:10:02.912 --> 00:10:05.474
+en la respuesta siguiente, lanza tallas.
+
+163
+00:10:05.514 --> 00:10:10.658
+O en una sola respuesta: el coordinador
+escribe dos bloques tool use seguidos,
+
+164
+00:10:10.698 --> 00:10:14.222
+uno para cada subagente, y
+los dos arrancan a la vez.
+
+165
+00:10:14.262 --> 00:10:16.702
+Esa segunda forma es la que pide
+la guía para ir en paralelo.
+
+166
+00:10:17.194 --> 00:10:20.693
+Las dos piezas están documentadas,
+cada una en su página.
+
+167
+00:10:20.733 --> 00:10:25.824
+La API permite que una respuesta traiga
+varios bloques tool use en el mismo turno,
+
+168
+00:10:25.864 --> 00:10:30.394
+y lo hace por defecto. Y la página de
+subagentes explica que varios pueden
+
+169
+00:10:30.434 --> 00:10:34.410
+correr a la vez, así que las tareas
+independientes tardan lo que la más lenta,
+
+170
+00:10:34.450 --> 00:10:35.724
+no la suma de todas.
+
+171
+00:10:36.207 --> 00:10:39.827
+¿Cómo se consigue? Pidiéndolo
+en el prompt del coordinador.
+
+172
+00:10:39.867 --> 00:10:43.991
+El nuestro dice que soporte y
+tallas no dependen el uno del otro,
+
+173
+00:10:44.031 --> 00:10:48.585
+que los lance en la misma respuesta y que
+espere sus dos informes antes de seguir.
+
+174
+00:10:48.625 --> 00:10:51.127
+Lo de esperar tiene su razón,
+y es lo que ha cambiado.
+
+175
+00:10:51.500 --> 00:10:55.310
+A noviembre de dos mil veintiséis, un
+subagente que lanza el agente principal
+
+176
+00:10:55.350 --> 00:10:57.691
+arranca por defecto en segundo plano.
+
+177
+00:10:57.731 --> 00:11:00.211
+La llamada a Agent no devuelve el informe:
+
+178
+00:11:00.251 --> 00:11:05.383
+devuelve un estado async launched, y
+el informe llega en un turno posterior.
+
+179
+00:11:05.423 --> 00:11:08.900
+Cuando el siguiente paso necesita
+ese informe, Claude espera,
+
+180
+00:11:08.940 --> 00:11:11.367
+y entonces el estado es completed.
+
+181
+00:11:11.407 --> 00:11:13.860
+También puedes pedirle que
+espere, como hacemos aquí.
+
+182
+00:11:14.372 --> 00:11:16.332
+También se puede fijar
+desde la definición:
+
+183
+00:11:16.372 --> 00:11:21.132
+si pones background a verdadero, ese
+subagente va siempre en segundo plano.
+
+184
+00:11:21.172 --> 00:11:24.412
+Y hay un tope. Por defecto,
+veinte subagentes a la vez.
+
+185
+00:11:24.452 --> 00:11:28.072
+Si ya hay veinte corriendo, la siguiente
+llamada falla con un mensaje de límite
+
+186
+00:11:28.112 --> 00:11:32.002
+alcanzado. Se cambia con una variable de
+entorno, igual que el tope de capas que
+
+187
+00:11:32.042 --> 00:11:33.242
+vimos en el vídeo dos.
+
+188
+00:11:33.677 --> 00:11:36.077
+¿Cómo compruebas que de
+verdad salieron juntos?
+
+189
+00:11:36.117 --> 00:11:38.557
+Mirando las respuestas del coordinador.
+
+190
+00:11:38.597 --> 00:11:41.197
+Nuestro script se queda con
+los mensajes del coordinador,
+
+191
+00:11:41.237 --> 00:11:45.597
+los que no tienen parent tool use id,
+porque los que lo tienen vienen de dentro
+
+192
+00:11:45.637 --> 00:11:49.457
+de un subagente. Después agrupa los
+lanzamientos por respuesta y cuenta
+
+193
+00:11:49.497 --> 00:11:51.052
+cuántos hay en cada una.
+
+194
+00:11:51.452 --> 00:11:54.912
+Lo que esperamos ver, porque esta
+demo no se ha ejecutado contra Claude,
+
+195
+00:11:54.952 --> 00:11:58.813
+es una primera respuesta con dos
+lanzamientos, soporte y tallas,
+
+196
+00:11:58.853 --> 00:12:01.452
+y otra posterior con uno, el sintetizador.
+
+197
+00:12:01.492 --> 00:12:05.172
+Si salen en dos respuestas de un
+lanzamiento cada una, el coordinador ha
+
+198
+00:12:05.212 --> 00:12:07.212
+ido en serie, y hay que revisar su prompt.
+
+199
+00:12:12.530 --> 00:12:14.586
+Queda el prompt del coordinador.
+
+200
+00:12:14.626 --> 00:12:16.790
+Hay dos maneras de escribirlo.
+
+201
+00:12:16.830 --> 00:12:20.970
+Una es darle pasos: abre los tickets,
+cuenta los que hablan de retrasos en la
+
+202
+00:12:21.010 --> 00:12:25.850
+entrega, abre las devoluciones, cuenta las
+que llegaron tarde y escribe un resumen de
+
+203
+00:12:25.890 --> 00:12:28.700
+tres líneas. Parece más seguro,
+porque lo controlas todo.
+
+204
+00:12:29.405 --> 00:12:33.139
+El problema es que esos pasos
+ya traen la respuesta puesta.
+
+205
+00:12:33.179 --> 00:12:37.219
+En el vídeo dos vimos que la causa
+principal era una zapatilla que talla
+
+206
+00:12:37.379 --> 00:12:41.169
+pequeño, y estos pasos no la verían
+nunca, porque solo cuentan retrasos.
+
+207
+00:12:41.209 --> 00:12:44.989
+El subagente no puede adaptarse: hace lo
+que le dicen, aunque los datos apunten a
+
+208
+00:12:45.029 --> 00:12:49.151
+otra parte. Los pasos sirven si
+ya sabes lo que vas a encontrar,
+
+209
+00:12:49.191 --> 00:12:51.109
+y en una investigación no lo sabes.
+
+210
+00:12:51.564 --> 00:12:55.284
+La otra manera es darle un objetivo
+y unos criterios de calidad.
+
+211
+00:12:55.324 --> 00:12:58.811
+El objetivo dice qué hay que conseguir:
+explicar por qué subieron las
+
+212
+00:12:58.851 --> 00:13:01.843
+devoluciones, con pruebas que
+una persona pueda comprobar.
+
+213
+00:13:01.883 --> 00:13:05.954
+Los criterios dicen qué es un buen
+resultado, sin decir cómo llegar a él.
+
+214
+00:13:06.774 --> 00:13:11.444
+Los nuestros son tres. Cada afirmación
+cita su documento y su fecha.
+
+215
+00:13:11.484 --> 00:13:16.387
+Un caso suelto no es una tendencia, así
+que hay que decir cuántos casos sostienen
+
+216
+00:13:16.427 --> 00:13:20.114
+cada causa. Y hay que separar lo que
+dicen los datos de lo que se supone.
+
+217
+00:13:20.154 --> 00:13:23.674
+Con eso, el coordinador decide
+a quién lanzar y qué pedirle,
+
+218
+00:13:23.714 --> 00:13:26.054
+y los subagentes deciden cómo buscar.
+
+219
+00:13:26.405 --> 00:13:30.399
+La documentación va en la misma línea,
+aunque no lo dice para este caso concreto.
+
+220
+00:13:30.439 --> 00:13:35.430
+Su guía de prompts pide, en las tareas de
+investigación, definir con claridad qué es
+
+221
+00:13:35.470 --> 00:13:39.835
+una respuesta buena. Y, hablando del
+razonamiento, dice que unas instrucciones
+
+222
+00:13:39.875 --> 00:13:43.415
+generales suelen funcionar mejor
+que un plan escrito paso a paso.
+
+223
+00:13:44.535 --> 00:13:46.385
+Con un matiz que conviene no perder.
+
+224
+00:13:46.425 --> 00:13:51.195
+La misma guía recomienda pasos numerados
+cuando importa el orden o que no se salte
+
+225
+00:13:51.235 --> 00:13:55.055
+ninguno. Por eso nuestro
+prompt sí fija dos cosas:
+
+226
+00:13:55.095 --> 00:13:59.065
+que el sintetizador va después de los
+otros dos, y que recibe sus hallazgos
+
+227
+00:13:59.105 --> 00:14:01.925
+completos. Lo que no
+fija es cómo investigar.
+
+228
+00:14:07.305 --> 00:14:11.735
+Cuatro ideas para llevarte. Un
+subagente se define con una descripción,
+
+229
+00:14:11.775 --> 00:14:17.025
+que dice cuándo usarlo, un prompt de
+sistema y las herramientas a las que
+
+230
+00:14:17.485 --> 00:14:20.495
+se limita. El coordinador lo
+lanza con la herramienta Agent,
+
+231
+00:14:20.535 --> 00:14:24.932
+que la guía llama Task. El subagente
+solo sabe lo que le pongas en el encargo,
+
+232
+00:14:24.972 --> 00:14:28.638
+así que los hallazgos van
+completos y con su procedencia.
+
+233
+00:14:28.678 --> 00:14:31.585
+Y lo que es independiente se
+lanza en la misma respuesta.
+
+234
+00:14:32.805 --> 00:14:35.269
+Tres preguntas para
+comprobar que lo tienes.
+
+235
+00:14:35.309 --> 00:14:40.121
+Una: el sintetizador escribe una
+conclusión que no cita ningún ticket;
+
+236
+00:14:40.161 --> 00:14:45.625
+¿dónde buscas el fallo? Dos: quieres que
+un coordinador no pueda delegar nunca;
+
+237
+00:14:45.693 --> 00:14:48.378
+¿basta con quitar Agent de allowed tools?
+
+238
+00:14:48.418 --> 00:14:53.847
+Tres: el coordinador lanza soporte,
+espera su informe y después lanza tallas;
+
+239
+00:14:53.887 --> 00:14:54.787
+¿qué cambias?
+
+240
+00:14:55.112 --> 00:14:59.442
+La práctica. Copia el fichero de
+envíos del vídeo dos y añade un tercer
+
+241
+00:14:59.482 --> 00:15:04.792
+investigador, el de logística, con su
+descripción, su prompt y solo herramientas
+
+242
+00:15:04.832 --> 00:15:08.872
+de lectura. Pide en el prompt del
+coordinador que lance los tres en la misma
+
+243
+00:15:08.912 --> 00:15:12.972
+respuesta. Y comprueba con la función de
+lanzamientos que de verdad salen juntos.
+
+244
+00:15:14.234 --> 00:15:17.486
+En el siguiente vídeo
+pasamos de pedir a imponer:
+
+245
+00:15:17.526 --> 00:15:21.092
+cómo hacer que una regla se cumpla
+siempre, con hooks y puertas,
+
+246
+00:15:21.132 --> 00:15:22.842
+decida lo que decida el modelo.

@@ -1,0 +1,1317 @@
+WEBVTT
+Kind: captions
+Language: es
+
+1
+00:00:10.200 --> 00:00:13.839
+Código Sin Siesta. Preparando
+Claude Certified Architect,
+
+2
+00:00:13.879 --> 00:00:17.160
+Foundations. Vídeo cinco:
+descomponer el trabajo.
+
+3
+00:00:22.622 --> 00:00:25.816
+Hay encargos que le das a
+un agente y salen a medias.
+
+4
+00:00:25.856 --> 00:00:29.036
+Revisa este cambio.
+Añade tests a la tienda.
+
+5
+00:00:29.076 --> 00:00:31.004
+No es que el modelo no sepa hacerlos.
+
+6
+00:00:31.044 --> 00:00:35.246
+Es que son grandes, y un trabajo grande
+pedido de una vez se queda corto justo
+
+7
+00:00:35.286 --> 00:00:38.322
+donde más importaba. La
+solución es partirlo.
+
+8
+00:00:38.362 --> 00:00:39.686
+Lo interesante es cómo.
+
+9
+00:00:40.583 --> 00:00:44.257
+Hay dos formas. La primera
+es una cadena fija de pasos.
+
+10
+00:00:44.311 --> 00:00:49.129
+Tú decides de antemano cuántos pasos hay,
+en qué orden van y qué recibe cada uno.
+
+11
+00:00:49.169 --> 00:00:54.028
+Cada paso es una llamada aparte al modelo,
+y la salida de uno entra en el siguiente.
+
+12
+00:00:54.068 --> 00:00:56.257
+A esto se le llama encadenar prompts.
+
+13
+00:00:56.674 --> 00:00:59.682
+La segunda es una
+descomposición que se adapta.
+
+14
+00:00:59.722 --> 00:01:01.634
+No escribes los pasos por adelantado.
+
+15
+00:01:01.674 --> 00:01:05.674
+El agente mira primero, decide qué
+hacer y cambia el plan según lo que va
+
+16
+00:01:05.714 --> 00:01:09.774
+descubriendo. Los pasos salen por el
+camino, y algunos no los habrías previsto
+
+17
+00:01:09.814 --> 00:01:10.714
+nunca.
+
+18
+00:01:11.215 --> 00:01:14.599
+La diferencia de fondo está en
+quién decide el siguiente paso.
+
+19
+00:01:14.639 --> 00:01:18.648
+En el vídeo uno vimos que, dentro del
+bucle, el modelo decide en cada vuelta qué
+
+20
+00:01:18.688 --> 00:01:22.053
+herramienta pedir. Eso ya es
+descomponer sobre la marcha.
+
+21
+00:01:22.093 --> 00:01:25.223
+En una cadena fija, el siguiente
+paso lo decide tu código,
+
+22
+00:01:25.263 --> 00:01:27.508
+y el modelo solo hace el
+trabajo de cada eslabón.
+
+23
+00:01:27.873 --> 00:01:30.233
+Ninguna de las dos es mejor siempre.
+
+24
+00:01:30.273 --> 00:01:34.283
+La cadena es previsible: sabes cuántas
+llamadas hará, puedes mirar cada salida
+
+25
+00:01:34.323 --> 00:01:38.153
+intermedia y repetir la misma
+revisión mañana con otro cambio.
+
+26
+00:01:38.193 --> 00:01:41.903
+El plan adaptativo encaja cuando
+no sabes qué te vas a encontrar,
+
+27
+00:01:41.943 --> 00:01:45.793
+porque una cadena fija no puede reaccionar
+a algo que nadie había previsto.
+
+28
+00:01:46.771 --> 00:01:48.541
+Hoy vamos a ver las dos con la tienda.
+
+29
+00:01:48.581 --> 00:01:51.671
+Primero, la revisión de un
+cambio que toca tres ficheros,
+
+30
+00:01:51.711 --> 00:01:55.791
+hecha con una cadena: una pasada por
+fichero y una pasada de integración.
+
+31
+00:01:55.831 --> 00:02:00.269
+Después, un encargo abierto, añadir
+tests, con un plan que cambia a mitad.
+
+32
+00:02:00.309 --> 00:02:02.319
+Luego, lo que dice hoy la documentación.
+
+33
+00:02:02.359 --> 00:02:03.961
+Y al final, cómo elegir.
+
+34
+00:02:09.281 --> 00:02:13.321
+El caso es el código de la tienda,
+con tres ficheros pequeños.
+
+35
+00:02:13.471 --> 00:02:17.935
+El carrito guarda las líneas del
+pedido y calcula el subtotal y el peso.
+
+36
+00:02:17.975 --> 00:02:21.925
+El envío calcula cuánto cuesta
+mandarlo, con las tarifas del vídeo uno:
+
+37
+00:02:21.965 --> 00:02:24.329
+gratis a partir de cincuenta euros.
+
+38
+00:02:24.369 --> 00:02:27.609
+Y el ticket junta las dos
+cosas y saca el total.
+
+39
+00:02:28.488 --> 00:02:33.319
+Llega un cambio. Su mensaje dice: unidades
+por línea en el carrito y recargo para
+
+40
+00:02:33.359 --> 00:02:36.399
+envíos a islas. Toca los tres ficheros.
+
+41
+00:02:36.439 --> 00:02:41.349
+El carrito acepta unidades. El envío suma
+un recargo si el destino es Baleares o
+
+42
+00:02:41.389 --> 00:02:45.469
+Canarias. Y el ticket enseña cuántas
+unidades hay de cada producto.
+
+43
+00:02:46.292 --> 00:02:49.782
+Pero el cambio hace algo más
+que el mensaje no cuenta.
+
+44
+00:02:50.162 --> 00:02:53.912
+En el carrito, el subtotal pasa a
+devolverse con iva, porque así se enseña
+
+45
+00:02:53.952 --> 00:02:57.582
+en la web. Leído solo, el
+fichero del carrito está bien.
+
+46
+00:02:57.622 --> 00:03:01.872
+El comentario de la función dice con
+iva, y la función hace exactamente eso.
+
+47
+00:03:03.041 --> 00:03:07.154
+El problema está en los otros dos
+ficheros, en líneas que nadie ha tocado.
+
+48
+00:03:07.194 --> 00:03:09.932
+El envío sigue esperando
+el subtotal sin iva:
+
+49
+00:03:09.972 --> 00:03:11.802
+lo dice su propio comentario.
+
+50
+00:03:11.842 --> 00:03:15.442
+Y el ticket sigue calculando el
+iva sobre el subtotal del carrito,
+
+51
+00:03:15.482 --> 00:03:19.482
+como hacía antes. Solo que ahora lo
+calcula sobre un importe que ya lo lleva.
+
+52
+00:03:19.927 --> 00:03:24.167
+Lo hemos comprobado en local, sin ningún
+modelo, con un pedido de dos puzles y un
+
+53
+00:03:24.207 --> 00:03:26.012
+juego de cartas que va a Jaén.
+
+54
+00:03:26.052 --> 00:03:29.847
+Son cuarenta y dos euros sin
+iva y dos kilos cuatrocientos.
+
+55
+00:03:29.887 --> 00:03:33.802
+Antes del cambio, el ticket sumaba
+cincuenta y seis euros con noventa y tres,
+
+56
+00:03:33.842 --> 00:03:35.517
+con seis euros con once de envío.
+
+57
+00:03:36.566 --> 00:03:41.406
+Después del cambio, el mismo pedido suma
+sesenta y un euros con cuarenta y nueve.
+
+58
+00:03:41.446 --> 00:03:45.106
+El subtotal con iva pasa de cincuenta,
+así que el envío sale gratis,
+
+59
+00:03:45.146 --> 00:03:46.936
+y el iva se cobra dos veces.
+
+60
+00:03:47.006 --> 00:03:51.406
+Y lo curioso es que cada pieza,
+probada sola, sigue dando lo correcto:
+
+61
+00:03:51.446 --> 00:03:55.739
+el envío de ese pedido, con su subtotal
+sin iva, sigue costando seis euros con
+
+62
+00:03:55.779 --> 00:03:56.577
+once.
+
+63
+00:03:56.597 --> 00:03:59.657
+Esto es lo que hace difícil
+revisar un cambio grande.
+
+64
+00:03:59.697 --> 00:04:03.937
+Hay dos clases de fallo. Los
+locales se ven leyendo un fichero:
+
+65
+00:04:03.977 --> 00:04:06.857
+un dato sin comprobar, un caso límite.
+
+66
+00:04:06.897 --> 00:04:10.697
+Los de integración solo aparecen
+al poner dos ficheros juntos:
+
+67
+00:04:10.737 --> 00:04:13.537
+lo que uno supone de
+lo que le pasa el otro.
+
+68
+00:04:13.577 --> 00:04:16.827
+Una buena revisión tiene que
+encontrar las dos clases.
+
+69
+00:04:17.177 --> 00:04:20.583
+La forma ingenua es pegarlo
+todo en un único prompt:
+
+70
+00:04:20.623 --> 00:04:24.837
+los tres ficheros, el diff
+entero y una orden, revisa esto.
+
+71
+00:04:24.877 --> 00:04:26.956
+El riesgo es que la atención se reparta.
+
+72
+00:04:26.996 --> 00:04:31.197
+La revisión comenta un poco de cada
+fichero, no entra a fondo en ninguno,
+
+73
+00:04:31.237 --> 00:04:35.217
+y lo que solo se ve entre ficheros
+se pierde entre todo lo demás.
+
+74
+00:04:35.257 --> 00:04:37.227
+Cuantos más ficheros, más se diluye.
+
+75
+00:04:37.655 --> 00:04:41.555
+La alternativa es partir la
+revisión en una cadena de pasadas.
+
+76
+00:04:41.895 --> 00:04:44.215
+Primero, una pasada
+local por cada fichero:
+
+77
+00:04:44.255 --> 00:04:48.095
+el modelo ve ese fichero, su
+parte del diff y nada más.
+
+78
+00:04:48.135 --> 00:04:51.375
+Ahí busca lo que se puede
+encontrar dentro del fichero.
+
+79
+00:04:51.415 --> 00:04:53.595
+Con tres ficheros
+cambiados, son tres pasadas.
+
+80
+00:04:54.874 --> 00:04:57.895
+Después, una pasada aparte de integración.
+
+81
+00:04:57.935 --> 00:05:02.294
+Esta sí ve los tres ficheros a la vez,
+junto con lo que encontraron las pasadas
+
+82
+00:05:02.334 --> 00:05:03.875
+locales. Pero su pregunta es otra.
+
+83
+00:05:03.915 --> 00:05:08.741
+No qué falla dentro de cada fichero, sino
+qué supone cada uno de lo que le pasa
+
+84
+00:05:08.781 --> 00:05:11.755
+otro: unidades, impuestos,
+el contrato de cada función.
+
+85
+00:05:12.191 --> 00:05:16.711
+¿Por qué separar las pasadas en vez de
+pedir las dos cosas en un solo prompt?
+
+86
+00:05:16.751 --> 00:05:19.530
+Porque cada pasada tiene un único foco.
+
+87
+00:05:19.570 --> 00:05:22.491
+La local no gasta atención
+en el resto del código.
+
+88
+00:05:22.531 --> 00:05:25.331
+La de integración no se
+entretiene con los fallos locales,
+
+89
+00:05:25.371 --> 00:05:28.471
+porque ya están encontrados y
+se le pide que no los repita.
+
+90
+00:05:28.511 --> 00:05:31.331
+Cada llamada hace un trabajo
+pequeño y bien delimitado.
+
+91
+00:05:32.244 --> 00:05:34.579
+Y hay otra ventaja que
+no depende del modelo.
+
+92
+00:05:34.619 --> 00:05:38.784
+Cada pasada es una llamada separada,
+así que puedes guardar su salida,
+
+93
+00:05:38.824 --> 00:05:43.324
+mirarla y compararla. Si algo se
+escapa, sabes en qué eslabón buscar.
+
+94
+00:05:43.364 --> 00:05:47.134
+Y mañana, con otro cambio, la misma
+cadena hace la misma revisión.
+
+95
+00:05:52.478 --> 00:05:57.158
+Vamos al código. Es un script de
+Python con el SDK de Anthropic,
+
+96
+00:05:57.198 --> 00:05:59.341
+y no lo hemos ejecutado contra Claude.
+
+97
+00:05:59.381 --> 00:06:02.468
+Lo que no llama a la API sí
+lo hemos ejecutado en local:
+
+98
+00:06:02.508 --> 00:06:04.708
+partir el cambio y montar los prompts.
+
+99
+00:06:04.748 --> 00:06:07.848
+Lo que te cuente de cada pasada
+es lo que se espera que encuentre,
+
+100
+00:06:07.888 --> 00:06:09.278
+no una salida que hayamos visto.
+
+101
+00:06:10.808 --> 00:06:13.178
+El primer eslabón no usa el modelo.
+
+102
+00:06:13.218 --> 00:06:17.138
+La función partir cambio recorre
+los ficheros de la versión nueva,
+
+103
+00:06:17.178 --> 00:06:20.508
+los compara con los de la anterior y
+saca una pieza por cada fichero que ha
+
+104
+00:06:20.548 --> 00:06:24.078
+cambiado, con su diff y
+su contenido completo.
+
+105
+00:06:24.118 --> 00:06:27.348
+Aquí salen tres piezas:
+carrito, envío y ticket.
+
+106
+00:06:27.767 --> 00:06:30.870
+El prompt de la pasada local
+lleva el mensaje del cambio,
+
+107
+00:06:30.910 --> 00:06:34.797
+ese fichero y su diff, cada cosa
+dentro de su propia etiqueta XML.
+
+108
+00:06:35.007 --> 00:06:38.497
+La guía de buenas prácticas de la
+documentación recomienda envolver cada
+
+109
+00:06:38.537 --> 00:06:42.375
+tipo de contenido en su etiqueta, porque
+reduce las malas interpretaciones.
+
+110
+00:06:42.415 --> 00:06:47.497
+Y la instrucción es estrecha: revisa solo
+este fichero, y si no encuentras nada,
+
+111
+00:06:47.537 --> 00:06:48.069
+dilo.
+
+112
+00:06:48.089 --> 00:06:51.779
+El prompt de integración lleva los
+tres ficheros dentro de una etiqueta,
+
+113
+00:06:51.819 --> 00:06:54.349
+y los hallazgos de cada
+pasada local en otra.
+
+114
+00:06:54.389 --> 00:06:58.135
+Al final va la pregunta: busca
+solo problemas entre ficheros,
+
+115
+00:06:58.175 --> 00:07:02.139
+no repitas los locales, y para cada
+problema di qué ficheros están implicados
+
+116
+00:07:02.179 --> 00:07:04.399
+y un pedido de ejemplo que lo muestre.
+
+117
+00:07:05.006 --> 00:07:08.027
+Cada eslabón es la misma
+llamada a la API de mensajes:
+
+118
+00:07:08.067 --> 00:07:12.784
+el modelo, el límite de salida, un
+prompt de sistema corto y un mensaje.
+
+119
+00:07:12.824 --> 00:07:15.506
+Y aquí vuelve lo que
+vimos en el vídeo uno.
+
+120
+00:07:15.546 --> 00:07:20.046
+Si la respuesta no termina con stop
+reason end turn, la cadena se para.
+
+121
+00:07:20.086 --> 00:07:22.786
+Un eslabón cortado a medias no
+debe alimentar al siguiente.
+
+122
+00:07:24.094 --> 00:07:26.166
+La función que lo junta todo es corta.
+
+123
+00:07:26.206 --> 00:07:30.666
+Crea el cliente, parte el cambio, hace la
+pasada local de cada pieza guardando lo
+
+124
+00:07:30.706 --> 00:07:33.768
+que encuentra y termina con
+la pasada de integración.
+
+125
+00:07:33.808 --> 00:07:36.206
+Tres pasadas locales y una de integración:
+
+126
+00:07:36.246 --> 00:07:39.996
+cuatro llamadas. Fíjate en que el
+orden está escrito en el código.
+
+127
+00:07:40.036 --> 00:07:41.986
+El modelo no decide qué viene después.
+
+128
+00:07:42.469 --> 00:07:44.809
+¿Qué se espera que encuentre cada pasada?
+
+129
+00:07:44.849 --> 00:07:47.335
+La del carrito tiene un
+fallo local a su alcance:
+
+130
+00:07:47.375 --> 00:07:50.714
+acepta unidades a cero o
+negativas sin comprobarlas.
+
+131
+00:07:50.754 --> 00:07:54.649
+Como mucho, puede avisar de que el
+subtotal ha cambiado de significado,
+
+132
+00:07:54.689 --> 00:07:57.979
+pero no ve quién lo usa. Las
+pasadas del envío y del ticket,
+
+133
+00:07:58.019 --> 00:08:01.835
+cada una con su fichero, no pueden
+ver los fallos entre ficheros:
+
+134
+00:08:01.875 --> 00:08:02.969
+les falta la otra mitad.
+
+135
+00:08:04.237 --> 00:08:08.132
+La pasada de integración es la única
+que tiene delante las tres piezas.
+
+136
+00:08:08.172 --> 00:08:10.527
+Lo que se espera es que
+encuentre los dos fallos:
+
+137
+00:08:10.567 --> 00:08:14.795
+que el envío compara un subtotal con
+iva con un umbral pensado sin iva,
+
+138
+00:08:14.835 --> 00:08:17.367
+y que el ticket cobra el iva dos veces.
+
+139
+00:08:17.407 --> 00:08:20.477
+Y el pedido de ejemplo que le pedimos
+en el prompt puede ser justo el que
+
+140
+00:08:20.517 --> 00:08:21.827
+comprobamos en local.
+
+141
+00:08:22.264 --> 00:08:26.594
+Un detalle práctico. Aquí los tres
+ficheros estaban en el cambio.
+
+142
+00:08:26.634 --> 00:08:30.334
+Pero si un fichero que no ha
+cambiado usa algo que sí ha cambiado,
+
+143
+00:08:30.374 --> 00:08:33.612
+también tiene que entrar en
+la pasada de integración.
+
+144
+00:08:33.652 --> 00:08:37.234
+Si esa pasada no lo ve, no puede
+encontrar el fallo que hay en la junta.
+
+145
+00:08:42.635 --> 00:08:48.522
+Segundo caso. Le pedimos a un
+agente: añade tests a la tienda.
+
+146
+00:08:48.808 --> 00:08:52.985
+Aquí una cadena fija no sirve, porque
+no sabemos de antemano qué pasos hay.
+
+147
+00:08:53.025 --> 00:08:56.365
+No sabemos qué ficheros importan
+más, ni qué depende de qué,
+
+148
+00:08:56.405 --> 00:08:59.505
+ni qué nos vamos a encontrar
+al escribir el primer test.
+
+149
+00:09:00.524 --> 00:09:03.604
+Lo que sí podemos fijar
+es la forma de trabajar.
+
+150
+00:09:03.644 --> 00:09:07.204
+El encargo pide tres cosas
+antes de escribir ningún test.
+
+151
+00:09:07.244 --> 00:09:11.474
+Mapear la estructura: qué ficheros
+hay y qué función llama a cuál.
+
+152
+00:09:11.524 --> 00:09:16.804
+Decidir qué importa más: dónde un fallo
+le cuesta dinero al cliente o a la tienda.
+
+153
+00:09:16.844 --> 00:09:20.914
+Y escribir un plan con prioridades
+en un fichero, plan punto eme de.
+
+154
+00:09:21.287 --> 00:09:25.477
+Y una regla más: si descubre una
+dependencia o un supuesto que cambia el
+
+155
+00:09:25.517 --> 00:09:30.274
+orden, actualiza el plan antes de
+seguir y apunta qué ha descubierto.
+
+156
+00:09:30.314 --> 00:09:34.690
+Esa regla es la que convierte una lista
+de tareas en un plan que se adapta.
+
+157
+00:09:34.730 --> 00:09:38.367
+Sin ella, el agente seguiría su lista
+aunque el terreno hubiera cambiado.
+
+158
+00:09:38.855 --> 00:09:40.635
+El mapa de la tienda es pequeño.
+
+159
+00:09:40.675 --> 00:09:44.575
+El ticket llama al carrito para el
+subtotal y el peso, y llama al envío
+
+160
+00:09:44.615 --> 00:09:49.225
+pasándole ese subtotal. Con eso, una
+primera versión razonable del plan sería
+
+161
+00:09:49.265 --> 00:09:54.078
+esta: primero el envío, porque decide
+cuánto se cobra y no depende de nadie;
+
+162
+00:09:54.118 --> 00:09:56.510
+después el carrito; y al final el ticket.
+
+163
+00:09:56.870 --> 00:09:58.950
+Así es como se espera que vaya.
+
+164
+00:09:58.990 --> 00:10:00.890
+El agente empieza por el envío.
+
+165
+00:10:00.930 --> 00:10:05.541
+Para escribir el test del umbral de envío
+gratis necesita saber qué subtotal le
+
+166
+00:10:05.581 --> 00:10:08.890
+llega. El comentario de
+la función dice sin iva.
+
+167
+00:10:08.930 --> 00:10:13.120
+Para comprobarlo, busca quién la llama, y
+ve que el ticket le pasa el subtotal del
+
+168
+00:10:13.160 --> 00:10:15.850
+carrito, que desde el cambio va con iva.
+
+169
+00:10:15.890 --> 00:10:18.610
+Ha aparecido una dependencia
+que el plan no tenía.
+
+170
+00:10:19.087 --> 00:10:21.167
+Entonces el plan debería cambiar.
+
+171
+00:10:21.207 --> 00:10:23.918
+Sube al primer puesto algo que no estaba:
+
+172
+00:10:23.958 --> 00:10:28.607
+decidir qué significa el subtotal, con iva
+o sin iva, que es una decisión de negocio
+
+173
+00:10:28.647 --> 00:10:33.718
+y la toma una persona, y un test que fije
+ese contrato entre el carrito y el envío.
+
+174
+00:10:33.758 --> 00:10:38.357
+El ticket también sube, con el pedido
+de Jaén, que debe sumar cincuenta y seis
+
+175
+00:10:38.397 --> 00:10:39.297
+euros con noventa y tres.
+
+176
+00:10:39.546 --> 00:10:42.776
+Fíjate en lo que ha pasado. El
+plan de partida no era malo:
+
+177
+00:10:42.816 --> 00:10:45.064
+era el mejor posible con lo que se sabía.
+
+178
+00:10:45.104 --> 00:10:48.986
+Lo que lo cambió fue un
+descubrimiento a mitad del trabajo.
+
+179
+00:10:49.026 --> 00:10:52.636
+Una cadena fija habría seguido con el
+carrito y el ticket tal como estaba
+
+180
+00:10:52.676 --> 00:10:56.236
+escrito. Un plan adaptativo cambia de
+orden cuando el trabajo se lo pide.
+
+181
+00:10:56.699 --> 00:11:01.109
+Todo esto es un esquema nuestro: un agente
+real puede llegar al mismo sitio por otro
+
+182
+00:11:01.149 --> 00:11:04.959
+camino. Lo importante son las
+tres piezas que lo hacen posible.
+
+183
+00:11:04.999 --> 00:11:09.839
+Mapear antes de actuar. Ordenar por
+impacto, no por el orden alfabético de los
+
+184
+00:11:09.879 --> 00:11:13.719
+ficheros. Y dejar el plan escrito
+fuera de la cabeza del agente,
+
+185
+00:11:13.759 --> 00:11:15.529
+donde se pueda revisar y cambiar.
+
+186
+00:11:15.985 --> 00:11:18.777
+Esa última pieza la
+apoya la documentación.
+
+187
+00:11:18.817 --> 00:11:22.656
+Para trabajos que ocupan varias ventanas
+de contexto, su guía de buenas prácticas
+
+188
+00:11:22.696 --> 00:11:26.985
+propone llevar el estado en ficheros:
+los tests en un formato estructurado,
+
+189
+00:11:27.025 --> 00:11:31.635
+como un tests punto json, notas de
+progreso en texto libre y git como
+
+190
+00:11:31.675 --> 00:11:35.765
+registro de lo hecho. Y para
+investigaciones complejas pide revisar con
+
+191
+00:11:35.805 --> 00:11:37.858
+regularidad el propio enfoque y el plan.
+
+192
+00:11:43.108 --> 00:11:46.518
+Ahora, lo que ha cambiado. A
+noviembre de dos mil veintiséis,
+
+193
+00:11:46.558 --> 00:11:50.776
+la documentación de Claude no le dedica
+una página propia al encadenado de
+
+194
+00:11:50.816 --> 00:11:53.925
+prompts. Lo trata en un apartado
+de su guía de buenas prácticas,
+
+195
+00:11:53.965 --> 00:11:56.078
+junto a las demás técnicas
+para escribir prompts.
+
+196
+00:11:56.930 --> 00:12:00.951
+Ese apartado dice que, con el razonamiento
+adaptativo y la orquestación de
+
+197
+00:12:00.991 --> 00:12:05.852
+subagentes, Claude resuelve por dentro
+la mayor parte del razonamiento de varios
+
+198
+00:12:05.892 --> 00:12:09.181
+pasos. Y que el encadenado explícito,
+partir una tarea en llamadas sucesivas a
+
+199
+00:12:09.221 --> 00:12:13.546
+la API, sigue siendo útil cuando necesitas
+inspeccionar las salidas intermedias o
+
+200
+00:12:13.586 --> 00:12:15.261
+imponer una estructura concreta.
+
+201
+00:12:15.725 --> 00:12:18.675
+Nuestra revisión cumple
+las dos condiciones:
+
+202
+00:12:18.715 --> 00:12:22.665
+queremos ver lo que dice cada
+pasada y queremos imponer el orden,
+
+203
+00:12:22.705 --> 00:12:25.705
+primero lo local y después la integración.
+
+204
+00:12:25.745 --> 00:12:30.282
+El mismo apartado nombra como patrón de
+encadenado más común la autocorrección:
+
+205
+00:12:30.322 --> 00:12:35.185
+un borrador, una revisión contra unos
+criterios y una mejora a partir de esa
+
+206
+00:12:35.225 --> 00:12:39.225
+revisión. Cada paso, una llamada
+aparte, que puedes registrar,
+
+207
+00:12:39.265 --> 00:12:40.875
+evaluar o bifurcar.
+
+208
+00:12:41.387 --> 00:12:44.707
+En Claude Code hay además algo
+muy cercano a nuestra cadena:
+
+209
+00:12:44.747 --> 00:12:49.727
+los workflows dinámicos. Son scripts de
+JavaScript que escribe Claude y que un
+
+210
+00:12:49.767 --> 00:12:53.307
+runtime ejecuta en segundo
+plano, lanzando subagentes.
+
+211
+00:12:53.347 --> 00:12:57.177
+Uno de sus ejemplos es revisar cada
+fichero cambiado con un revisor por
+
+212
+00:12:57.217 --> 00:13:01.497
+fichero, y pasar después todos los
+hallazgos a un agente que los ordena y
+
+213
+00:13:01.537 --> 00:13:02.724
+quita los duplicados.
+
+214
+00:13:03.134 --> 00:13:08.114
+Fíjate en la diferencia. Esa última pasada
+junta y ordena lo que ya encontraron los
+
+215
+00:13:08.154 --> 00:13:13.534
+revisores. La nuestra, además, busca lo
+que ningún revisor por fichero podía ver.
+
+216
+00:13:13.574 --> 00:13:17.404
+Si usas ese patrón para revisar cambios,
+merece la pena pedirle a la pasada final
+
+217
+00:13:17.444 --> 00:13:19.324
+también el trabajo de integración.
+
+218
+00:13:19.817 --> 00:13:23.187
+La misma página tiene una tabla
+que resume la idea de este vídeo.
+
+219
+00:13:23.500 --> 00:13:26.644
+Pregunta quién decide
+qué se ejecuta después.
+
+220
+00:13:26.684 --> 00:13:29.114
+Con subagentes, Claude, turno a turno.
+
+221
+00:13:29.154 --> 00:13:31.087
+Con un workflow, el
+
+222
+00:13:31.564 --> 00:13:35.017
+script. Y trae ejemplos que mezclan
+las dos cosas, como un script que sigue
+
+223
+00:13:35.057 --> 00:13:38.767
+corrigiendo hasta que pasa la comprobación
+de tipos, o hasta que dos rondas seguidas
+
+224
+00:13:38.807 --> 00:13:39.707
+no avanzan.
+
+225
+00:13:39.989 --> 00:13:42.589
+Así que lo que enseña
+la guía sigue en pie:
+
+226
+00:13:42.629 --> 00:13:46.449
+encadenar prompts existe y es
+útil para lo que es previsible.
+
+227
+00:13:46.489 --> 00:13:48.789
+Lo que ha cambiado es dónde vive.
+
+228
+00:13:48.829 --> 00:13:52.719
+Buena parte del razonamiento de varios
+pasos Claude lo resuelve hoy por dentro.
+
+229
+00:13:52.759 --> 00:13:56.719
+Y lo grande y repetible, la documentación
+de Claude Code ya lo lleva a scripts que
+
+230
+00:13:56.759 --> 00:13:58.269
+orquestan subagentes.
+
+231
+00:14:03.541 --> 00:14:06.481
+Para elegir, una pregunta
+sirve casi siempre:
+
+232
+00:14:06.521 --> 00:14:09.181
+¿sabes de antemano qué pasos hay?
+
+233
+00:14:09.221 --> 00:14:13.541
+Si los sabes, y además se repiten de
+un trabajo a otro, una cadena fija.
+
+234
+00:14:13.581 --> 00:14:18.041
+Si los pasos dependen de lo que vayas
+encontrando, una descomposición que se
+
+235
+00:14:18.081 --> 00:14:18.659
+adapta.
+
+236
+00:14:18.679 --> 00:14:21.879
+Una revisión de código es
+el caso típico de cadena.
+
+237
+00:14:21.919 --> 00:14:24.109
+Los aspectos que miras
+son siempre los mismos:
+
+238
+00:14:24.149 --> 00:14:28.269
+lo local de cada fichero, lo que cruza
+ficheros, y quizá la seguridad o el
+
+239
+00:14:28.309 --> 00:14:30.367
+rendimiento en pasadas propias.
+
+240
+00:14:30.407 --> 00:14:33.279
+Cambia el código, pero no
+la forma de la revisión.
+
+241
+00:14:33.319 --> 00:14:36.719
+Y quieres poder comparar la revisión
+de hoy con la de la semana pasada.
+
+242
+00:14:37.158 --> 00:14:41.095
+Una investigación abierta es el
+caso típico del plan adaptativo.
+
+243
+00:14:41.135 --> 00:14:45.068
+Añadir tests a un código que no
+conoces, encontrar por qué falla algo en
+
+244
+00:14:45.108 --> 00:14:47.838
+producción, entender un sistema heredado.
+
+245
+00:14:47.878 --> 00:14:51.399
+El primer paso es mirar, y lo
+que veas decide el segundo.
+
+246
+00:14:51.439 --> 00:14:55.418
+Meterlo en una cadena fija es adivinar
+los pasos antes de saber nada.
+
+247
+00:14:56.238 --> 00:14:59.228
+Y muchas veces se combinan.
+Dentro de un plan adaptativo,
+
+248
+00:14:59.268 --> 00:15:02.728
+un paso puede ser una cadena: cuando
+el agente decide revisar un cambio,
+
+249
+00:15:02.768 --> 00:15:06.150
+lanza la revisión por
+ficheros y la de integración.
+
+250
+00:15:06.190 --> 00:15:10.839
+Y al revés: una cadena puede tener un
+eslabón que se repite hasta que algo pasa,
+
+251
+00:15:10.879 --> 00:15:14.575
+como el ejemplo de la documentación que
+corrige hasta que la comprobación de tipos
+
+252
+00:15:14.615 --> 00:15:15.205
+pasa.
+
+253
+00:15:15.225 --> 00:15:17.589
+Lo que cuesta cada uno también cuenta.
+
+254
+00:15:17.629 --> 00:15:19.785
+En la cadena sabes cuántas llamadas habrá:
+
+255
+00:15:19.825 --> 00:15:24.305
+en nuestro caso, cuatro. En un plan
+adaptativo no lo sabes de antemano,
+
+256
+00:15:24.345 --> 00:15:28.105
+así que conviene ponerle redes de
+seguridad, como el tope de vueltas o de
+
+257
+00:15:28.145 --> 00:15:32.985
+gasto del vídeo uno. Y en los dos casos,
+cada paso que añades es una llamada más
+
+258
+00:15:33.025 --> 00:15:34.635
+que pagar y que esperar.
+
+259
+00:15:39.905 --> 00:15:43.865
+Cuatro ideas para llevarte. Un
+trabajo grande hay que partirlo,
+
+260
+00:15:43.905 --> 00:15:48.865
+y la pregunta es cómo. En una cadena fija
+el siguiente paso lo decide tu código;
+
+261
+00:15:48.905 --> 00:15:51.405
+en un plan adaptativo, el modelo.
+
+262
+00:15:51.445 --> 00:15:55.995
+Una revisión grande se parte en pasadas
+locales por fichero y una pasada aparte
+
+263
+00:15:56.035 --> 00:16:00.525
+entre ficheros. Y un encargo abierto
+empieza por mapear, sigue con un plan por
+
+264
+00:16:00.565 --> 00:16:03.623
+prioridades y cambia ese
+plan cuando descubre algo.
+
+265
+00:16:04.023 --> 00:16:06.393
+Tres preguntas para
+comprobar que lo tienes.
+
+266
+00:16:06.433 --> 00:16:11.053
+Una: en nuestra revisión, ¿por qué la
+pasada del envío no podía encontrar el
+
+267
+00:16:11.093 --> 00:16:13.473
+fallo del umbral de envío gratis?
+
+268
+00:16:13.513 --> 00:16:18.236
+Dos: ¿qué tiene que recibir la pasada
+de integración, además de los ficheros
+
+269
+00:16:18.276 --> 00:16:22.313
+cambiados? Tres: te piden migrar
+una base de código que no conoces;
+
+270
+00:16:22.353 --> 00:16:24.703
+¿empiezas con una cadena
+fija o con un plan?
+
+271
+00:16:25.245 --> 00:16:29.765
+La práctica. Coge un cambio tuyo que
+toque al menos tres ficheros y escribe una
+
+272
+00:16:29.805 --> 00:16:33.805
+cadena como la nuestra: una pasada
+por fichero y una de integración.
+
+273
+00:16:33.845 --> 00:16:37.605
+Antes de ejecutarla, apunta qué
+esperas que encuentre cada pasada.
+
+274
+00:16:37.645 --> 00:16:41.385
+Después, compara lo que esperabas
+con lo que salió de verdad.
+
+275
+00:16:41.838 --> 00:16:45.558
+En el siguiente vídeo nos quedamos con una
+sola sesión de trabajo y vemos qué hacer
+
+276
+00:16:45.598 --> 00:16:49.918
+con ella cuando se interrumpe:
+reanudarla, bifurcarla o empezar de nuevo.
