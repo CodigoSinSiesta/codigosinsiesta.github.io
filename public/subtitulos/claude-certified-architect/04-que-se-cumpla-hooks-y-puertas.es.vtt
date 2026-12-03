@@ -1,0 +1,1335 @@
+WEBVTT
+Kind: captions
+Language: es
+
+1
+00:00:10.210 --> 00:00:13.820
+Código Sin Siesta. Preparando
+Claude Certified Architect,
+
+2
+00:00:13.860 --> 00:00:19.467
+Foundations. Vídeo cuatro: que
+se cumpla, hooks y puertas.
+
+3
+00:00:24.717 --> 00:00:28.127
+Hasta ahora le hemos dado herramientas al
+agente y le hemos explicado en el prompt
+
+4
+00:00:28.167 --> 00:00:31.811
+cómo usarlas. Para consultar
+un pedido, con eso basta.
+
+5
+00:00:31.851 --> 00:00:36.427
+Pero hoy el agente de la tienda atiende
+devoluciones, y una de sus herramientas
+
+6
+00:00:36.467 --> 00:00:39.251
+devuelve dinero. Ahí la pregunta cambia.
+
+7
+00:00:39.291 --> 00:00:41.537
+Ya no es si el agente suele hacerlo bien.
+
+8
+00:00:41.577 --> 00:00:43.507
+Es qué pasa el día que no.
+
+9
+00:00:44.071 --> 00:00:46.631
+Hay dos maneras de conseguir
+que se respete una regla.
+
+10
+00:00:46.671 --> 00:00:51.511
+La primera es pedirla en el prompt:
+antes de reembolsar, comprueba el pedido.
+
+11
+00:00:51.551 --> 00:00:54.391
+El modelo la entiende y
+casi siempre la sigue.
+
+12
+00:00:54.431 --> 00:00:58.851
+La segunda es imponerla por programa: un
+trozo de código tuyo que se ejecuta antes
+
+13
+00:00:58.891 --> 00:01:02.627
+de la herramienta y que, si falta
+la comprobación, no la deja pasar.
+
+14
+00:01:02.977 --> 00:01:06.155
+La diferencia está en esa palabra, casi.
+
+15
+00:01:06.433 --> 00:01:09.713
+Una instrucción en el prompt
+influye en lo que decide el modelo,
+
+16
+00:01:09.753 --> 00:01:12.131
+pero quien decide sigue siendo él.
+
+17
+00:01:12.171 --> 00:01:15.886
+Con una conversación larga, un
+cliente que insiste o un caso raro,
+
+18
+00:01:15.926 --> 00:01:19.417
+alguna vez se la saltará.
+El código no decide nada:
+
+19
+00:01:19.457 --> 00:01:22.292
+se ejecuta cada vez, y
+cada vez hace lo mismo.
+
+20
+00:01:22.692 --> 00:01:25.462
+La documentación de
+Claude Code lo dice así:
+
+21
+00:01:25.502 --> 00:01:30.352
+los hooks dan control determinista, porque
+garantizan que ciertas acciones ocurran
+
+22
+00:01:30.392 --> 00:01:34.254
+siempre, en vez de confiar en
+que el modelo elija hacerlas.
+
+23
+00:01:34.294 --> 00:01:37.742
+Y la guía de prompts, cuando propone un
+bloque de instrucciones para agentes que
+
+24
+00:01:37.782 --> 00:01:42.132
+manejan pagos, avisa de que ese bloque
+guía al modelo pero no impone nada.
+
+25
+00:01:42.172 --> 00:01:46.242
+Por eso pide que una persona apruebe cada
+llamada a cualquier herramienta que pueda
+
+26
+00:01:46.282 --> 00:01:47.182
+mover dinero.
+
+27
+00:01:47.729 --> 00:01:49.955
+El criterio para elegir es sencillo.
+
+28
+00:01:49.995 --> 00:01:53.089
+Pregúntate qué pasa si la
+regla se incumple una sola vez.
+
+29
+00:01:53.129 --> 00:01:57.359
+Si lo que sale es un texto algo
+peor, guíalo con el prompt.
+
+30
+00:01:57.569 --> 00:02:01.589
+Si sale dinero, se borran datos o
+pasa algo que no se puede deshacer,
+
+31
+00:02:01.629 --> 00:02:04.969
+la regla va en código. Y
+lo normal es tener las dos:
+
+32
+00:02:05.009 --> 00:02:08.249
+el prompt, para que el modelo
+planifique bien, y el código,
+
+33
+00:02:08.289 --> 00:02:10.699
+para que la regla se
+cumpla aunque no lo haga.
+
+34
+00:02:12.128 --> 00:02:15.369
+Hoy escribimos las piezas que lo
+garantizan, con el agente de devoluciones
+
+35
+00:02:15.409 --> 00:02:20.198
+de la tienda. Una puerta previa, que no
+deja reembolsar un pedido sin haberlo
+
+36
+00:02:20.238 --> 00:02:24.099
+comprobado. Un hook antes de la
+herramienta, que bloquea los reembolsos
+
+37
+00:02:24.139 --> 00:02:26.569
+por encima de un límite y
+los manda a una persona.
+
+38
+00:02:26.609 --> 00:02:30.555
+Un hook después, que ordena los
+datos antes de que los lea el modelo.
+
+39
+00:02:30.595 --> 00:02:32.459
+Y un caso con dos problemas a la vez.
+
+40
+00:02:37.836 --> 00:02:39.796
+Empezamos por la regla más clara.
+
+41
+00:02:39.836 --> 00:02:44.106
+El agente no puede reembolsar nada de un
+pedido sin haber comprobado antes que ese
+
+42
+00:02:44.146 --> 00:02:46.549
+pedido existe y que es de quien escribe.
+
+43
+00:02:46.589 --> 00:02:50.896
+Comprobar es una herramienta, comprobar
+pedido, que recibe el número y el email
+
+44
+00:02:50.936 --> 00:02:53.680
+del cliente. Reembolsar es otra.
+
+45
+00:02:53.720 --> 00:02:57.666
+La regla dice que la segunda depende
+de un dato que devuelve la primera.
+
+46
+00:02:58.456 --> 00:03:00.716
+A eso lo llamamos una
+puerta de requisito previo:
+
+47
+00:03:00.756 --> 00:03:05.036
+una herramienta que está cerrada hasta
+que otra ha devuelto un dato comprobado.
+
+48
+00:03:05.076 --> 00:03:07.336
+Conviene saber una cosa antes de buscarla.
+
+49
+00:03:07.376 --> 00:03:11.446
+A noviembre de dos mil veintiséis, la
+documentación no trae una puerta así como
+
+50
+00:03:11.486 --> 00:03:16.246
+pieza hecha. Se construye con piezas que
+sí existen, y esas piezas son los hooks.
+
+51
+00:03:17.321 --> 00:03:21.772
+Un hook es una función tuya que el Agent
+SDK llama en un momento concreto del
+
+52
+00:03:21.812 --> 00:03:26.244
+bucle. En Python hay diez momentos
+posibles, y hoy usamos dos.
+
+53
+00:03:26.284 --> 00:03:30.263
+Pre tool use salta cuando el modelo ha
+pedido una herramienta y antes de que se
+
+54
+00:03:30.303 --> 00:03:35.373
+ejecute. Post tool use salta cuando la
+herramienta ya ha devuelto su resultado.
+
+55
+00:03:35.413 --> 00:03:37.338
+El primero puede bloquear la llamada.
+
+56
+00:03:37.378 --> 00:03:39.173
+El segundo ve lo que ha salido.
+
+57
+00:03:40.195 --> 00:03:44.863
+La puerta usa los dos. Un hook post
+tool use sobre comprobar pedido mira el
+
+58
+00:03:44.903 --> 00:03:49.053
+resultado y, si dice verificado,
+apunta ese pedido como
+
+59
+00:03:49.782 --> 00:03:53.762
+comprobado. Un hook pre tool use
+sobre reembolsar mira esa lista.
+
+60
+00:03:53.802 --> 00:03:57.063
+Si el pedido no está, bloquea la
+llamada y le dice al modelo por qué.
+
+61
+00:03:57.103 --> 00:04:00.753
+Si está, no opina, y la
+llamada sigue su camino normal.
+
+62
+00:04:01.291 --> 00:04:04.691
+Las reglas viven en funciones
+normales, sin nada del SDK,
+
+63
+00:04:04.731 --> 00:04:09.220
+y así se prueban en local. En la demo,
+si se intenta reembolsar el pedido mil
+
+64
+00:04:09.260 --> 00:04:12.491
+cuarenta y tres sin
+comprobarlo, la puerta bloquea.
+
+65
+00:04:12.531 --> 00:04:16.171
+Si se comprueba con un email que no es el
+de la clienta, el resultado dice que no
+
+66
+00:04:16.211 --> 00:04:19.603
+está verificado y la puerta sigue cerrada.
+
+67
+00:04:19.643 --> 00:04:21.181
+Con su email, se abre.
+
+68
+00:04:21.795 --> 00:04:25.145
+Dos detalles de diseño. El
+estado de la puerta es tuyo:
+
+69
+00:04:25.185 --> 00:04:27.715
+aquí, una lista en memoria para la sesión.
+
+70
+00:04:27.755 --> 00:04:32.865
+Y cuando el modelo pide varias consultas a
+la vez, los post tool use saltan a la vez,
+
+71
+00:04:32.905 --> 00:04:36.461
+así que ese estado tiene que aguantar
+escrituras que llegan juntas.
+
+72
+00:04:36.501 --> 00:04:39.555
+Si alguna vez necesitas unir el antes
+y el después de una misma llamada,
+
+73
+00:04:39.595 --> 00:04:42.225
+los dos reciben el mismo tool use id.
+
+74
+00:04:47.503 --> 00:04:52.733
+Vamos con el código. En Python, un hook es
+una función asíncrona con tres argumentos.
+
+75
+00:04:52.773 --> 00:04:56.713
+El primero trae los datos del momento:
+el nombre de la herramienta y su entrada,
+
+76
+00:04:56.753 --> 00:04:59.363
+y en post tool use también la respuesta.
+
+77
+00:04:59.403 --> 00:05:01.913
+El segundo es el tool use id.
+
+78
+00:05:01.953 --> 00:05:04.321
+El tercero está reservado
+y hoy no trae nada.
+
+79
+00:05:04.721 --> 00:05:06.661
+La segunda regla es de negocio.
+
+80
+00:05:06.701 --> 00:05:10.762
+En nuestra tienda, un reembolso de más
+de ciento cincuenta euros no lo decide el
+
+81
+00:05:10.802 --> 00:05:13.121
+agente: lo decide una persona.
+
+82
+00:05:13.221 --> 00:05:15.351
+Ese límite es nuestro, para
+
+83
+00:05:15.810 --> 00:05:18.371
+el ejemplo. Lo vigila otro hook
+pre tool use sobre reembolsar,
+
+84
+00:05:18.411 --> 00:05:21.611
+que lee el importe de la entrada
+y lo compara con el límite.
+
+85
+00:05:22.099 --> 00:05:26.974
+Para bloquear, el hook devuelve un objeto
+con tres datos dentro de hook specific
+
+86
+00:05:27.014 --> 00:05:29.350
+output. El evento, pre tool use.
+
+87
+00:05:29.390 --> 00:05:32.838
+La decisión, permission
+decision, con el valor deny.
+
+88
+00:05:32.878 --> 00:05:36.019
+Y el motivo, permission decision reason.
+
+89
+00:05:36.059 --> 00:05:39.949
+Ese motivo no es para un registro: lo lee
+el modelo, en el lugar donde esperaba el
+
+90
+00:05:39.989 --> 00:05:41.409
+resultado de la herramienta.
+
+91
+00:05:42.509 --> 00:05:46.569
+Y aquí está lo que convierte
+un bloqueo en una redirección.
+
+92
+00:05:46.609 --> 00:05:50.609
+Un no a secas deja al
+modelo sin saber qué hacer.
+
+93
+00:05:50.649 --> 00:05:53.335
+Un buen motivo le dice
+cuál es el camino correcto.
+
+94
+00:05:53.375 --> 00:05:57.259
+El nuestro dice: este reembolso
+pasa del límite, no lo hagas tú,
+
+95
+00:05:57.299 --> 00:06:01.159
+llama a traspasar a persona con el resumen
+del caso y dile al cliente que lo revisa
+
+96
+00:06:01.199 --> 00:06:02.319
+una persona.
+
+97
+00:06:02.881 --> 00:06:06.241
+Si no hay nada que objetar, el
+hook devuelve un objeto vacío.
+
+98
+00:06:06.281 --> 00:06:10.631
+Eso significa sin opinión: la llamada
+sigue el flujo normal de permisos.
+
+99
+00:06:10.671 --> 00:06:14.061
+Y si varios hooks del mismo momento
+responden distinto, gana el más
+
+100
+00:06:14.101 --> 00:06:19.401
+restrictivo: deny pesa más que defer,
+defer más que ask, y ask más que allow.
+
+101
+00:06:19.441 --> 00:06:22.671
+Por eso la puerta y el límite pueden
+ser dos hooks separados sobre la misma
+
+102
+00:06:22.711 --> 00:06:23.651
+herramienta.
+
+103
+00:06:24.054 --> 00:06:27.230
+Los hooks se registran en
+las opciones del agente.
+
+104
+00:06:27.270 --> 00:06:30.194
+Para cada momento, una
+lista de hook matcher:
+
+105
+00:06:30.234 --> 00:06:33.014
+un patrón con el nombre de la herramienta
+y las funciones que hay que llamar.
+
+106
+00:06:33.054 --> 00:06:37.144
+Nuestras herramientas son de un servidor
+eme ce pe propio llamado tienda,
+
+107
+00:06:37.184 --> 00:06:40.304
+así que su nombre completo empieza por
+eme ce pe y el nombre del servidor.
+
+108
+00:06:40.959 --> 00:06:42.795
+Un detalle que da tranquilidad.
+
+109
+00:06:42.835 --> 00:06:46.125
+Reembolsar está en la lista de
+herramientas que se aprueban solas,
+
+110
+00:06:46.165 --> 00:06:48.626
+para que el agente no
+pida permiso a cada paso.
+
+111
+00:06:48.666 --> 00:06:52.359
+Da igual: cuando el modelo pide una
+herramienta, lo primero que se evalúa son
+
+112
+00:06:52.399 --> 00:06:56.858
+los hooks, y un hook puede denegar la
+llamada antes de llegar a esa lista.
+
+113
+00:06:57.723 --> 00:07:03.118
+Ahora, las trampas, porque un hook mal
+hecho deja pasar justo lo que debía parar.
+
+114
+00:07:03.200 --> 00:07:07.647
+Si tu función lanza una excepción
+o no devuelve nada, eso no bloquea:
+
+115
+00:07:07.687 --> 00:07:09.947
+la llamada sigue su flujo normal.
+
+116
+00:07:09.987 --> 00:07:14.453
+Para que un fallo cierre la puerta, el
+hook matcher lleva on failure block,
+
+117
+00:07:14.493 --> 00:07:16.598
+que pide una versión reciente del
+
+118
+00:07:17.065 --> 00:07:21.058
+SDK. Y entonces, cuando no tengas nada
+que decir, devuelve un objeto vacío.
+
+119
+00:07:21.431 --> 00:07:24.661
+Más trampas. Deny se
+escribe en minúsculas;
+
+120
+00:07:24.701 --> 00:07:27.541
+con otra grafía, la
+respuesta cuenta como fallo.
+
+121
+00:07:27.581 --> 00:07:30.471
+El patrón del matcher solo mira
+el nombre de la herramienta,
+
+122
+00:07:30.511 --> 00:07:34.617
+no sus argumentos, así que el
+importe se mira dentro de la función.
+
+123
+00:07:34.657 --> 00:07:37.861
+Y un hook protege una
+herramienta, no una acción:
+
+124
+00:07:37.901 --> 00:07:41.631
+si la misma acción se puede hacer con
+otra herramienta, ese hook no la ve.
+
+125
+00:07:42.691 --> 00:07:45.351
+Lo mismo existe en
+Claude Code, sin el SDK.
+
+126
+00:07:45.391 --> 00:07:48.921
+Allí los hooks se configuran en los
+ficheros de settings y suelen ser comandos
+
+127
+00:07:48.961 --> 00:07:52.961
+de terminal. Un comando que sale con el
+código dos bloquea la llamada igual que
+
+128
+00:07:53.001 --> 00:07:57.161
+deny, y el modelo lee como motivo lo que
+el comando escribió en su salida de error.
+
+129
+00:08:02.493 --> 00:08:04.583
+Pasamos al otro lado de la herramienta.
+
+130
+00:08:04.623 --> 00:08:08.913
+Nuestro agente consulta tres sistemas,
+y cada uno habla a su manera.
+
+131
+00:08:08.953 --> 00:08:13.065
+Comprobar pedido da la fecha como marca
+de tiempo Unix, los segundos desde mil
+
+132
+00:08:13.105 --> 00:08:16.443
+novecientos setenta, y
+el estado como un número.
+
+133
+00:08:16.483 --> 00:08:20.808
+Seguir envío da fechas en ISO ocho mil
+seiscientos uno, una en hora universal y
+
+134
+00:08:20.848 --> 00:08:25.053
+otra con desfase. Ver devolución
+vuelve a dar el estado con un número.
+
+135
+00:08:25.587 --> 00:08:29.157
+El modelo puede convertir todo eso,
+pero cada conversión es una ocasión de
+
+136
+00:08:29.197 --> 00:08:34.333
+equivocarse. Casi mil ochocientos millones
+de segundos no dicen nada a simple vista,
+
+137
+00:08:34.373 --> 00:08:38.477
+y una hora universal leída como hora
+de Madrid descuadra cualquier cuenta de
+
+138
+00:08:38.517 --> 00:08:42.427
+retraso. Es mejor que el modelo
+no vea nunca esos formatos.
+
+139
+00:08:42.467 --> 00:08:44.627
+Para eso está post tool use.
+
+140
+00:08:46.047 --> 00:08:49.766
+Un hook post tool use sobre las
+tres consultas coge cada respuesta,
+
+141
+00:08:49.806 --> 00:08:54.457
+pasa todas las fechas a año, mes,
+día, hora y minutos en hora de Madrid,
+
+142
+00:08:54.501 --> 00:08:57.270
+y cambia cada número de
+estado por su palabra.
+
+143
+00:08:57.310 --> 00:09:01.757
+Así, el pedido se creó el catorce de
+noviembre a las seis y cinco de la tarde y
+
+144
+00:09:01.797 --> 00:09:06.917
+está entregado. El envío se prometió para
+el dieciocho a las ocho de la tarde y
+
+145
+00:09:06.957 --> 00:09:09.917
+llegó el veintiuno a las
+once y cuarenta y dos.
+
+146
+00:09:09.957 --> 00:09:11.687
+La devolución está solicitada.
+
+147
+00:09:12.128 --> 00:09:14.989
+¿Cómo cambia el hook lo que lee el modelo?
+
+148
+00:09:15.029 --> 00:09:20.068
+Devolviendo, dentro de hook specific
+output, el campo updated tool output con
+
+149
+00:09:20.108 --> 00:09:24.588
+la respuesta nueva. A noviembre de dos mil
+veintiséis, ese campo sustituye la salida
+
+150
+00:09:24.628 --> 00:09:28.948
+de cualquier herramienta, sea de
+Claude Code o de un servidor eme ce pe.
+
+151
+00:09:28.988 --> 00:09:33.252
+Si estudias con material anterior
+verás updated eme ce pe tool output:
+
+152
+00:09:33.292 --> 00:09:36.508
+es el campo antiguo, solo para
+herramientas eme ce pe, y la documentación
+
+153
+00:09:36.548 --> 00:09:37.758
+recomienda el nuevo.
+
+154
+00:09:38.208 --> 00:09:40.434
+Tiene condiciones, y conviene decirlas.
+
+155
+00:09:40.474 --> 00:09:43.478
+En las herramientas integradas, la
+respuesta nueva tiene que respetar la
+
+156
+00:09:43.518 --> 00:09:47.696
+forma de la salida original; si no,
+se ignora y el modelo ve la original.
+
+157
+00:09:47.736 --> 00:09:51.668
+En las de eme ce pe no se valida
+nada, así que el cuidado es tuyo.
+
+158
+00:09:51.708 --> 00:09:55.182
+Por eso nuestro hook devuelve la respuesta
+con la misma forma con la que la recibió,
+
+159
+00:09:55.222 --> 00:09:56.758
+y solo cambia los datos de dentro.
+
+160
+00:09:57.598 --> 00:10:00.638
+No confundas updated tool
+output con sus vecinos.
+
+161
+00:10:00.678 --> 00:10:04.799
+Additional context no sustituye nada:
+añade un texto junto al resultado.
+
+162
+00:10:04.839 --> 00:10:09.468
+Decision block, en post tool use, añade
+un motivo, pero el modelo sigue viendo la
+
+163
+00:10:09.508 --> 00:10:13.258
+salida original. Y lo más importante:
+cuando salta post tool use,
+
+164
+00:10:13.298 --> 00:10:15.118
+la herramienta ya se ha ejecutado.
+
+165
+00:10:15.158 --> 00:10:17.438
+Cambias lo que ve el
+modelo, no lo que ha pasado.
+
+166
+00:10:17.478 --> 00:10:20.502
+Lo que haya que impedir, se
+impide antes, en pre tool use.
+
+167
+00:10:20.862 --> 00:10:22.682
+Un aviso más de la documentación.
+
+168
+00:10:22.722 --> 00:10:26.082
+Si al limpiar una respuesta quitas
+detalles de un error que el modelo
+
+169
+00:10:26.122 --> 00:10:29.499
+necesita, seguirá adelante
+con una idea equivocada.
+
+170
+00:10:29.539 --> 00:10:32.716
+Normaliza el formato, pero
+no borres información.
+
+171
+00:10:32.756 --> 00:10:37.032
+Nuestro hook, si no reconoce lo que le
+llega, no opina y deja la respuesta como
+
+172
+00:10:37.072 --> 00:10:37.972
+estaba.
+
+173
+00:10:42.999 --> 00:10:44.629
+Volvamos al reembolso bloqueado.
+
+174
+00:10:44.669 --> 00:10:47.409
+El hook le ha dicho al modelo
+que lo pase a una persona.
+
+175
+00:10:47.449 --> 00:10:52.189
+¿Cómo se pasa? Igual que con la puerta, la
+documentación no trae un traspaso hecho.
+
+176
+00:10:52.229 --> 00:10:56.819
+Trae piezas, y cuál te conviene depende de
+si hay alguien delante mientras el agente
+
+177
+00:10:56.859 --> 00:10:57.949
+trabaja.
+
+178
+00:10:58.499 --> 00:11:02.119
+Si hay alguien, pre tool use puede
+devolver ask, y Claude Code le pide
+
+179
+00:11:02.159 --> 00:11:04.979
+confirmación a esa persona
+con tu motivo a la vista.
+
+180
+00:11:05.059 --> 00:11:08.539
+Pero en una ejecución sin nadie que
+conteste, esa llamada acaba denegada y el
+
+181
+00:11:08.579 --> 00:11:12.020
+modelo lee el motivo.
+La otra pieza es defer:
+
+182
+00:11:12.060 --> 00:11:15.809
+termina el turno con stop reason tool
+deferred, tu aplicación pregunta por su
+
+183
+00:11:15.849 --> 00:11:18.579
+cuenta y después reanuda la sesión.
+
+184
+00:11:18.619 --> 00:11:21.639
+Solo funciona en modo no interactivo
+y cuando el modelo ha pedido una sola
+
+185
+00:11:21.679 --> 00:11:23.369
+herramienta en ese turno.
+
+186
+00:11:23.754 --> 00:11:27.434
+Nuestro agente atiende solo,
+así que usamos lo más simple:
+
+187
+00:11:27.474 --> 00:11:32.564
+una herramienta más, traspasar a persona,
+que deja el caso en una cola y no mueve
+
+188
+00:11:32.604 --> 00:11:36.964
+dinero. Es lo que sugiere la guía de
+prompts para un agente que no debe pagar
+
+189
+00:11:37.004 --> 00:11:41.454
+nunca: darle una herramienta que prepara
+o encola el pago para que lo libere una
+
+190
+00:11:41.494 --> 00:11:43.634
+persona, y ninguna que mueva el dinero.
+
+191
+00:11:43.674 --> 00:11:47.464
+El nuestro sí puede reembolsar,
+pero solo por debajo del límite.
+
+192
+00:11:48.329 --> 00:11:51.097
+Lo que importa es qué lleva ese traspaso.
+
+193
+00:11:51.137 --> 00:11:54.424
+Quien lo recibe no ha visto la
+conversación, no sabe qué herramientas se
+
+194
+00:11:54.464 --> 00:11:56.869
+llamaron y no tiene tiempo de averiguarlo.
+
+195
+00:11:56.909 --> 00:11:59.703
+Si le llega «la clienta tiene
+un problema con su pedido»,
+
+196
+00:11:59.743 --> 00:12:03.784
+tiene que empezar de cero. El resumen
+tiene que bastarle para decidir sin abrir
+
+197
+00:12:03.824 --> 00:12:04.724
+nada más.
+
+198
+00:12:05.016 --> 00:12:07.276
+Por eso el traspaso no es un texto libre:
+
+199
+00:12:07.316 --> 00:12:11.076
+es el input schema de la
+herramienta, con campos obligatorios.
+
+200
+00:12:11.116 --> 00:12:13.848
+Quién es el cliente, con nombre y email.
+
+201
+00:12:13.888 --> 00:12:17.316
+Qué pedido. Qué problema
+tiene, en una frase.
+
+202
+00:12:17.356 --> 00:12:19.798
+Cuál es la causa, según los datos.
+
+203
+00:12:19.837 --> 00:12:24.236
+Cuánto dinero hay en juego. Qué se ha
+comprobado ya, cada cosa con su dato.
+
+204
+00:12:24.276 --> 00:12:26.441
+Y qué recomienda hacer
+el agente, y por qué.
+
+205
+00:12:27.167 --> 00:12:29.391
+Así es la ficha que
+esperamos para nuestro caso.
+
+206
+00:12:29.581 --> 00:12:33.681
+Clienta, Lucía Romero.
+Pedido mil cuarenta y tres.
+
+207
+00:12:33.721 --> 00:12:36.271
+Problema: la lámpara de pie llegó rota.
+
+208
+00:12:36.401 --> 00:12:38.381
+Importe: ciento ochenta y nueve euros.
+
+209
+00:12:38.421 --> 00:12:43.041
+Comprobado: el pedido, con su email;
+la entrega, tres días después de lo
+
+210
+00:12:43.081 --> 00:12:45.488
+prometido; la devolución, ya solicitada;
+
+211
+00:12:45.528 --> 00:12:47.737
+y los gastos de envío, ya reembolsados.
+
+212
+00:12:47.777 --> 00:12:51.586
+Acción recomendada: reembolsar
+la lámpara y pedir la recogida.
+
+213
+00:12:51.626 --> 00:12:54.971
+Es un ejemplo escrito por nosotros; el
+modelo puede decirlo con otras palabras.
+
+214
+00:12:55.562 --> 00:12:57.742
+Fíjate en el campo de lo comprobado.
+
+215
+00:12:57.782 --> 00:13:02.086
+Separa lo que el agente ha visto en
+una herramienta de lo que ha contado el
+
+216
+00:13:02.126 --> 00:13:04.652
+cliente. Que la lámpara está
+rota lo dice la clienta.
+
+217
+00:13:04.692 --> 00:13:07.522
+Que llegó tarde lo dicen
+los datos del envío.
+
+218
+00:13:07.562 --> 00:13:11.853
+Quien va a aprobar ciento ochenta y nueve
+euros necesita saber qué está confirmado y
+
+219
+00:13:11.893 --> 00:13:12.793
+qué no.
+
+220
+00:13:17.802 --> 00:13:19.762
+Queda el caso que lo junta todo.
+
+221
+00:13:19.802 --> 00:13:24.355
+Lucía escribe: mi pedido mil cuarenta
+y tres llegó tres días tarde,
+
+222
+00:13:24.395 --> 00:13:26.932
+y encima la lámpara de pie venía rota.
+
+223
+00:13:27.082 --> 00:13:29.978
+Son dos problemas en un
+mensaje, con reglas distintas.
+
+224
+00:13:30.018 --> 00:13:32.907
+El retraso da derecho a
+recuperar los gastos de envío.
+
+225
+00:13:32.947 --> 00:13:35.392
+El artículo roto, a recuperar su precio.
+
+226
+00:13:35.892 --> 00:13:41.172
+Lo primero es partir la petición en dos
+elementos y tratar cada uno por separado.
+
+227
+00:13:41.281 --> 00:13:45.118
+Si el agente los mezcla, lo fácil es
+que resuelva uno y se olvide del otro,
+
+228
+00:13:45.158 --> 00:13:48.588
+o que conteste dos veces. El
+prompt de sistema se lo pide:
+
+229
+00:13:48.628 --> 00:13:52.392
+si un mensaje trae varios problemas,
+sepáralos y resuélvelos todos antes de
+
+230
+00:13:52.432 --> 00:13:56.732
+contestar. Esto sí es guía y no
+garantía, y está bien que lo sea,
+
+231
+00:13:56.772 --> 00:13:59.142
+porque partir la petición no mueve dinero.
+
+232
+00:13:59.629 --> 00:14:02.169
+Después, investigar en paralelo.
+
+233
+00:14:02.209 --> 00:14:06.489
+Las tres consultas no dependen unas de
+otras, así que el modelo puede pedirlas en
+
+234
+00:14:06.529 --> 00:14:11.627
+una misma respuesta: por defecto, Claude
+puede llamar a varias herramientas a la
+
+235
+00:14:11.667 --> 00:14:14.629
+vez. En el Agent SDK hay un detalle.
+
+236
+00:14:14.669 --> 00:14:19.215
+Las herramientas propias se ejecutan de
+una en una, salvo que las marques con read
+
+237
+00:14:19.255 --> 00:14:21.939
+only hint. Las nuestras
+de consulta lo llevan;
+
+238
+00:14:21.979 --> 00:14:22.889
+las de acción, no.
+
+239
+00:14:23.818 --> 00:14:26.409
+Esa marca es información, no una regla.
+
+240
+00:14:26.449 --> 00:14:29.809
+Una herramienta marcada como de solo
+lectura puede escribir si su código
+
+241
+00:14:29.849 --> 00:14:33.869
+escribe. Sirve para que el SDK
+pueda ejecutarlas a la vez.
+
+242
+00:14:33.909 --> 00:14:36.019
+Lo que protege el dinero
+siguen siendo los hooks.
+
+243
+00:14:36.409 --> 00:14:39.101
+Las dos investigaciones
+comparten contexto.
+
+244
+00:14:39.141 --> 00:14:42.659
+El pedido se comprueba una vez
+y sirve para los dos problemas:
+
+245
+00:14:42.699 --> 00:14:46.899
+abre la puerta para los dos reembolsos
+y da los precios y los gastos de envío.
+
+246
+00:14:47.049 --> 00:14:50.369
+Las fechas del envío, ya
+normalizadas, confirman el retraso.
+
+247
+00:14:50.409 --> 00:14:53.819
+Nadie pregunta dos veces lo mismo, y
+todo queda en la misma conversación.
+
+248
+00:14:55.086 --> 00:14:57.459
+Luego, cada problema por su camino.
+
+249
+00:14:57.499 --> 00:14:59.119
+Esto es lo que se espera que pase.
+
+250
+00:14:59.159 --> 00:15:02.102
+El reembolso de los gastos de envío,
+seis euros con noventa y cinco,
+
+251
+00:15:02.142 --> 00:15:04.646
+pasa la puerta y el límite, y se hace.
+
+252
+00:15:04.686 --> 00:15:08.159
+El de la lámpara, ciento ochenta y
+nueve euros, choca con el límite:
+
+253
+00:15:08.199 --> 00:15:10.809
+el hook lo bloquea y el modelo,
+con el motivo en la mano,
+
+254
+00:15:10.849 --> 00:15:12.369
+lo traspasa a una persona.
+
+255
+00:15:13.068 --> 00:15:16.638
+Por último, una sola respuesta
+para Lucía, que reúne los dos:
+
+256
+00:15:16.678 --> 00:15:19.718
+te hemos devuelto ya los gastos de envío
+por el retraso, y el reembolso de la
+
+257
+00:15:19.758 --> 00:15:22.998
+lámpara lo está revisando una
+persona, que te escribirá.
+
+258
+00:15:23.038 --> 00:15:25.448
+Lo hecho y lo pendiente, juntos.
+
+259
+00:15:25.488 --> 00:15:27.288
+Recuerda que este
+recorrido es el esperado:
+
+260
+00:15:27.328 --> 00:15:29.368
+la demo no se ha ejecutado contra Claude.
+
+261
+00:15:34.690 --> 00:15:38.850
+Cuatro ideas para llevarte. El
+prompt guía y casi siempre se cumple;
+
+262
+00:15:38.890 --> 00:15:43.690
+el código garantiza. Si incumplir una
+vez cuesta dinero o no se puede deshacer,
+
+263
+00:15:43.730 --> 00:15:48.415
+la regla va en un hook. Pre tool
+use impide y redirige con su motivo;
+
+264
+00:15:48.455 --> 00:15:52.330
+post tool use cambia lo que lee
+el modelo, no lo que ha pasado.
+
+265
+00:15:52.370 --> 00:15:55.370
+Y quien recibe un traspaso
+no ha visto la conversación:
+
+266
+00:15:55.410 --> 00:15:57.346
+dale una ficha con la que pueda decidir.
+
+267
+00:15:57.746 --> 00:16:00.016
+Tres preguntas para
+comprobar que lo tienes.
+
+268
+00:16:00.056 --> 00:16:04.366
+Una: tu hook pre tool use lanza una
+excepción con un reembolso grande;
+
+269
+00:16:04.406 --> 00:16:06.976
+¿se bloquea la llamada, y qué cambiarías?
+
+270
+00:16:07.016 --> 00:16:11.196
+Dos: un hook post tool use devuelve
+updated tool output con otra forma para
+
+271
+00:16:11.236 --> 00:16:14.056
+una herramienta integrada;
+¿qué ve el modelo?
+
+272
+00:16:14.096 --> 00:16:17.766
+Tres: el agente atiende solo una
+de las dos quejas de un cliente;
+
+273
+00:16:17.806 --> 00:16:20.546
+¿lo arreglas con un hook o
+con el prompt, y por qué?
+
+274
+00:16:20.907 --> 00:16:24.282
+La práctica. Coge la demo
+y añade una regla tuya:
+
+275
+00:16:24.322 --> 00:16:27.635
+por ejemplo, que no se
+reembolse dos veces lo mismo.
+
+276
+00:16:27.675 --> 00:16:31.257
+Escríbela primero solo en el prompt
+y después como hook, y prueba las dos
+
+277
+00:16:31.297 --> 00:16:33.497
+versiones con casos que la incumplan.
+
+278
+00:16:33.537 --> 00:16:37.337
+Luego cambia el formato de una de las
+consultas y comprueba que el hook de
+
+279
+00:16:37.377 --> 00:16:39.309
+después lo sigue normalizando.
+
+280
+00:16:39.749 --> 00:16:41.980
+En el siguiente vídeo damos un paso atrás:
+
+281
+00:16:42.020 --> 00:16:45.759
+cómo descomponer un trabajo grande en
+partes que un agente pueda resolver una a
+
+282
+00:16:45.799 --> 00:16:46.699
+una.

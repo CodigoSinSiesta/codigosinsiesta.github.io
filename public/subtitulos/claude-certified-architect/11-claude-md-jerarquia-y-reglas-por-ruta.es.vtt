@@ -1,0 +1,1542 @@
+WEBVTT
+Kind: captions
+Language: es
+
+1
+00:00:10.250 --> 00:00:13.760
+Código Sin Siesta. Preparando
+Claude Certified Architect,
+
+2
+00:00:13.800 --> 00:00:18.730
+Foundations. Vídeo once: claude punto
+eme de, jerarquía y reglas por ruta.
+
+3
+00:00:24.091 --> 00:00:27.411
+Ana lleva meses trabajando
+en la tienda con Claude Code.
+
+4
+00:00:27.451 --> 00:00:30.281
+Cada vez que Claude toca un
+precio, lo guarda en céntimos,
+
+5
+00:00:30.321 --> 00:00:34.691
+como un número entero. Llega Luis al
+equipo, clona el mismo repositorio,
+
+6
+00:00:34.731 --> 00:00:38.691
+pide un cambio parecido, y Claude
+le escribe el precio con decimales.
+
+7
+00:00:38.731 --> 00:00:42.480
+El mismo código, la misma
+herramienta y un resultado distinto.
+
+8
+00:00:42.880 --> 00:00:46.420
+No es un fallo del modelo. La instrucción
+de los céntimos no estaba en el
+
+9
+00:00:46.460 --> 00:00:50.280
+repositorio. Estaba en un
+fichero del ordenador de Ana.
+
+10
+00:00:50.320 --> 00:00:53.928
+Para entender por qué pasa esto hay que
+saber dónde puede vivir una instrucción de
+
+11
+00:00:53.968 --> 00:00:56.760
+Claude Code, y a quién le
+llega desde cada sitio.
+
+12
+00:00:57.260 --> 00:00:58.950
+Hoy vamos a ver cuatro cosas.
+
+13
+00:00:58.990 --> 00:01:03.140
+Los niveles donde se guardan las
+instrucciones y qué se carga de cada uno.
+
+14
+00:01:03.180 --> 00:01:06.430
+Cómo trocear un fichero que ha crecido
+demasiado, con arroba import y con la
+
+15
+00:01:06.470 --> 00:01:11.050
+carpeta rules. Cómo hacer que una regla
+entre solo cuando Claude toca ciertos
+
+16
+00:01:11.090 --> 00:01:14.780
+ficheros. Y cuándo conviene esa regla
+en vez de un fichero por carpeta.
+
+17
+00:01:15.684 --> 00:01:19.450
+Empezamos por el fichero. Un claude
+punto eme de es un fichero de texto,
+
+18
+00:01:19.490 --> 00:01:22.820
+en markdown, con las instrucciones que
+quieres que Claude tenga en todas las
+
+19
+00:01:22.860 --> 00:01:28.230
+sesiones: los comandos del proyecto, las
+convenciones, todo lo que si no tendrías
+
+20
+00:01:28.270 --> 00:01:32.409
+que explicar cada vez. Claude
+Code lo lee al empezar la sesión.
+
+21
+00:01:32.809 --> 00:01:37.156
+Ese fichero puede estar en varios sitios,
+y cada sitio tiene un alcance distinto.
+
+22
+00:01:37.196 --> 00:01:40.133
+La guía de la certificación
+los ordena en tres niveles:
+
+23
+00:01:40.173 --> 00:01:41.263
+usuario,
+
+24
+00:01:41.883 --> 00:01:45.079
+proyecto y directorio. Vamos uno
+por uno, con la tienda delante.
+
+25
+00:01:45.604 --> 00:01:50.124
+El nivel de usuario es un claude punto eme
+de dentro de la carpeta punto claude de tu
+
+26
+00:01:50.164 --> 00:01:54.314
+carpeta personal. Sirve para tus
+preferencias, y vale para todos tus
+
+27
+00:01:54.354 --> 00:01:58.484
+proyectos. Ana tiene ahí que quiere las
+respuestas en español y las explicaciones
+
+28
+00:01:58.524 --> 00:02:02.699
+cortas. Eso la acompaña en la tienda y
+en cualquier otro repositorio que abra.
+
+29
+00:02:03.098 --> 00:02:07.361
+El nivel de proyecto es un claude punto
+eme de en la raíz del repositorio,
+
+30
+00:02:07.401 --> 00:02:09.608
+o dentro de su carpeta punto claude.
+
+31
+00:02:09.648 --> 00:02:13.243
+Las dos ubicaciones valen.
+Ahí van las normas del equipo:
+
+32
+00:02:13.283 --> 00:02:16.688
+la arquitectura, los
+comandos, las convenciones.
+
+33
+00:02:16.728 --> 00:02:20.238
+Ese fichero se sube al repositorio, así
+que le llega a todo el que lo clone.
+
+34
+00:02:21.186 --> 00:02:25.636
+Y el nivel de directorio es un claude
+punto eme de dentro de una subcarpeta del
+
+35
+00:02:25.676 --> 00:02:29.326
+proyecto. En la tienda hay uno en la
+carpeta de devoluciones y otro en la de
+
+36
+00:02:29.366 --> 00:02:32.616
+tickets, cada uno con
+lo que solo importa ahí.
+
+37
+00:02:32.656 --> 00:02:35.746
+También viajan con el repositorio, porque
+son ficheros del proyecto como cualquier
+
+38
+00:02:35.786 --> 00:02:36.686
+otro.
+
+39
+00:02:36.752 --> 00:02:41.792
+La diferencia que más problemas da está
+entre el primer nivel y los otros dos.
+
+40
+00:02:41.832 --> 00:02:44.469
+Lo que escribes en el nivel
+de usuario es solo tuyo.
+
+41
+00:02:44.509 --> 00:02:48.832
+Está en tu máquina, fuera de cualquier
+repositorio, y no viaja con git.
+
+42
+00:02:48.872 --> 00:02:52.392
+Un compañero que clone el proyecto
+no lo recibe, ni sabe que existe.
+
+43
+00:02:53.457 --> 00:02:57.943
+A noviembre de dos mil veintiséis, la
+documentación lista dos sitios más.
+
+44
+00:02:58.003 --> 00:03:02.711
+Uno es la política gestionada: un fichero
+que la organización instala en cada
+
+45
+00:03:02.751 --> 00:03:05.303
+máquina y que vale para
+todos sus usuarios.
+
+46
+00:03:05.343 --> 00:03:08.733
+El otro es claude punto local punto
+eme de, en la raíz del proyecto:
+
+47
+00:03:08.773 --> 00:03:12.643
+tus preferencias personales
+para ese proyecto en concreto.
+
+48
+00:03:12.683 --> 00:03:15.516
+Se añade al gitignore,
+así que tampoco viaja.
+
+49
+00:03:15.556 --> 00:03:17.933
+Ana guarda ahí la dirección
+de su tienda de pruebas.
+
+50
+00:03:23.421 --> 00:03:27.301
+Con varios ficheros repartidos,
+la primera duda es cuál gana.
+
+51
+00:03:27.341 --> 00:03:29.880
+Y la respuesta es que no gana ninguno.
+
+52
+00:03:29.920 --> 00:03:33.760
+Los ficheros se suman. Claude Code junta
+todos los que encuentra y los pone en el
+
+53
+00:03:33.800 --> 00:03:36.340
+contexto, uno detrás de otro.
+
+54
+00:03:36.400 --> 00:03:37.460
+Ninguno sustituye a otro.
+
+55
+00:03:38.087 --> 00:03:42.457
+Lo que sí hay es un orden. Van de
+lo más general a lo más concreto:
+
+56
+00:03:42.497 --> 00:03:46.647
+primero lo de usuario, después lo de
+proyecto, y dentro de cada carpeta el
+
+57
+00:03:46.687 --> 00:03:49.473
+fichero local va detrás del compartido.
+
+58
+00:03:49.513 --> 00:03:53.007
+Así, lo más cercano a donde trabajas
+es lo último que lee Claude.
+
+59
+00:03:53.440 --> 00:03:56.380
+Pero que se lea el último
+no quiere decir que mande.
+
+60
+00:03:56.420 --> 00:04:00.540
+Si dos ficheros dicen cosas contrarias,
+la documentación avisa de que Claude puede
+
+61
+00:04:00.580 --> 00:04:02.920
+quedarse con cualquiera de las dos.
+
+62
+00:04:02.960 --> 00:04:06.195
+Por eso la jerarquía no sirve
+para corregir una norma con otra.
+
+63
+00:04:06.235 --> 00:04:09.850
+Sirve para repartirlas. Si dos se
+contradicen, lo que hay que arreglar son
+
+64
+00:04:09.890 --> 00:04:10.850
+los ficheros.
+
+65
+00:04:11.747 --> 00:04:17.007
+Ahora, el cuándo. Supón que Ana abre
+Claude Code en la raíz de la tienda.
+
+66
+00:04:17.047 --> 00:04:21.437
+Al arrancar se cargan los claude punto eme
+de de ese directorio y de los que tiene
+
+67
+00:04:21.477 --> 00:04:24.525
+por encima, cada uno con su fichero local.
+
+68
+00:04:24.565 --> 00:04:28.617
+Y también el de usuario. En nuestro
+caso entran las preferencias de Ana,
+
+69
+00:04:28.657 --> 00:04:31.377
+las normas del proyecto
+y su fichero local.
+
+70
+00:04:31.888 --> 00:04:34.248
+Los de las subcarpetas
+no entran al arrancar.
+
+71
+00:04:34.288 --> 00:04:38.108
+Se cargan bajo demanda: el de
+devoluciones entra cuando Claude lee,
+
+72
+00:04:38.148 --> 00:04:41.468
+escribe o edita un fichero de
+la carpeta de devoluciones.
+
+73
+00:04:41.508 --> 00:04:46.058
+Si en toda la sesión no toca esa
+carpeta, ese fichero no ocupa contexto.
+
+74
+00:04:46.098 --> 00:04:48.957
+Es un matiz que cambia cómo se
+piensa el nivel de directorio:
+
+75
+00:04:48.997 --> 00:04:50.248
+no está siempre presente.
+
+76
+00:04:51.372 --> 00:04:53.055
+Y depende de dónde arranques.
+
+77
+00:04:53.095 --> 00:04:56.665
+Si Ana abre Claude Code dentro
+de la carpeta de devoluciones,
+
+78
+00:04:56.705 --> 00:04:58.711
+ese fichero ya no es de una subcarpeta.
+
+79
+00:04:58.751 --> 00:05:02.825
+Es el de su directorio de trabajo, y se
+carga al inicio, junto con el de la raíz,
+
+80
+00:05:02.865 --> 00:05:06.545
+que le queda por encima. En todo el vídeo
+vamos a suponer que se arranca desde la
+
+81
+00:05:06.585 --> 00:05:07.575
+raíz de la tienda.
+
+82
+00:05:08.080 --> 00:05:10.400
+Con esto ya se entiende
+lo que le pasó a Luis.
+
+83
+00:05:10.440 --> 00:05:15.000
+La norma de los céntimos estaba en el
+claude punto eme de de usuario de Ana.
+
+84
+00:05:15.040 --> 00:05:19.086
+En su máquina se cargaba en todas las
+sesiones, así que parecía una norma del
+
+85
+00:05:19.126 --> 00:05:22.040
+proyecto. En la máquina de
+Luis ese fichero no existe.
+
+86
+00:05:22.080 --> 00:05:23.360
+No había nada que cargar.
+
+87
+00:05:24.521 --> 00:05:26.972
+¿Cómo se comprueba, en vez de suponerlo?
+
+88
+00:05:27.012 --> 00:05:32.186
+Con dos comandos. El comando memory lista
+los ficheros de memoria de usuario y de
+
+89
+00:05:32.226 --> 00:05:34.669
+proyecto, y te deja
+abrirlos para editarlos.
+
+90
+00:05:34.709 --> 00:05:39.586
+Y el comando context, seguido de la
+palabra all, enseña bajo el título Memory
+
+91
+00:05:39.626 --> 00:05:42.262
+files los que se han cargado al arrancar.
+
+92
+00:05:42.302 --> 00:05:45.291
+Si la norma no está en ninguno de
+los ficheros de la lista de Luis,
+
+93
+00:05:45.331 --> 00:05:46.376
+a Luis no le llega.
+
+94
+00:05:46.846 --> 00:05:49.986
+Dos detalles para no leer mal esas listas.
+
+95
+00:05:50.026 --> 00:05:54.806
+La del comando memory incluye ubicaciones
+de usuario y de proyecto aunque el fichero
+
+96
+00:05:54.846 --> 00:05:56.096
+todavía no
+
+97
+00:05:56.630 --> 00:06:00.016
+exista. Y los claude punto eme de de
+subcarpeta no salen en Memory files,
+
+98
+00:06:00.056 --> 00:06:02.646
+porque no se cargan al arrancar.
+
+99
+00:06:02.686 --> 00:06:06.766
+Cuando entra uno, aparece en la
+terminal una línea Loaded con su ruta.
+
+100
+00:06:07.286 --> 00:06:08.706
+El arreglo es mover la línea.
+
+101
+00:06:08.746 --> 00:06:12.740
+Sale del fichero personal de Ana y entra
+en el claude punto eme de del proyecto,
+
+102
+00:06:12.780 --> 00:06:16.706
+que se sube al repositorio. Desde ese
+momento le llega a Luis y a cualquiera que
+
+103
+00:06:16.746 --> 00:06:21.526
+venga después. La pregunta para
+decidir el sitio es siempre la misma:
+
+104
+00:06:21.566 --> 00:06:24.381
+¿esto es una preferencia
+mía o una norma del equipo?
+
+105
+00:06:25.137 --> 00:06:27.181
+Un apunte para quien
+viene de otros agentes.
+
+106
+00:06:27.221 --> 00:06:31.359
+A noviembre de dos mil veintiséis, si tu
+repositorio ya tiene un fichero agents
+
+107
+00:06:31.399 --> 00:06:35.871
+punto eme de, Claude Code puede leerlo
+como instrucciones del proyecto.
+
+108
+00:06:35.911 --> 00:06:39.509
+Por defecto lo hace solo cuando
+no hay ningún claude punto eme de,
+
+109
+00:06:39.549 --> 00:06:43.731
+ni compartido ni local, en tu
+directorio de trabajo ni por encima.
+
+110
+00:06:43.771 --> 00:06:45.061
+Si hay uno, lee ese.
+
+111
+00:06:50.397 --> 00:06:53.444
+El claude punto eme de de
+un proyecto tiende a crecer.
+
+112
+00:06:53.484 --> 00:06:58.297
+Cada norma nueva es una línea más, y
+al cabo de un año nadie lo lee entero.
+
+113
+00:06:58.337 --> 00:07:01.518
+La documentación recomienda que cada
+fichero se quede por debajo de las
+
+114
+00:07:01.558 --> 00:07:05.141
+doscientas líneas, porque los ficheros
+largos gastan más contexto y Claude los
+
+115
+00:07:05.181 --> 00:07:06.081
+sigue peor.
+
+116
+00:07:06.750 --> 00:07:09.676
+La primera herramienta para
+ordenarlo es arroba import.
+
+117
+00:07:10.110 --> 00:07:13.440
+Dentro de un claude punto eme de escribes
+una arroba seguida de la ruta de otro
+
+118
+00:07:13.480 --> 00:07:18.240
+fichero. Al cargar, Claude Code expande
+ese fichero y lo mete en el contexto junto
+
+119
+00:07:18.280 --> 00:07:21.906
+al que lo importa. Tú ves un
+fichero corto con referencias.
+
+120
+00:07:21.946 --> 00:07:23.710
+Claude recibe el contenido completo.
+
+121
+00:07:24.832 --> 00:07:28.490
+En la tienda, el fichero del
+proyecto importa dos cosas.
+
+122
+00:07:28.530 --> 00:07:31.939
+El fichero donde están los
+comandos, para no copiarlos a mano.
+
+123
+00:07:31.979 --> 00:07:35.852
+Y un documento con el flujo de ramas y
+commits, que ya existía en la carpeta de
+
+124
+00:07:35.892 --> 00:07:40.670
+documentación. Así la norma vive en un
+solo sitio, y el claude punto eme de solo
+
+125
+00:07:40.710 --> 00:07:41.812
+apunta a ella.
+
+126
+00:07:42.698 --> 00:07:44.526
+Tres reglas que conviene saber.
+
+127
+00:07:44.566 --> 00:07:48.863
+Las rutas pueden ser relativas o
+absolutas, y las relativas se resuelven
+
+128
+00:07:48.903 --> 00:07:52.823
+desde el fichero que importa, no
+desde donde has abierto Claude Code.
+
+129
+00:07:52.863 --> 00:07:56.916
+Un fichero importado puede importar
+otros, con un máximo de cuatro saltos.
+
+130
+00:07:56.956 --> 00:08:00.883
+Y si la ruta sale fuera de tu directorio
+de trabajo, la primera vez Claude Code te
+
+131
+00:08:00.923 --> 00:08:02.723
+enseña un diálogo para que lo apruebes.
+
+132
+00:08:03.167 --> 00:08:07.347
+Y una cosa que arroba import
+no hace: ahorrar contexto.
+
+133
+00:08:07.387 --> 00:08:10.627
+Los ficheros importados se cargan
+junto con el que los importa.
+
+134
+00:08:10.667 --> 00:08:14.369
+Si tu claude punto eme de de la
+raíz importa diez documentos,
+
+135
+00:08:14.409 --> 00:08:16.447
+al arrancar entran los diez.
+
+136
+00:08:16.487 --> 00:08:19.627
+Importar ordena el fichero
+y evita duplicar normas.
+
+137
+00:08:19.667 --> 00:08:21.417
+El contexto que ocupa es el mismo.
+
+138
+00:08:22.741 --> 00:08:27.380
+Donde arroba import da más juego es al
+combinarlo con el nivel de directorio.
+
+139
+00:08:27.420 --> 00:08:31.066
+La tienda tiene una carpeta
+de normas con tres documentos:
+
+140
+00:08:31.106 --> 00:08:35.277
+el de importes, el de plazos de
+devolución y el del formato del ticket.
+
+141
+00:08:35.317 --> 00:08:37.182
+Ningún módulo necesita los tres.
+
+142
+00:08:37.806 --> 00:08:41.172
+El claude punto eme de de
+devoluciones importa dos:
+
+143
+00:08:41.212 --> 00:08:45.356
+importes y plazos. El de
+tickets importa otros dos:
+
+144
+00:08:45.396 --> 00:08:50.446
+importes y formato. Cada módulo
+trae solo las normas que le tocan.
+
+145
+00:08:50.486 --> 00:08:54.949
+Y cada norma está escrita una sola
+vez, aunque la usen dos módulos.
+
+146
+00:08:55.339 --> 00:08:58.619
+Fíjate en por qué eso sí es selectivo.
+
+147
+00:08:58.728 --> 00:09:03.089
+No es por el import. Es porque esos dos
+ficheros son de subcarpeta y se cargan
+
+148
+00:09:03.129 --> 00:09:08.429
+bajo demanda. Cuando Claude trabaja en
+devoluciones, entra su fichero con sus dos
+
+149
+00:09:08.469 --> 00:09:11.729
+imports, y el formato
+del ticket no aparece
+
+150
+00:09:12.567 --> 00:09:15.089
+en el contexto. El import
+decide qué trae cada fichero.
+
+151
+00:09:15.129 --> 00:09:17.269
+El nivel decide cuándo entra.
+
+152
+00:09:22.644 --> 00:09:27.264
+La segunda herramienta es la carpeta
+rules, dentro de punto claude.
+
+153
+00:09:27.304 --> 00:09:32.094
+En vez de un claude punto eme de único
+con todo, pones varios ficheros markdown,
+
+154
+00:09:32.134 --> 00:09:35.117
+uno por tema, con un
+nombre que diga de qué va.
+
+155
+00:09:35.157 --> 00:09:38.644
+Claude Code los descubre todos, también
+los que estén en subcarpetas de rules.
+
+156
+00:09:39.567 --> 00:09:41.340
+Vamos a hacerlo con la tienda.
+
+157
+00:09:41.380 --> 00:09:45.650
+Antes de ordenarla tenía un solo
+claude punto eme de con ocho secciones:
+
+158
+00:09:45.690 --> 00:09:49.570
+las normas generales, las ramas,
+el estilo, los tests, el envío,
+
+159
+00:09:49.610 --> 00:09:52.970
+las devoluciones, los
+tickets y los importes.
+
+160
+00:09:53.010 --> 00:09:55.960
+Todo cargado en todas las sesiones,
+se tocara lo que se tocara.
+
+161
+00:09:57.040 --> 00:10:01.010
+Para partirlo, se coge cada sección que
+es un tema por sí misma y se lleva a su
+
+162
+00:10:01.050 --> 00:10:05.610
+fichero. El estilo del código pasa a
+un fichero de estilo dentro de rules.
+
+163
+00:10:05.650 --> 00:10:08.567
+Los tests, a otro. El envío, a otro.
+
+164
+00:10:08.607 --> 00:10:12.870
+Las ramas, las devoluciones, los tickets y
+los importes ya los hemos visto colocados,
+
+165
+00:10:12.910 --> 00:10:15.610
+con imports y ficheros de subcarpeta.
+
+166
+00:10:15.650 --> 00:10:19.727
+En el claude punto eme de se quedan las
+normas que valen para todo el proyecto,
+
+167
+00:10:19.767 --> 00:10:20.667
+que son pocas.
+
+168
+00:10:21.427 --> 00:10:25.847
+Una regla así, sin nada más, se comporta
+como el claude punto eme de del proyecto:
+
+169
+00:10:25.887 --> 00:10:28.527
+se carga al arrancar,
+en todas las sesiones.
+
+170
+00:10:28.567 --> 00:10:30.327
+Lo que ganas es mantenimiento.
+
+171
+00:10:30.367 --> 00:10:33.917
+Cada tema tiene su fichero, los
+cambios se revisan por separado,
+
+172
+00:10:33.957 --> 00:10:36.487
+y quien busca la norma de
+estilo sabe dónde está.
+
+173
+00:10:36.992 --> 00:10:39.452
+¿Y en qué se diferencia de arroba import?
+
+174
+00:10:39.492 --> 00:10:41.912
+En que aquí no hay que apuntar a nada.
+
+175
+00:10:41.952 --> 00:10:45.912
+Con import, el claude punto eme
+de tiene que nombrar cada fichero.
+
+176
+00:10:45.952 --> 00:10:48.566
+Con rules, basta con dejar
+el fichero en la carpeta.
+
+177
+00:10:48.606 --> 00:10:52.852
+Y, como vamos a ver ahora, una regla
+puede llevar una condición para cargarse.
+
+178
+00:10:52.892 --> 00:10:53.792
+Un import no.
+
+179
+00:10:54.063 --> 00:10:56.523
+Esta carpeta también existe
+en el nivel de usuario.
+
+180
+00:10:56.563 --> 00:11:00.596
+Las reglas que pongas en la carpeta rules
+de tu punto claude personal se aplican a
+
+181
+00:11:00.635 --> 00:11:04.143
+todos tus proyectos, y se cargan
+antes que las del proyecto.
+
+182
+00:11:04.183 --> 00:11:06.703
+Y vale lo mismo que antes: son solo tuyas.
+
+183
+00:11:06.743 --> 00:11:10.167
+Una norma de equipo en esa carpeta
+tiene el mismo problema que tenía Ana.
+
+184
+00:11:15.438 --> 00:11:19.238
+Hasta aquí, todo lo que hemos partido
+se sigue cargando al arrancar,
+
+185
+00:11:19.278 --> 00:11:21.284
+salvo los ficheros de subcarpeta.
+
+186
+00:11:21.324 --> 00:11:24.898
+Y hay normas que solo importan
+con cierto tipo de fichero.
+
+187
+00:11:24.938 --> 00:11:28.498
+Las de los tests no hacen falta
+mientras Claude toca el carrito.
+
+188
+00:11:28.538 --> 00:11:31.083
+Las del envío sobran cuando
+está con los tickets.
+
+189
+00:11:31.123 --> 00:11:34.868
+Cargarlas siempre es gastar contexto
+en instrucciones que no vienen al caso.
+
+190
+00:11:36.018 --> 00:11:38.548
+Para eso están las reglas por ruta.
+
+191
+00:11:38.618 --> 00:11:42.228
+Es un fichero de rules como los
+anteriores, con una cabecera YAML al
+
+192
+00:11:42.268 --> 00:11:46.938
+principio. La cabecera tiene un campo,
+paths, con una lista de patrones.
+
+193
+00:11:46.978 --> 00:11:51.018
+Es una regla condicional: solo se aplica
+cuando Claude trabaja con ficheros que
+
+194
+00:11:51.058 --> 00:11:53.178
+coinciden con alguno de esos patrones.
+
+195
+00:11:53.702 --> 00:11:56.682
+Mira la forma exacta,
+porque es fácil equivocarse.
+
+196
+00:11:56.722 --> 00:11:58.902
+Tres guiones en la primera línea.
+
+197
+00:11:58.942 --> 00:12:03.743
+Debajo, paths y dos puntos.
+Debajo, cada patrón en su línea,
+
+198
+00:12:03.783 --> 00:12:06.142
+con un guion delante y entre comillas.
+
+199
+00:12:06.182 --> 00:12:08.222
+Y otros tres guiones para cerrar.
+
+200
+00:12:08.262 --> 00:12:10.942
+Después viene la regla,
+en markdown normal.
+
+201
+00:12:10.982 --> 00:12:14.782
+Paths es el único campo que
+Claude Code lee de esa cabecera.
+
+202
+00:12:15.974 --> 00:12:20.163
+Los patrones son de tipo glob: comodines
+para elegir ficheros por extensión,
+
+203
+00:12:20.203 --> 00:12:22.873
+por carpeta o por las dos cosas.
+
+204
+00:12:22.913 --> 00:12:27.340
+El nuestro dice: cualquier fichero que
+termine en punto test punto jota ese,
+
+205
+00:12:27.380 --> 00:12:29.253
+esté en la carpeta que esté.
+
+206
+00:12:29.293 --> 00:12:32.123
+Los dos asteriscos del principio son
+los que hacen que valga a cualquier
+
+207
+00:12:32.163 --> 00:12:33.063
+profundidad.
+
+208
+00:12:33.181 --> 00:12:35.061
+¿Desde dónde se cuenta el patrón?
+
+209
+00:12:35.101 --> 00:12:38.971
+En una regla de proyecto, desde la carpeta
+que contiene el punto claude donde está la
+
+210
+00:12:39.011 --> 00:12:42.106
+regla. En la tienda, la
+raíz del repositorio.
+
+211
+00:12:42.146 --> 00:12:46.701
+Por eso la segunda regla, la del envío,
+escribe la ruta de su carpeta tal cual:
+
+212
+00:12:46.741 --> 00:12:50.322
+todo fichero punto jota ese que
+cuelgue de la carpeta de envío.
+
+213
+00:12:51.184 --> 00:12:54.513
+¿Y cuándo se carga? Según la
+documentación, cuando Claude usa la
+
+214
+00:12:54.553 --> 00:12:58.655
+herramienta de leer, la de escribir o la
+de editar sobre un fichero que coincide.
+
+215
+00:12:58.695 --> 00:13:02.379
+También cuando lo mira desde la terminal
+con un comando que cuenta como lectura.
+
+216
+00:13:02.419 --> 00:13:05.633
+Mientras Claude no abra ningún fichero
+que coincida, la regla está fuera del
+
+217
+00:13:05.673 --> 00:13:06.573
+contexto.
+
+218
+00:13:07.076 --> 00:13:08.916
+Vamos a recorrerlo con la tienda.
+
+219
+00:13:08.956 --> 00:13:13.956
+Y ojo: esto es lo que se espera según
+la documentación, no una sesión grabada.
+
+220
+00:13:13.996 --> 00:13:18.586
+Ana arranca en la raíz. En el contexto
+están su fichero de usuario y sus reglas
+
+221
+00:13:18.626 --> 00:13:23.536
+personales, el fichero del proyecto con
+sus dos imports, su fichero local y la
+
+222
+00:13:23.576 --> 00:13:25.756
+regla de estilo, que no tiene paths.
+
+223
+00:13:25.796 --> 00:13:28.366
+Las reglas de tests y
+de envío, todavía no.
+
+224
+00:13:29.432 --> 00:13:33.238
+Pide un cambio en el carrito, y
+Claude abre el test del carrito.
+
+225
+00:13:33.278 --> 00:13:36.371
+Ese fichero termina en
+punto test punto jota ese:
+
+226
+00:13:36.411 --> 00:13:40.828
+entra la regla de tests. Después
+abre el código del envío:
+
+227
+00:13:40.868 --> 00:13:45.734
+entra la regla de envío. Y si abre
+el test del envío, coinciden las dos,
+
+228
+00:13:45.774 --> 00:13:49.028
+y las dos se aplican. Las
+reglas, igual que los ficheros,
+
+229
+00:13:49.068 --> 00:13:49.968
+se suman.
+
+230
+00:13:50.492 --> 00:13:54.428
+La ventaja es doble. Menos ruido: Claude
+no tiene delante las normas del envío
+
+231
+00:13:54.468 --> 00:13:58.148
+mientras arregla un ticket.
+Y menos contexto gastado:
+
+232
+00:13:58.188 --> 00:14:00.356
+lo que no se carga no ocupa tokens.
+
+233
+00:14:00.396 --> 00:14:03.444
+Esa es la diferencia con el
+import y con las reglas sin paths,
+
+234
+00:14:03.484 --> 00:14:05.478
+que ordenan pero cargan siempre.
+
+235
+00:14:06.623 --> 00:14:09.152
+Crear una regla por ruta son cuatro pasos.
+
+236
+00:14:09.192 --> 00:14:12.134
+Uno: decide qué ficheros
+necesitan la norma.
+
+237
+00:14:12.174 --> 00:14:14.939
+Dos: escribe el patrón que los describe.
+
+238
+00:14:14.979 --> 00:14:19.111
+Tres: crea el fichero en rules, con
+la cabecera arriba y la norma debajo.
+
+239
+00:14:19.151 --> 00:14:23.514
+Y cuatro: pruébala, pidiendo a Claude
+que lea un fichero que coincida.
+
+240
+00:14:23.740 --> 00:14:27.574
+Para dejar registrado qué reglas se cargan
+y cuándo, la documentación propone un
+
+241
+00:14:27.614 --> 00:14:29.394
+hook, Instructions Loaded.
+
+242
+00:14:29.992 --> 00:14:32.012
+Dos cosas más sobre los patrones.
+
+243
+00:14:32.052 --> 00:14:37.352
+Una regla puede llevar varios, uno por
+línea, y admite llaves para juntar varias
+
+244
+00:14:37.392 --> 00:14:39.441
+extensiones en un solo patrón.
+
+245
+00:14:39.481 --> 00:14:43.530
+Y un aviso: si la cabecera está mal
+escrita y el YAML no se puede leer,
+
+246
+00:14:43.570 --> 00:14:47.819
+Claude Code la ignora y carga la
+regla como si no tuviera paths.
+
+247
+00:14:47.859 --> 00:14:51.622
+O sea, siempre. Parece que funciona,
+pero has perdido la condición.
+
+248
+00:14:57.102 --> 00:15:01.258
+Ahora tenemos dos formas de dar
+instrucciones para una parte del código:
+
+249
+00:15:01.298 --> 00:15:06.098
+un claude punto eme de dentro de la
+carpeta, o una regla por ruta en rules.
+
+250
+00:15:06.138 --> 00:15:08.197
+Las dos pueden cargarse bajo demanda.
+
+251
+00:15:08.237 --> 00:15:09.137
+¿Cuál se usa cuándo?
+
+252
+00:15:10.399 --> 00:15:14.357
+Se diferencian en dónde vive
+el fichero y en qué lo dispara.
+
+253
+00:15:14.507 --> 00:15:18.471
+El claude punto eme de vive dentro
+de la carpeta, al lado de su código,
+
+254
+00:15:18.511 --> 00:15:21.507
+y entra cuando Claude toca
+cualquier fichero de esa carpeta.
+
+255
+00:15:21.547 --> 00:15:25.587
+La regla vive en el punto claude
+de la raíz, con todas las demás,
+
+256
+00:15:25.627 --> 00:15:29.067
+y entra cuando Claude toca un
+fichero que coincide con su patrón,
+
+257
+00:15:29.107 --> 00:15:30.317
+esté donde esté.
+
+258
+00:15:30.865 --> 00:15:33.245
+Los tests de la tienda son el caso claro.
+
+259
+00:15:33.285 --> 00:15:37.765
+Cada módulo tiene su test al lado: hay
+cuatro ficheros de test en cuatro carpetas
+
+260
+00:15:37.805 --> 00:15:42.265
+distintas. Pero la norma de tests
+no es de ninguna de esas carpetas:
+
+261
+00:15:42.305 --> 00:15:46.035
+es de un tipo de fichero. Y un claude
+punto eme de de carpeta entra con
+
+262
+00:15:46.075 --> 00:15:49.255
+cualquier fichero de su
+carpeta, sea un test o no.
+
+263
+00:15:49.295 --> 00:15:52.595
+Así que, la pongas donde la pongas,
+o la repites en varias carpetas,
+
+264
+00:15:52.635 --> 00:15:55.505
+o la cargas cuando Claude
+toca código que no es un test.
+
+265
+00:15:56.080 --> 00:15:59.800
+Con una regla por ruta es un
+solo fichero y un solo patrón.
+
+266
+00:15:59.840 --> 00:16:03.480
+Vale para los cuatro tests de hoy y
+para el del módulo que se cree mañana,
+
+267
+00:16:03.520 --> 00:16:08.082
+sin tocar nada. Cuando una convención
+va por tipo de fichero y cruza carpetas,
+
+268
+00:16:08.122 --> 00:16:10.300
+la herramienta es la regla por ruta.
+
+269
+00:16:10.340 --> 00:16:13.117
+Un fichero por carpeta
+sigue la forma del árbol.
+
+270
+00:16:13.157 --> 00:16:15.660
+Una regla sigue la forma de la convención.
+
+271
+00:16:16.091 --> 00:16:18.631
+¿Y cuándo gana el fichero por carpeta?
+
+272
+00:16:18.671 --> 00:16:23.341
+Cuando las normas son de esa carpeta y de
+nadie más, y las mantiene quien es dueño
+
+273
+00:16:23.381 --> 00:16:25.981
+de ese código. Las devoluciones
+de la tienda son eso:
+
+274
+00:16:26.021 --> 00:16:29.871
+sus normas están al lado de su código, se
+versionan con él y las cambia quien cambia
+
+275
+00:16:29.911 --> 00:16:30.811
+el módulo.
+
+276
+00:16:31.911 --> 00:16:35.076
+El envío queda en medio, y por
+eso lo hemos hecho con una regla:
+
+277
+00:16:35.116 --> 00:16:38.625
+para enseñar que un patrón también
+puede apuntar a una sola carpeta.
+
+278
+00:16:38.665 --> 00:16:42.980
+Ahí valen las dos formas. Lo que decide es
+si prefieres tener todas las convenciones
+
+279
+00:16:43.020 --> 00:16:45.710
+juntas en rules, o cada
+una junto a su código.
+
+280
+00:16:45.750 --> 00:16:48.640
+Lo que no conviene es tener la
+misma norma en los dos sitios.
+
+281
+00:16:49.123 --> 00:16:53.003
+Queda una cosa que afecta a las dos, y que
+corrige la idea de que estas instrucciones
+
+282
+00:16:53.043 --> 00:16:57.053
+están siempre presentes. En una
+sesión larga, Claude Code compacta:
+
+283
+00:16:57.093 --> 00:16:59.812
+resume la conversación para
+que quepa en el contexto.
+
+284
+00:16:59.852 --> 00:17:03.013
+A noviembre de dos mil veintiséis,
+la documentación dice que después de
+
+285
+00:17:03.053 --> 00:17:07.203
+compactar se vuelven a cargar desde disco
+el claude punto eme de de la raíz del
+
+286
+00:17:07.243 --> 00:17:09.533
+proyecto y las reglas sin paths.
+
+287
+00:17:10.324 --> 00:17:14.051
+Las reglas con paths y los claude
+punto eme de de subcarpeta,
+
+288
+00:17:14.091 --> 00:17:17.601
+no. Se resumen con todo lo demás,
+y vuelven a entrar bajo demanda,
+
+289
+00:17:17.641 --> 00:17:20.891
+la próxima vez que Claude abra
+un fichero que las dispare.
+
+290
+00:17:20.931 --> 00:17:24.099
+Si después de compactar parece que
+Claude ha olvidado la norma de los tests,
+
+291
+00:17:24.139 --> 00:17:26.961
+puede ser justo eso: todavía
+no ha vuelto a abrir un test.
+
+292
+00:17:27.421 --> 00:17:29.981
+La consecuencia para
+el diseño es sencilla.
+
+293
+00:17:30.021 --> 00:17:33.261
+Lo que tiene que estar siempre,
+también después de compactar,
+
+294
+00:17:33.301 --> 00:17:37.541
+va en el claude punto eme de de
+la raíz o en una regla sin paths.
+
+295
+00:17:37.581 --> 00:17:41.954
+Lo que solo importa con ciertos ficheros
+va con paths, sabiendo que entra y sale.
+
+296
+00:17:41.994 --> 00:17:45.461
+Y lo que dijiste solo en la
+conversación no está en ningún fichero:
+
+297
+00:17:45.501 --> 00:17:46.861
+si importa, escríbelo.
+
+298
+00:17:47.703 --> 00:17:49.973
+Y un límite que vale para todo el vídeo.
+
+299
+00:17:50.013 --> 00:17:53.194
+Estos ficheros son contexto, no
+configuración que se imponga.
+
+300
+00:17:53.234 --> 00:17:58.023
+Claude los lee e intenta seguirlos, y lo
+hace mejor cuanto más concreta y más corta
+
+301
+00:17:58.063 --> 00:18:02.443
+es la instrucción. Si algo tiene que
+cumplirse siempre, pase lo que pase,
+
+302
+00:18:02.483 --> 00:18:05.083
+eso es trabajo de un hook, no
+de un fichero de instrucciones.
+
+303
+00:18:10.515 --> 00:18:14.115
+Cuatro ideas para llevarte. Las
+instrucciones viven en niveles,
+
+304
+00:18:14.155 --> 00:18:17.235
+y lo del nivel de usuario
+no viaja con el repositorio.
+
+305
+00:18:17.275 --> 00:18:20.631
+Los ficheros se suman:
+ninguno sustituye a otro.
+
+306
+00:18:20.671 --> 00:18:24.515
+Arroba import y las reglas sin
+paths ordenan, pero cargan siempre.
+
+307
+00:18:24.555 --> 00:18:28.379
+Y una regla con paths carga solo cuando
+Claude abre un fichero que coincide,
+
+308
+00:18:28.419 --> 00:18:32.912
+igual que un claude punto eme de de
+subcarpeta carga solo al tocar su carpeta.
+
+309
+00:18:33.312 --> 00:18:35.532
+Tres preguntas para
+comprobar que lo tienes.
+
+310
+00:18:35.572 --> 00:18:39.802
+Una: una compañera nueva dice que Claude
+no respeta una norma que a ti siempre te
+
+311
+00:18:39.842 --> 00:18:42.112
+ha respetado; ¿qué miras primero?
+
+312
+00:18:42.152 --> 00:18:45.323
+Dos: tienes una convención
+para las plantillas de correo,
+
+313
+00:18:45.363 --> 00:18:47.522
+que están repartidas por cuatro módulos;
+
+314
+00:18:47.562 --> 00:18:49.922
+¿fichero por carpeta o regla
+
+315
+00:18:50.407 --> 00:18:54.512
+por ruta? Tres: partes tu claude punto eme
+de en cinco ficheros con arroba import;
+
+316
+00:18:54.576 --> 00:18:56.240
+¿cuánto contexto has ahorrado?
+
+317
+00:18:56.640 --> 00:19:01.270
+La práctica. Coge un repositorio tuyo
+con un claude punto eme de largo.
+
+318
+00:19:01.310 --> 00:19:03.795
+Saca un tema a un fichero dentro de rules.
+
+319
+00:19:03.835 --> 00:19:08.260
+Ponle una cabecera con paths, para que
+cargue solo con los ficheros que le tocan.
+
+320
+00:19:08.448 --> 00:19:12.609
+Abre una sesión, mira con el
+comando context qué hay al arrancar,
+
+321
+00:19:12.649 --> 00:19:16.380
+y pide a Claude que lea un fichero que
+coincida con el patrón y otro que no.
+
+322
+00:19:17.402 --> 00:19:20.712
+En el siguiente vídeo seguimos con
+la configuración de Claude Code:
+
+323
+00:19:20.752 --> 00:19:24.802
+comandos y skills, las piezas que no están
+siempre en el contexto y entran cuando las
+
+324
+00:19:24.842 --> 00:19:25.742
+llamas.

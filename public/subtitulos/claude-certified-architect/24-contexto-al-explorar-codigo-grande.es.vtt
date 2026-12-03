@@ -1,0 +1,1563 @@
+WEBVTT
+Kind: captions
+Language: es
+
+1
+00:00:10.200 --> 00:00:14.280
+Código Sin Siesta. Preparando
+Claude Certified Architect,
+
+2
+00:00:14.320 --> 00:00:19.329
+Foundations. Vídeo veinticuatro:
+contexto al explorar código grande.
+
+3
+00:00:24.579 --> 00:00:27.010
+La tienda del curso ya
+no son tres ficheros.
+
+4
+00:00:27.050 --> 00:00:30.375
+El carrito, el envío y el ticket
+del vídeo cinco han crecido:
+
+5
+00:00:30.415 --> 00:00:34.739
+ahora hay cupones, impuestos, almacén,
+transportistas, devoluciones y
+
+6
+00:00:34.779 --> 00:00:39.169
+notificaciones. En nuestra versión de
+juguete, cuarenta y dos módulos repartidos
+
+7
+00:00:39.209 --> 00:00:42.076
+en catorce paquetes. Y llega
+una queja de un cliente:
+
+8
+00:00:42.116 --> 00:00:44.829
+el ticket no cuadra con lo
+que le enseñaba el carrito.
+
+9
+00:00:45.574 --> 00:00:50.679
+El caso, con un pedido. Tres tazas y una
+tetera, un cupón de cinco euros y envío a
+
+10
+00:00:50.719 --> 00:00:54.499
+la península. El carrito enseña cincuenta
+y cinco euros con cuarenta y uno,
+
+11
+00:00:54.539 --> 00:00:59.372
+con el envío gratis. El ticket que le
+llega al cliente dice sesenta y dos con
+
+12
+00:00:59.412 --> 00:01:02.199
+veintinueve. Cobra cinco euros
+con ochenta y cuatro de envío,
+
+13
+00:01:02.239 --> 00:01:05.948
+y los productos le salen un
+euro con cuatro más caros.
+
+14
+00:01:05.988 --> 00:01:08.049
+Seis euros con ochenta
+y ocho de diferencia.
+
+15
+00:01:08.555 --> 00:01:11.685
+Para encontrar la causa, un
+agente tiene que leer mucho.
+
+16
+00:01:11.725 --> 00:01:16.775
+Buscar dónde se calculan importes, abrir
+cada módulo, seguir quién llama a quién.
+
+17
+00:01:16.815 --> 00:01:21.145
+Cada búsqueda y cada lectura entran
+en su conversación, y se quedan ahí,
+
+18
+00:01:21.185 --> 00:01:25.285
+viajando en cada petición. Una hora
+después, el hallazgo importante está
+
+19
+00:01:25.325 --> 00:01:29.165
+enterrado a media altura, debajo de
+capas y capas de salida de búsqueda.
+
+20
+00:01:29.875 --> 00:01:32.895
+La guía de la certificación
+describe lo que pasa entonces.
+
+21
+00:01:32.935 --> 00:01:36.825
+En sesiones largas, el modelo empieza
+a dar respuestas poco coherentes,
+
+22
+00:01:36.865 --> 00:01:40.895
+y a hablar de los patrones típicos en
+lugar de las clases y funciones concretas
+
+23
+00:01:40.935 --> 00:01:44.351
+que encontró antes. Te lo enseñamos
+con un ejemplo escrito por nosotros,
+
+24
+00:01:44.391 --> 00:01:46.475
+no con una respuesta
+que hayamos observado.
+
+25
+00:01:46.936 --> 00:01:51.336
+Tras una sesión larga, preguntas
+dónde se redondea el total del ticket.
+
+26
+00:01:51.376 --> 00:01:54.566
+La respuesta degradada dice que
+normalmente el redondeo se hace en el
+
+27
+00:01:54.606 --> 00:01:57.613
+modelo, y que conviene
+revisar la capa de dominio.
+
+28
+00:01:57.653 --> 00:02:00.096
+Suena razonable y no sirve de nada.
+
+29
+00:02:00.136 --> 00:02:04.356
+Una hora antes, el agente había encontrado
+la función que redondea cada línea del
+
+30
+00:02:04.490 --> 00:02:05.390
+ticket, con su fichero.
+
+31
+00:02:06.186 --> 00:02:10.205
+¿Qué dice la documentación? Que la
+calidad baja cuando la conversación crece,
+
+32
+00:02:10.245 --> 00:02:14.056
+sí lo dice: la página de compactación de
+la API lo da como motivo para mantener
+
+33
+00:02:14.096 --> 00:02:19.027
+pequeño el contexto activo. Y en el
+vídeo veintiuno vimos el context rot.
+
+34
+00:02:19.067 --> 00:02:21.716
+El síntoma concreto de la guía,
+el de los patrones típicos,
+
+35
+00:02:21.756 --> 00:02:24.496
+no lo hemos encontrado escrito
+en las páginas que hemos leído.
+
+36
+00:02:24.872 --> 00:02:28.632
+Hoy vamos a montar cinco
+defensas, las que pide la guía.
+
+37
+00:02:28.672 --> 00:02:30.912
+Un fichero de notas con los hallazgos.
+
+38
+00:02:30.952 --> 00:02:34.182
+Subagentes que exploran
+con preguntas concretas.
+
+39
+00:02:34.222 --> 00:02:36.232
+Un resumen entre fase y fase.
+
+40
+00:02:36.272 --> 00:02:39.297
+Un estado en disco para
+recuperarse de una caída.
+
+41
+00:02:39.337 --> 00:02:43.707
+Y el comando compact, cuando la salida
+de búsqueda llena la conversación.
+
+42
+00:02:43.747 --> 00:02:47.662
+Al final, lo que ha cambiado, porque
+a noviembre de dos mil veintiséis la
+
+43
+00:02:47.702 --> 00:02:50.812
+documentación de Claude Code cuenta
+este problema de otra manera.
+
+44
+00:02:56.323 --> 00:02:58.643
+La primera defensa es la más sencilla.
+
+45
+00:02:58.683 --> 00:03:01.803
+Lo que el agente encuentra no se
+queda solo en la conversación:
+
+46
+00:03:01.843 --> 00:03:06.363
+se apunta en un fichero, hallazgos
+punto eme de, en la carpeta notas.
+
+47
+00:03:06.403 --> 00:03:10.493
+Una línea por hallazgo, con el
+fichero, la función y qué hace.
+
+48
+00:03:10.763 --> 00:03:13.283
+La conversación puede
+resumirse o perderse.
+
+49
+00:03:13.323 --> 00:03:14.751
+El fichero sigue en el disco.
+
+50
+00:03:15.151 --> 00:03:18.179
+Para eso sirven los ficheros
+de notas, según la guía:
+
+51
+00:03:18.219 --> 00:03:22.391
+para conservar los hallazgos clave
+cuando se cruza un límite de contexto.
+
+52
+00:03:22.431 --> 00:03:25.834
+Si la conversación se compacta,
+o si empiezas una sesión nueva,
+
+53
+00:03:25.874 --> 00:03:28.871
+lo encontrado no depende de
+lo que recuerde un resumen.
+
+54
+00:03:28.911 --> 00:03:31.551
+Es la idea del bloque de
+hechos del vídeo veintiuno:
+
+55
+00:03:31.591 --> 00:03:34.151
+lo que no se puede perder
+vive fuera del historial.
+
+56
+00:03:34.616 --> 00:03:37.576
+Apuntar no basta. Hay que consultar.
+
+57
+00:03:37.616 --> 00:03:41.776
+La regla tiene dos mitades. Después
+de cada hallazgo, el agente lo apunta.
+
+58
+00:03:41.816 --> 00:03:45.736
+Y antes de contestar cualquier pregunta
+sobre la tienda, lee las notas.
+
+59
+00:03:45.776 --> 00:03:49.289
+Así, la pregunta del redondeo no se
+contesta con lo que suele hacerse,
+
+60
+00:03:49.329 --> 00:03:53.320
+sino con la línea que dice qué función
+redondea y en qué fichero está.
+
+61
+00:03:54.074 --> 00:03:58.486
+En Claude Code, esa regla va en el claude
+punto eme de de la raíz del proyecto.
+
+62
+00:03:58.526 --> 00:04:02.320
+Es una línea: antes de contestar
+sobre la tienda, lee las notas,
+
+63
+00:04:02.360 --> 00:04:06.451
+y apunta ahí cada hallazgo. Fíjate
+en que no describe la arquitectura.
+
+64
+00:04:06.491 --> 00:04:10.048
+A noviembre de dos mil veintiséis, la guía
+de buenas prácticas dice que eso ya sobra,
+
+65
+00:04:10.088 --> 00:04:12.670
+porque Claude lee el
+repositorio por su cuenta.
+
+66
+00:04:12.710 --> 00:04:15.700
+Las notas son de esta exploración,
+no documentación del código.
+
+67
+00:04:16.183 --> 00:04:21.219
+En el Agent SDK, la misma regla va en
+el prompt de sistema del coordinador.
+
+68
+00:04:21.259 --> 00:04:24.703
+Y el permiso para escribir,
+solo en la carpeta de notas.
+
+69
+00:04:24.743 --> 00:04:29.063
+En la demo, el coordinador tiene permitido
+editar dentro de esa carpeta y en ningún
+
+70
+00:04:29.103 --> 00:04:32.875
+otro sitio. Con el modo de permisos
+que elegimos, cualquier otra edición se
+
+71
+00:04:32.915 --> 00:04:34.353
+deniega sin preguntar.
+
+72
+00:04:35.263 --> 00:04:39.623
+Aquí hay una confusión muy fácil, porque
+la palabra memoria aparece en tres sitios
+
+73
+00:04:39.663 --> 00:04:43.399
+distintos de la documentación, y
+ninguno de los tres es este fichero.
+
+74
+00:04:43.439 --> 00:04:46.943
+Conviene separarlos bien. Te los contamos
+como están a noviembre de dos mil
+
+75
+00:04:46.983 --> 00:04:47.883
+veintiséis.
+
+76
+00:04:48.114 --> 00:04:51.594
+La primera es la memoria
+automática de Claude Code.
+
+77
+00:04:51.634 --> 00:04:55.614
+Son notas que Claude escribe para sí
+mismo, en una carpeta por proyecto dentro
+
+78
+00:04:55.654 --> 00:04:59.403
+de tu directorio personal, y que
+se cargan al empezar cada sesión.
+
+79
+00:04:59.443 --> 00:05:03.584
+Pero no guarda lo que se puede sacar del
+código, como la arquitectura o las rutas
+
+80
+00:05:03.624 --> 00:05:06.504
+de los ficheros. Y no se
+carga en los subagentes.
+
+81
+00:05:06.544 --> 00:05:09.474
+Justo lo que encuentra una
+exploración se queda fuera.
+
+82
+00:05:09.874 --> 00:05:12.594
+La segunda es la herramienta
+de memoria de la API.
+
+83
+00:05:12.634 --> 00:05:16.429
+Es estable y funciona en el
+cliente: el modelo pide crear,
+
+84
+00:05:16.469 --> 00:05:19.945
+leer o editar ficheros bajo
+una carpeta llamada memories,
+
+85
+00:05:19.985 --> 00:05:23.561
+y tu aplicación ejecuta cada
+operación donde decida guardarla.
+
+86
+00:05:23.601 --> 00:05:27.224
+Cuando la activas, la API añade al prompt
+de sistema una instrucción que le pide
+
+87
+00:05:27.264 --> 00:05:30.417
+asumir que su contexto se puede
+reiniciar en cualquier momento.
+
+88
+00:05:30.798 --> 00:05:33.964
+La tercera es el campo
+memory de un subagente.
+
+89
+00:05:34.004 --> 00:05:37.308
+Le da un directorio propio que
+dura de una conversación a otra,
+
+90
+00:05:37.348 --> 00:05:41.038
+con tres alcances:
+usuario, proyecto o local.
+
+91
+00:05:41.078 --> 00:05:44.238
+Forma parte de la memoria automática,
+y al activarlo el subagente recibe las
+
+92
+00:05:44.278 --> 00:05:48.718
+herramientas de leer, escribir y
+editar para gestionar ese directorio.
+
+93
+00:05:48.758 --> 00:05:50.326
+Por eso nuestros
+exploradores no lo llevan:
+
+94
+00:05:50.366 --> 00:05:51.458
+son de solo lectura.
+
+95
+00:05:52.228 --> 00:05:54.964
+Y el fichero de notas es una cuarta cosa:
+
+96
+00:05:55.004 --> 00:05:58.648
+un fichero normal del proyecto, que el
+agente lee y escribe con sus herramientas
+
+97
+00:05:58.688 --> 00:06:01.898
+de siempre, porque una línea
+de instrucciones se lo pide.
+
+98
+00:06:01.948 --> 00:06:03.788
+No depende de ninguna función especial.
+
+99
+00:06:03.828 --> 00:06:08.681
+Por eso funciona igual en Claude Code, en
+el Agent SDK o en un bucle escrito por ti.
+
+100
+00:06:13.970 --> 00:06:18.350
+Segunda defensa: que la lectura larga
+no ocurra en la conversación principal.
+
+101
+00:06:18.390 --> 00:06:21.027
+La exploración se
+reparte entre subagentes.
+
+102
+00:06:21.067 --> 00:06:24.340
+Cada uno trabaja en su propia
+conversación, lee lo que necesite,
+
+103
+00:06:24.380 --> 00:06:27.710
+y al agente principal solo
+le vuelve su mensaje final.
+
+104
+00:06:27.750 --> 00:06:31.540
+Lo vimos en el vídeo dos: el coordinador
+mantiene la visión de conjunto,
+
+105
+00:06:31.580 --> 00:06:34.240
+y los subagentes cargan con el detalle.
+
+106
+00:06:35.050 --> 00:06:38.250
+La exploración va por fases,
+y la primera es un mapa:
+
+107
+00:06:38.290 --> 00:06:41.840
+qué módulos de la tienda tocan
+importes, y en qué funciones.
+
+108
+00:06:41.880 --> 00:06:43.879
+Hemos medido lo que
+cuesta hacerlo a lo bruto.
+
+109
+00:06:43.919 --> 00:06:47.770
+Una búsqueda amplia de palabras de importe
+toca veintitrés de los cuarenta y dos
+
+110
+00:06:47.810 --> 00:06:50.712
+módulos, y devuelve ciento
+sesenta y ocho líneas:
+
+111
+00:06:50.752 --> 00:06:53.871
+once mil setecientos
+diecisiete caracteres.
+
+112
+00:06:53.911 --> 00:06:57.530
+Leer después esos módulos enteros son
+trece mil trescientos cincuenta y tres
+
+113
+00:06:57.570 --> 00:06:58.470
+más.
+
+114
+00:06:58.577 --> 00:07:01.538
+Lo que el mapa tiene que
+devolver cabe en nueve líneas:
+
+115
+00:07:01.578 --> 00:07:04.937
+fichero, función y qué
+hace con el importe.
+
+116
+00:07:04.977 --> 00:07:08.737
+El resumen que hemos escrito nosotros como
+ejemplo ocupa seiscientos sesenta y cuatro
+
+117
+00:07:08.777 --> 00:07:13.307
+caracteres. Frente a los veinticinco
+mil setenta de búsqueda y lectura,
+
+118
+00:07:13.347 --> 00:07:15.217
+casi treinta y ocho veces menos.
+
+119
+00:07:15.257 --> 00:07:18.329
+Esa diferencia es la que se queda
+en el contexto del explorador,
+
+120
+00:07:18.369 --> 00:07:19.717
+y no en el del coordinador.
+
+121
+00:07:20.241 --> 00:07:24.961
+Después viene la segunda fase:
+preguntas concretas, una por explorador.
+
+122
+00:07:25.001 --> 00:07:29.105
+Dónde se redondean los importes a
+céntimos, y si es igual en el carrito que
+
+123
+00:07:29.145 --> 00:07:33.841
+en el ticket. Quién llama al cálculo
+del envío, y con qué importe como base.
+
+124
+00:07:33.881 --> 00:07:36.641
+Y en qué orden se aplican
+el cupón y el iva.
+
+125
+00:07:36.681 --> 00:07:38.681
+No le pides a nadie
+que entienda la tienda.
+
+126
+00:07:38.721 --> 00:07:40.697
+Le pides que conteste una pregunta.
+
+127
+00:07:41.047 --> 00:07:44.247
+Lo concreto de la pregunta es
+lo que da valor al informe.
+
+128
+00:07:44.287 --> 00:07:48.407
+Si le dices a un explorador revisa los
+importes, es fácil que te devuelva un
+
+129
+00:07:48.447 --> 00:07:50.426
+repaso general de decimales.
+
+130
+00:07:50.466 --> 00:07:54.977
+Si le preguntas quién llama al cálculo del
+envío, la respuesta que buscamos son dos
+
+131
+00:07:55.017 --> 00:07:58.877
+líneas: el carrito lo llama con
+la base sin cupón, y el ticket,
+
+132
+00:07:58.917 --> 00:08:03.179
+con la base menos el cupón. Por eso
+el encargo también fija el formato:
+
+133
+00:08:03.219 --> 00:08:07.297
+diez líneas como mucho, con fichero y
+función, y que diga lo que no encuentre.
+
+134
+00:08:08.687 --> 00:08:12.677
+En el Agent SDK, cada explorador
+es un agent definition nuestro,
+
+135
+00:08:12.717 --> 00:08:17.017
+con tres herramientas: leer ficheros,
+buscar dentro de ellos y buscarlos por
+
+136
+00:08:17.057 --> 00:08:19.196
+nombre. Sin escribir ni editar.
+
+137
+00:08:19.236 --> 00:08:23.707
+No usamos el Explore de Claude Code: la
+página de subagentes del SDK solo nombra
+
+138
+00:08:23.747 --> 00:08:28.377
+como integrado al de propósito general, y
+que Explore esté disponible en una sesión
+
+139
+00:08:28.417 --> 00:08:30.487
+del SDK no lo hemos podido comprobar.
+
+140
+00:08:30.964 --> 00:08:34.909
+El coordinador lanza a la vez los
+tres exploradores de la segunda fase,
+
+141
+00:08:34.949 --> 00:08:40.135
+y sigue siendo quien coordina: recibe
+los informes, apunta cada hallazgo en las
+
+142
+00:08:40.175 --> 00:08:44.044
+notas y sabe qué falta. En el
+vídeo tres vimos que, por defecto,
+
+143
+00:08:44.084 --> 00:08:48.369
+un subagente lanzado desde el agente
+principal va en segundo plano.
+
+144
+00:08:48.409 --> 00:08:52.294
+Aquí el programa le pide que espere los
+informes, porque los necesita para la fase
+
+145
+00:08:52.334 --> 00:08:53.234
+siguiente.
+
+146
+00:08:53.617 --> 00:08:57.770
+En Claude Code tienes además Explore, el
+subagente de solo lectura que vimos en el
+
+147
+00:08:57.810 --> 00:09:00.243
+vídeo trece, con sus niveles de detalle.
+
+148
+00:09:00.283 --> 00:09:04.053
+El mapa se lo puedes pedir a él,
+con un formato de vuelta corto.
+
+149
+00:09:04.093 --> 00:09:07.349
+Recuerda que Explore arranca sin
+tus ficheros claude punto eme de.
+
+150
+00:09:07.389 --> 00:09:10.310
+La regla de las notas la cumple
+la conversación principal,
+
+151
+00:09:10.350 --> 00:09:12.530
+que es la que apunta y la que consulta.
+
+152
+00:09:12.992 --> 00:09:15.092
+Un aviso de la documentación.
+
+153
+00:09:15.132 --> 00:09:18.176
+Los informes de los subagentes
+vuelven a tu conversación.
+
+154
+00:09:18.216 --> 00:09:22.372
+Si lanzas muchos y cada uno devuelve
+un informe largo, vuelves a llenar el
+
+155
+00:09:22.412 --> 00:09:24.723
+contexto que querías mantener limpio.
+
+156
+00:09:24.763 --> 00:09:28.432
+Y cada subagente gasta sus
+propios tokens mientras trabaja.
+
+157
+00:09:28.472 --> 00:09:31.312
+Por eso la recomendación es
+pedir resúmenes cortos de vuelta.
+
+158
+00:09:36.641 --> 00:09:41.246
+Tercera defensa. Un explorador no
+ve la conversación del coordinador.
+
+159
+00:09:41.286 --> 00:09:46.061
+Arranca con un contexto nuevo, y lo único
+que le pasas es el texto de su encargo.
+
+160
+00:09:46.101 --> 00:09:47.471
+Lo vimos en el
+
+161
+00:09:47.924 --> 00:09:50.512
+vídeo tres. Así que lo que se
+descubrió en la fase del mapa,
+
+162
+00:09:50.552 --> 00:09:54.139
+si no va en el encargo, el explorador
+de la segunda fase no lo sabe,
+
+163
+00:09:54.179 --> 00:09:55.161
+y lo vuelve a buscar.
+
+164
+00:09:56.416 --> 00:09:59.276
+Por eso, entre fase y fase, se resume.
+
+165
+00:09:59.316 --> 00:10:03.013
+Los hallazgos de la fase del mapa
+se condensan en un resumen corto,
+
+166
+00:10:03.053 --> 00:10:07.296
+y ese resumen pasa a ser el principio
+del encargo de cada explorador de la fase
+
+167
+00:10:07.336 --> 00:10:11.756
+siguiente. El explorador del envío
+no empieza buscando dónde se calcula:
+
+168
+00:10:11.796 --> 00:10:15.456
+ya sabe qué función lo hace y en qué
+fichero está, y va directo a quién la
+
+169
+00:10:15.496 --> 00:10:16.396
+llama.
+
+170
+00:10:16.619 --> 00:10:20.509
+En la demo, el resumen de una fase lo
+monta el programa con los informes cortos
+
+171
+00:10:20.549 --> 00:10:24.101
+de sus exploradores, que ya
+vienen con el formato que pedimos.
+
+172
+00:10:24.141 --> 00:10:27.447
+Y la función que escribe cada
+encargo pone, por este orden:
+
+173
+00:10:27.487 --> 00:10:32.549
+qué investigamos, lo que ya sabemos, la
+pregunta de ese explorador y qué tiene que
+
+174
+00:10:32.589 --> 00:10:33.489
+devolver.
+
+175
+00:10:34.099 --> 00:10:36.959
+La documentación de Claude Code
+tiene este patrón con nombre:
+
+176
+00:10:36.999 --> 00:10:41.539
+encadenar subagentes. Cada uno termina
+su parte y devuelve el resultado,
+
+177
+00:10:41.579 --> 00:10:44.499
+y Claude le pasa el contexto
+que importa al siguiente.
+
+178
+00:10:44.539 --> 00:10:47.529
+Lo que añade la guía de la
+certificación es el momento:
+
+179
+00:10:47.569 --> 00:10:51.819
+resumir antes de lanzar la fase siguiente,
+en lugar de pasar las salidas enteras de
+
+180
+00:10:51.859 --> 00:10:52.829
+una fase a otra.
+
+181
+00:10:53.641 --> 00:10:56.541
+Y una precaución, la del vídeo veintiuno.
+
+182
+00:10:56.581 --> 00:10:59.998
+Un resumen conserva el hilo,
+y puede perder los datos.
+
+183
+00:11:00.038 --> 00:11:04.431
+Aquí los protegemos con el formato: cada
+línea lleva un fichero y una función,
+
+184
+00:11:04.471 --> 00:11:07.211
+que son justo lo que no
+se puede dejar en vago.
+
+185
+00:11:07.361 --> 00:11:11.481
+Un resumen de fase que diga que el envío
+se calcula en varios sitios no le sirve a
+
+186
+00:11:11.521 --> 00:11:12.651
+ningún explorador.
+
+187
+00:11:18.061 --> 00:11:22.071
+Cuarta defensa. Una exploración
+larga puede caerse a mitad:
+
+188
+00:11:22.111 --> 00:11:26.041
+se corta la conexión, alguien cierra
+el portátil, el proceso muere.
+
+189
+00:11:26.081 --> 00:11:29.391
+Si todo lo encontrado vivía en
+la conversación del coordinador,
+
+190
+00:11:29.431 --> 00:11:33.071
+vuelves a empezar. La guía
+pide diseñar la recuperación:
+
+191
+00:11:33.111 --> 00:11:36.941
+que cada agente deje su estado en un sitio
+conocido, y que el coordinador lo cargue
+
+192
+00:11:36.981 --> 00:11:38.001
+al volver.
+
+193
+00:11:39.257 --> 00:11:43.277
+En la demo, cada explorador tiene su
+fichero JSON en la carpeta estado,
+
+194
+00:11:43.317 --> 00:11:47.877
+con su nombre. Y hay un detalle:
+los exploradores no pueden escribir,
+
+195
+00:11:47.917 --> 00:11:51.711
+son de solo lectura. Quien
+escribe el estado es el programa.
+
+196
+00:11:51.751 --> 00:11:54.397
+Cuando vuelve el resultado de
+un subagente que ha terminado,
+
+197
+00:11:54.437 --> 00:11:57.140
+el programa saca su informe y lo guarda:
+
+198
+00:11:57.180 --> 00:12:01.226
+quién era, su fase, su
+pregunta, la fecha y el informe.
+
+199
+00:12:01.577 --> 00:12:05.347
+Además del fichero de cada explorador,
+hay uno que los resume a todos:
+
+200
+00:12:05.387 --> 00:12:09.057
+el manifiesto. Dice cuál es
+la pregunta, qué fases hay y,
+
+201
+00:12:09.097 --> 00:12:11.976
+para cada explorador, si
+está hecho o pendiente.
+
+202
+00:12:12.016 --> 00:12:14.661
+Se actualiza cada vez
+que se guarda un informe.
+
+203
+00:12:14.701 --> 00:12:18.217
+Y es lo primero que lee el coordinador
+al arrancar, tanto la primera vez como
+
+204
+00:12:18.257 --> 00:12:19.587
+después de una caída.
+
+205
+00:12:20.054 --> 00:12:23.394
+La caída la simulamos en local,
+sin llamar a ninguna API.
+
+206
+00:12:23.434 --> 00:12:28.094
+Terminan el explorador del mapa y el del
+redondeo, con informes de ejemplo escritos
+
+207
+00:12:28.134 --> 00:12:30.274
+por nosotros, y el programa se cae.
+
+208
+00:12:30.314 --> 00:12:33.574
+Al volver, el coordinador solo
+tiene lo que hay en el disco.
+
+209
+00:12:33.614 --> 00:12:38.447
+Lee el manifiesto: dos hechos, el
+mapa y el redondeo, y dos pendientes,
+
+210
+00:12:38.487 --> 00:12:39.894
+el envío y el orden.
+
+211
+00:12:40.358 --> 00:12:42.218
+Y relanza solo lo pendiente.
+
+212
+00:12:42.258 --> 00:12:46.238
+Pero no a ciegas: el encargo del
+explorador del envío lleva el resumen del
+
+213
+00:12:46.278 --> 00:12:48.976
+mapa, y también lo que ya
+encontró el del redondeo.
+
+214
+00:12:49.016 --> 00:12:51.198
+Mil trescientos quince caracteres.
+
+215
+00:12:51.238 --> 00:12:55.188
+Así no repite trabajo hecho, y
+puede apoyarse en lo que ya se sabe.
+
+216
+00:12:55.228 --> 00:12:59.458
+Es lo que pide la guía: que el coordinador
+cargue el manifiesto al reanudar y lo pase
+
+217
+00:12:59.498 --> 00:13:00.528
+en los encargos.
+
+218
+00:13:01.021 --> 00:13:05.521
+Fíjate en la regla que lo hace fiable:
+un explorador solo pasa a hecho cuando su
+
+219
+00:13:05.561 --> 00:13:07.651
+informe está guardado en el disco.
+
+220
+00:13:07.691 --> 00:13:10.851
+Si el programa se cae antes,
+sigue pendiente y se relanza.
+
+221
+00:13:10.891 --> 00:13:14.601
+Si el subagente se va a segundo plano
+y su informe no llega en esa consulta,
+
+222
+00:13:14.641 --> 00:13:18.611
+tampoco se marca. Lo peor que puede
+pasar es repetir un explorador.
+
+223
+00:13:18.651 --> 00:13:21.211
+Nunca dar por buena una
+respuesta que no tenemos.
+
+224
+00:13:21.710 --> 00:13:26.915
+Un aviso importante: el manifiesto no es
+una función de Claude Code ni del Agent
+
+225
+00:13:27.181 --> 00:13:30.909
+SDK. En las páginas que hemos leído
+para este vídeo, a noviembre de dos mil
+
+226
+00:13:30.949 --> 00:13:33.215
+veintiséis, la palabra no aparece.
+
+227
+00:13:33.305 --> 00:13:36.750
+Es un patrón que montamos con
+piezas que sí están documentadas.
+
+228
+00:13:36.790 --> 00:13:40.275
+Y reanudar una sesión, lo
+del vídeo seis, es otra cosa:
+
+229
+00:13:40.315 --> 00:13:44.415
+recupera una conversación. El manifiesto
+recupera el trabajo repartido,
+
+230
+00:13:44.455 --> 00:13:46.635
+aunque no tengas ninguna conversación.
+
+231
+00:13:47.727 --> 00:13:49.601
+Las piezas salen de dos sitios.
+
+232
+00:13:49.699 --> 00:13:53.591
+La guía de buenas prácticas de prompts
+recomienda guardar el estado en un formato
+
+233
+00:13:53.631 --> 00:13:58.255
+estructurado, como JSON, y las
+notas de progreso en texto libre.
+
+234
+00:13:58.295 --> 00:14:02.141
+Por eso el estado va en JSON y los
+hallazgos en un fichero de texto.
+
+235
+00:14:02.181 --> 00:14:05.801
+Y para tareas que ocupan varias ventanas
+de contexto, propone a veces empezar una
+
+236
+00:14:05.841 --> 00:14:09.341
+ventana nueva que lea esos
+ficheros, en lugar de compactar.
+
+237
+00:14:09.898 --> 00:14:13.938
+La otra es el patrón de varias
+sesiones de la herramienta de memoria.
+
+238
+00:14:13.978 --> 00:14:18.278
+Una primera sesión prepara los ficheros,
+entre ellos un registro de progreso con lo
+
+239
+00:14:18.318 --> 00:14:22.198
+hecho y lo que falta. Cada sesión
+siguiente empieza leyéndolos,
+
+240
+00:14:22.238 --> 00:14:24.418
+y antes de terminar los actualiza.
+
+241
+00:14:24.458 --> 00:14:28.048
+Es la misma idea que el manifiesto,
+contada para sesiones que se suceden y no
+
+242
+00:14:28.088 --> 00:14:29.568
+para varios agentes a la vez.
+
+243
+00:14:34.857 --> 00:14:37.887
+Quinta defensa, y la
+única que es un comando.
+
+244
+00:14:37.927 --> 00:14:42.118
+Cuando una exploración larga ha llenado
+la conversación de salida de búsqueda,
+
+245
+00:14:42.158 --> 00:14:45.981
+en Claude Code puedes compactarla
+tú, con el comando compact.
+
+246
+00:14:46.177 --> 00:14:49.509
+Sustituye la conversación por
+un resumen y libera espacio.
+
+247
+00:14:49.549 --> 00:14:52.037
+En el vídeo veintiuno vimos
+que admite instrucciones:
+
+248
+00:14:52.077 --> 00:14:53.967
+le dices qué tiene que conservar.
+
+249
+00:14:55.032 --> 00:14:59.179
+Antes de compactar, mira qué está ocupando
+la ventana con el comando context,
+
+250
+00:14:59.219 --> 00:15:01.716
+que la enseña como una
+cuadrícula de colores.
+
+251
+00:15:01.756 --> 00:15:05.619
+Si lo que pesa es la salida de búsqueda,
+compacta con un foco escrito para la
+
+252
+00:15:05.659 --> 00:15:09.919
+exploración: que conserve la pregunta,
+cada función encontrada con su fichero y
+
+253
+00:15:09.959 --> 00:15:13.909
+lo que queda por averiguar, y que
+descarte la salida de las búsquedas.
+
+254
+00:15:14.286 --> 00:15:16.896
+¿Y qué queda después? Dos columnas.
+
+255
+00:15:16.936 --> 00:15:19.206
+En una, lo que se vuelve a leer del disco:
+
+256
+00:15:19.246 --> 00:15:22.524
+el claude punto eme de de la
+raíz, la memoria automática,
+
+257
+00:15:22.564 --> 00:15:26.916
+y hasta cinco de los ficheros que
+Claude leyó o editó, empezando por los
+
+258
+00:15:26.956 --> 00:15:28.806
+modificados más recientemente.
+
+259
+00:15:28.846 --> 00:15:32.881
+En la otra, lo que queda resumido: todo
+lo que solo se dijo en la conversación,
+
+260
+00:15:32.921 --> 00:15:34.856
+incluido lo que añadieron los hooks.
+
+261
+00:15:35.623 --> 00:15:37.813
+Mira lo que eso significa para las notas.
+
+262
+00:15:37.853 --> 00:15:41.633
+La línea que manda consultarlas está
+en el claude punto eme de de la raíz,
+
+263
+00:15:41.673 --> 00:15:45.911
+así que vuelve siempre. El fichero de
+notas puede volver entre esos cinco,
+
+264
+00:15:45.951 --> 00:15:50.203
+o no: depende de cuándo se tocó, y uno
+muy grande vuelve solo como referencia,
+
+265
+00:15:50.243 --> 00:15:53.528
+sin su contenido. Pero no
+importa, porque sigue en el disco,
+
+266
+00:15:53.568 --> 00:15:56.113
+y la instrucción que vuelve manda leerlo.
+
+267
+00:15:56.570 --> 00:15:59.476
+Dos matices, de coste y de control.
+
+268
+00:15:59.516 --> 00:16:04.351
+Compactar no es gratis: en una sesión
+larga, el propio comando es una petición
+
+269
+00:16:04.391 --> 00:16:08.180
+grande, porque lee toda la conversación
+para resumirla, y más todavía si la caché
+
+270
+00:16:08.220 --> 00:16:12.023
+ha caducado. Y Claude Code ya
+compacta solo al acercarse al límite.
+
+271
+00:16:12.063 --> 00:16:17.130
+Con el comando autocompact eliges cómo de
+llena se deja la ventana antes de que lo
+
+272
+00:16:17.170 --> 00:16:17.423
+haga.
+
+273
+00:16:17.443 --> 00:16:19.484
+En el Agent SDK también existe.
+
+274
+00:16:19.524 --> 00:16:22.974
+Se manda el comando compact como prompt,
+en una sesión que ya tiene historia,
+
+275
+00:16:23.014 --> 00:16:28.275
+y cuando ha compactado llega un mensaje de
+sistema con el subtipo compact boundary,
+
+276
+00:16:28.315 --> 00:16:32.135
+que trae cuántos tokens había
+antes y si fue manual o automático.
+
+277
+00:16:32.175 --> 00:16:35.304
+Y los subagentes compactan su
+propia ventana cuando se les llena.
+
+278
+00:16:35.801 --> 00:16:38.111
+Y ahora, lo que ha cambiado.
+
+279
+00:16:38.151 --> 00:16:41.241
+Todo este vídeo parte de una idea
+de la guía de la certificación:
+
+280
+00:16:41.281 --> 00:16:44.171
+en sesiones largas el contexto
+se degrada, hay que gestionarlo,
+
+281
+00:16:44.211 --> 00:16:46.650
+y los subagentes sirven para protegerlo.
+
+282
+00:16:46.690 --> 00:16:49.591
+Es lo que enseña la guía, y
+por eso lo hemos contado así.
+
+283
+00:16:49.631 --> 00:16:53.618
+Pero a noviembre de dos mil veintiséis,
+la guía de buenas prácticas de Claude Code
+
+284
+00:16:53.658 --> 00:16:55.851
+tiene una tabla de consejos
+que ya no hacen falta.
+
+285
+00:16:57.331 --> 00:16:59.391
+Dos de esos consejos son los nuestros.
+
+286
+00:16:59.431 --> 00:17:03.901
+El primero: el contexto es tu
+principal limitación, gestiónalo con
+
+287
+00:17:04.451 --> 00:17:07.601
+agresividad. Según la tabla, la mayoría de
+los modelos actuales tienen una ventana de
+
+288
+00:17:07.641 --> 00:17:12.381
+un millón de tokens y la compactación
+ocurre sola, así que quedarse sin contexto
+
+289
+00:17:12.421 --> 00:17:16.071
+es raro. Lo que sigue valiendo es
+limpiar la conversación entre tareas,
+
+290
+00:17:16.111 --> 00:17:19.551
+porque un contexto centrado da
+mejores respuestas y cuesta menos.
+
+291
+00:17:20.011 --> 00:17:24.811
+El segundo: usa subagentes para
+proteger tu ventana de contexto.
+
+292
+00:17:24.851 --> 00:17:29.021
+La tabla dice que quedarse sin
+contexto rara vez es el problema hoy.
+
+293
+00:17:29.061 --> 00:17:32.505
+Los subagentes siguen siendo muy
+útiles para trabajar en paralelo,
+
+294
+00:17:32.545 --> 00:17:36.402
+para apartar la salida ruidosa y
+para una revisión independiente,
+
+295
+00:17:36.442 --> 00:17:38.701
+pero cada uno cuesta tokens de más.
+
+296
+00:17:38.741 --> 00:17:43.091
+Y la fila siguiente añade algo: delegar
+la misma tarea en un subagente no da una
+
+297
+00:17:43.131 --> 00:17:44.391
+respuesta mejor.
+
+298
+00:17:45.642 --> 00:17:48.181
+Entonces, ¿qué queda hoy de este vídeo?
+
+299
+00:17:48.221 --> 00:17:52.231
+Casi todo, con otro motivo. Los
+exploradores siguen teniendo sentido,
+
+300
+00:17:52.271 --> 00:17:56.281
+porque las tres preguntas van en paralelo
+y la salida de búsqueda es ruido que no
+
+301
+00:17:56.321 --> 00:18:00.531
+quieres arrastrar. Las notas y el
+manifiesto también, porque una caída no es
+
+302
+00:18:00.571 --> 00:18:02.808
+un problema de tamaño de ventana.
+
+303
+00:18:02.848 --> 00:18:06.084
+Lo que cambia es el porqué:
+menos miedo a quedarte sin sitio,
+
+304
+00:18:06.124 --> 00:18:08.461
+y más cuidado con el ruido y con el coste.
+
+305
+00:18:13.932 --> 00:18:18.302
+Cuatro ideas para llevarte. Lo que el
+agente encuentra se apunta en un fichero y
+
+306
+00:18:18.342 --> 00:18:22.722
+se consulta antes de contestar, en
+lugar de dejarlo en la conversación.
+
+307
+00:18:22.762 --> 00:18:26.994
+Los subagentes exploran con preguntas
+concretas y devuelven informes cortos.
+
+308
+00:18:27.034 --> 00:18:30.489
+Entre fase y fase, un resumen
+que entra en cada encargo.
+
+309
+00:18:30.529 --> 00:18:33.922
+Y el estado de cada explorador va
+al disco, con un manifiesto que el
+
+310
+00:18:33.962 --> 00:18:35.402
+coordinador lee al volver.
+
+311
+00:18:36.689 --> 00:18:39.150
+Tres preguntas para
+comprobar que lo tienes.
+
+312
+00:18:39.190 --> 00:18:43.165
+Una: tras compactar, tu agente
+deja de consultar las notas;
+
+313
+00:18:43.205 --> 00:18:46.753
+¿dónde estaba escrita la
+instrucción, y dónde tenía que estar?
+
+314
+00:18:46.793 --> 00:18:51.422
+Dos: relanzas un explorador después de
+una caída y repite lo que otro ya había
+
+315
+00:18:51.462 --> 00:18:54.301
+encontrado; ¿qué le faltaba a su encargo?
+
+316
+00:18:54.341 --> 00:18:57.742
+Tres: un compañero quiere activar la
+memoria automática para guardar los
+
+317
+00:18:57.782 --> 00:19:00.882
+hallazgos de la exploración;
+¿por qué no le va a servir?
+
+318
+00:19:01.303 --> 00:19:06.143
+La práctica. Coge un repositorio tuyo y
+una pregunta que obligue a leer varios
+
+319
+00:19:06.183 --> 00:19:10.783
+módulos. Pide un mapa a un subagente,
+apúntalo en un fichero de notas,
+
+320
+00:19:10.823 --> 00:19:14.723
+y lanza dos preguntas concretas
+con el mapa dentro de su encargo.
+
+321
+00:19:14.763 --> 00:19:19.383
+Luego simula la caída: empieza de cero,
+solo con las notas y el estado en disco,
+
+322
+00:19:19.423 --> 00:19:21.566
+y apunta qué has tenido que repetir.
+
+323
+00:19:22.441 --> 00:19:27.237
+En el siguiente vídeo, el veinticinco,
+cerramos el bloque con dos preguntas:
+
+324
+00:19:27.397 --> 00:19:30.504
+cuándo tiene que mirar una
+persona lo que hacen los agentes,
+
+325
+00:19:30.544 --> 00:19:33.797
+y cómo no perder de dónde sale cada dato.
+
+326
+00:19:33.837 --> 00:19:35.527
+Revisión humana y procedencia.

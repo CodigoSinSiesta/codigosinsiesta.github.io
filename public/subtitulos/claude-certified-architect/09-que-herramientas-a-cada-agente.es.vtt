@@ -1,0 +1,1584 @@
+WEBVTT
+Kind: captions
+Language: es
+
+1
+00:00:10.200 --> 00:00:14.716
+Código Sin Siesta. Preparando
+Claude Certified Architect,
+
+2
+00:00:14.756 --> 00:00:18.935
+Foundations. Vídeo nueve: qué
+herramientas a cada agente.
+
+3
+00:00:24.205 --> 00:00:26.895
+Volvemos a la investigación
+de los vídeos dos y tres:
+
+4
+00:00:26.935 --> 00:00:29.825
+por qué subieron las devoluciones
+de la tienda en octubre.
+
+5
+00:00:29.865 --> 00:00:33.405
+Un coordinador, tres subagentes
+que investigan, uno de tickets,
+
+6
+00:00:33.445 --> 00:00:37.385
+uno de pedidos y envíos y uno de
+reseñas, y un sintetizador que une lo que
+
+7
+00:00:37.425 --> 00:00:41.851
+encuentran. Allí cada subagente leía
+su fichero con la herramienta de leer,
+
+8
+00:00:41.891 --> 00:00:44.815
+y el sintetizador iba sin
+herramientas para leer datos.
+
+9
+00:00:45.282 --> 00:00:49.742
+Hoy cambia una cosa. La tienda ya no
+deja leer sus ficheros a cualquiera:
+
+10
+00:00:49.782 --> 00:00:53.230
+expone sus datos con herramientas
+propias, desde un servidor eme ce pe.
+
+11
+00:00:53.270 --> 00:00:57.053
+Son las que hemos ido escribiendo
+en el curso, más alguna nueva.
+
+12
+00:00:57.093 --> 00:01:00.480
+Y aparece la pregunta de este
+vídeo: de todas esas herramientas,
+
+13
+00:01:00.520 --> 00:01:02.052
+¿cuáles le das a cada agente?
+
+14
+00:01:02.476 --> 00:01:07.640
+Vamos a ver cinco cosas. Qué pasa
+si no eliges y todos reciben todo.
+
+15
+00:01:07.680 --> 00:01:11.986
+Cómo se limita lo que tiene cada
+subagente, y por qué limitar no es lo
+mismo
+
+16
+00:01:12.528 --> 00:01:15.668
+que aprobar. Cómo se cambia una
+herramienta genérica por otra acotada.
+
+17
+00:01:15.708 --> 00:01:18.116
+Cómo se abre una puerta
+pequeña entre dos papeles.
+
+18
+00:01:18.156 --> 00:01:23.316
+Y cómo se consigue que un paso vaya
+siempre el primero, con tool choice y sin
+
+19
+00:01:23.356 --> 00:01:23.824
+él.
+
+20
+00:01:23.844 --> 00:01:25.454
+Empezamos por el antes.
+
+21
+00:01:25.944 --> 00:01:29.379
+Escribimos las definiciones de
+los subagentes sin el campo tools,
+
+22
+00:01:29.419 --> 00:01:32.320
+con su descripción y su prompt y nada más.
+
+23
+00:01:32.360 --> 00:01:34.616
+Es lo que sale si no te paras a pensarlo.
+
+24
+00:01:34.656 --> 00:01:38.328
+Y la documentación del Agent
+SDK dice qué pasa entonces:
+
+25
+00:01:38.368 --> 00:01:42.894
+un subagente sin tools recibe todas las
+herramientas disponibles para subagentes.
+
+26
+00:01:43.244 --> 00:01:45.882
+En nuestra tienda, eso
+es el catálogo entero.
+
+27
+00:01:45.922 --> 00:01:51.324
+Las cuatro herramientas del vídeo siete,
+como buscar pedido o calcular reembolso.
+
+28
+00:01:51.364 --> 00:01:56.023
+Las de soporte del vídeo cuatro, con
+reembolsar y traspasar a una persona.
+
+29
+00:01:56.063 --> 00:01:59.566
+Y una genérica, leer fichero,
+que abre la ruta que le pidas.
+
+30
+00:01:59.606 --> 00:02:01.014
+Diez herramientas en total.
+
+31
+00:02:01.820 --> 00:02:06.070
+Si lo pintamos como una cuadrícula, con
+los agentes en columnas y las herramientas
+
+32
+00:02:06.110 --> 00:02:08.042
+en filas, sale todo marcado.
+
+33
+00:02:08.082 --> 00:02:11.670
+Cuatro agentes por diez
+herramientas, cuarenta marcas.
+
+34
+00:02:11.710 --> 00:02:13.789
+El sintetizador puede reembolsar.
+
+35
+00:02:13.829 --> 00:02:16.825
+El de reseñas puede pasar
+un caso a una persona.
+
+36
+00:02:16.865 --> 00:02:19.810
+Nadie lo ha decidido así:
+es el valor por defecto.
+
+37
+00:02:20.265 --> 00:02:23.485
+¿Y qué tiene de malo, si
+cada agente tiene su prompt?
+
+38
+00:02:23.525 --> 00:02:26.625
+La guía de la certificación
+señala dos problemas.
+
+39
+00:02:26.665 --> 00:02:31.015
+El primero: dar a un agente muchas más
+herramientas de las que necesita empeora
+
+40
+00:02:31.055 --> 00:02:34.681
+lo bien que elige. Cada vez que
+va a actuar, decide entre todas,
+
+41
+00:02:34.721 --> 00:02:37.525
+y cuantas más hay, más
+difícil es esa decisión.
+
+42
+00:02:38.733 --> 00:02:42.723
+A noviembre de dos mil veintiséis, la
+documentación de la API pone cifras a ese
+
+43
+00:02:42.763 --> 00:02:46.853
+efecto. La capacidad del modelo para
+elegir la herramienta correcta se degrada
+
+44
+00:02:46.893 --> 00:02:50.602
+cuando pasas de entre treinta y
+cincuenta herramientas disponibles.
+
+45
+00:02:50.642 --> 00:02:54.413
+Y la búsqueda de herramientas, tool
+search, se aconseja a partir de diez.
+
+46
+00:02:55.595 --> 00:02:57.965
+Nuestras diez quedan lejos de treinta.
+
+47
+00:02:58.005 --> 00:03:01.335
+Así que aquí el problema no
+es tanto cuántas como cuáles.
+
+48
+00:03:01.422 --> 00:03:06.135
+Y un matiz: en el Agent SDK la búsqueda
+de herramientas viene activa por defecto y
+
+49
+00:03:06.175 --> 00:03:09.155
+deja diferidas las herramientas eme ce pe.
+
+50
+00:03:09.195 --> 00:03:12.575
+En nuestra demo la apagamos,
+porque cada agente va a ver pocas:
+
+51
+00:03:12.615 --> 00:03:15.125
+así tiene todas las suyas a
+la vista desde el principio.
+
+52
+00:03:16.207 --> 00:03:18.454
+El segundo problema que
+señala la guía es ese:
+
+53
+00:03:18.494 --> 00:03:23.083
+un agente con herramientas de fuera de
+su especialidad tiende a usarlas mal.
+
+54
+00:03:23.123 --> 00:03:25.814
+En nuestro caso, lo que puede
+pasar es que el sintetizador,
+
+55
+00:03:25.854 --> 00:03:29.464
+en vez de trabajar con los informes que
+le pasan, se ponga a leer tickets por su
+
+56
+00:03:29.504 --> 00:03:34.051
+cuenta con leer fichero. Lo contamos
+como un riesgo, no como algo visto:
+
+57
+00:03:34.091 --> 00:03:36.375
+esta demo no se ha
+ejecutado contra Claude.
+
+58
+00:03:36.736 --> 00:03:40.596
+¿Por qué es un problema, si al fin y
+al cabo está leyendo datos de verdad?
+
+59
+00:03:40.636 --> 00:03:43.876
+Porque el valor del sintetizador está
+en trabajar con lo que el coordinador le
+
+60
+00:03:43.916 --> 00:03:48.256
+pasa, hallazgos completos y con
+su fuente, como en el vídeo tres.
+
+61
+00:03:48.296 --> 00:03:52.016
+Si lee por su cuenta, repite el trabajo
+del de soporte, mezcla lo que leyó con lo
+
+62
+00:03:52.056 --> 00:03:55.566
+que le contaron y el coordinador
+pierde el control de lo que circula.
+
+63
+00:03:56.533 --> 00:04:00.373
+Las páginas de la documentación que hemos
+leído no lo cuentan con esas palabras.
+
+64
+00:04:00.413 --> 00:04:04.083
+Lo que sí dicen es que limitar las
+herramientas de un subagente reduce el
+
+65
+00:04:04.123 --> 00:04:08.053
+riesgo de acciones que no querías, y pone
+el ejemplo de un revisor que solo puede
+
+66
+00:04:08.093 --> 00:04:11.123
+leer, para que analice sin
+modificar nada por accidente.
+
+67
+00:04:11.599 --> 00:04:15.775
+Para verlo cuando se ejecute, la
+demo trae un hook que solo anota.
+
+68
+00:04:15.815 --> 00:04:19.799
+Antes de cada llamada a una herramienta
+de la tienda apunta quién la hace.
+
+69
+00:04:19.839 --> 00:04:24.549
+Dentro de un subagente, la entrada del
+hook trae el campo agent type con su
+
+70
+00:04:24.589 --> 00:04:29.379
+nombre. Al final, el programa imprime qué
+usó cada agente y marca lo que cae fuera
+
+71
+00:04:29.419 --> 00:04:30.319
+de su papel.
+
+72
+00:04:35.619 --> 00:04:37.721
+El arreglo empieza en la definición.
+
+73
+00:04:37.761 --> 00:04:42.519
+Cada agent definition lleva su lista
+tools con las herramientas de su papel.
+
+74
+00:04:42.559 --> 00:04:44.979
+El de soporte, solo tickets de semana.
+
+75
+00:04:45.019 --> 00:04:48.398
+El de logística, envíos
+de semana y buscar pedido.
+
+76
+00:04:48.438 --> 00:04:50.809
+El de reseñas, reseñas de semana.
+
+77
+00:04:50.849 --> 00:04:54.681
+Y el sintetizador, una sola, comprobar
+importe, que veremos en el capítulo
+
+78
+00:04:54.721 --> 00:04:55.621
+cuatro.
+
+79
+00:04:56.573 --> 00:04:58.626
+Fíjate en cómo se escriben los nombres.
+
+80
+00:04:58.666 --> 00:05:02.499
+Una herramienta de un servidor eme ce
+pe se nombra con el prefijo eme ce pe,
+
+81
+00:05:02.539 --> 00:05:06.929
+el nombre del servidor y el de la
+herramienta, separados por dos guiones
+
+82
+00:05:06.969 --> 00:05:12.289
+bajos. Nuestro servidor se llama tienda,
+así que tickets de semana se escribe con
+
+83
+00:05:12.329 --> 00:05:13.431
+el prefijo y tienda delante.
+
+84
+00:05:13.781 --> 00:05:17.351
+Además de la lista de las que
+sí, hay una lista de las que no:
+
+85
+00:05:17.391 --> 00:05:21.631
+disallowed tools. A todos los
+investigadores les quitamos reembolsar y
+
+86
+00:05:21.671 --> 00:05:26.245
+traspasar a una persona. Según la
+documentación, si están las dos listas,
+
+87
+00:05:26.285 --> 00:05:30.589
+primero se quita lo denegado y después
+se aplica tools sobre lo que queda.
+
+88
+00:05:30.629 --> 00:05:33.251
+Y una herramienta que
+aparece en las dos, se quita.
+
+89
+00:05:34.013 --> 00:05:36.971
+¿Para qué la segunda lista,
+si tools ya no las nombra?
+
+90
+00:05:37.011 --> 00:05:41.821
+Es una red. Si mañana alguien amplía la
+lista de un agente con un servidor entero,
+
+91
+00:05:41.861 --> 00:05:45.821
+reembolsar sigue fuera. Las dos
+listas admiten servidores completos:
+
+92
+00:05:45.861 --> 00:05:48.951
+en tools, el nombre del servidor
+seguido de un asterisco;
+
+93
+00:05:48.991 --> 00:05:54.217
+en disallowed tools, el servidor, o todas
+las herramientas eme ce pe de cualquier
+
+94
+00:05:54.257 --> 00:05:54.847
+servidor.
+
+95
+00:05:54.867 --> 00:05:58.074
+Con eso, la cuadrícula de
+después ya no está llena.
+
+96
+00:05:58.114 --> 00:06:00.907
+Trece herramientas en el
+servidor y cinco marcas:
+
+97
+00:06:00.947 --> 00:06:04.387
+una diagonal por papeles,
+más el de logística con dos.
+
+98
+00:06:04.427 --> 00:06:08.268
+Las del catálogo que esta investigación
+no necesita siguen en el servidor,
+
+99
+00:06:08.308 --> 00:06:11.523
+para otros agentes, pero ninguno
+de estos cuatro las tiene.
+
+100
+00:06:11.924 --> 00:06:16.164
+Esa cuadrícula la dibuja una función
+local que no llama a ningún modelo.
+
+101
+00:06:16.204 --> 00:06:19.676
+Aplica la regla de la documentación
+tal como la hemos entendido:
+
+102
+00:06:19.716 --> 00:06:23.464
+primero lo denegado, luego
+tools, y sin tools, todo.
+
+103
+00:06:23.504 --> 00:06:27.044
+Sirve para revisar el reparto antes de
+gastar nada, como la comprobación de
+
+104
+00:06:27.084 --> 00:06:28.404
+solapes del vídeo dos.
+
+105
+00:06:28.941 --> 00:06:31.941
+Ahora, un matiz que da muchos sustos.
+
+106
+00:06:31.981 --> 00:06:36.181
+Poner una herramienta en tools la
+deja disponible, pero no la aprueba.
+
+107
+00:06:36.221 --> 00:06:39.701
+La documentación lo escribe en la
+misma tabla del agent definition:
+
+108
+00:06:39.741 --> 00:06:44.311
+listarla no la preaprueba. Limitar lo que
+un agente puede ver y aprobar que lo use
+
+109
+00:06:44.351 --> 00:06:49.211
+sin preguntar son dos cosas distintas,
+igual que vimos en el vídeo tres con
+
+110
+00:06:49.251 --> 00:06:50.151
+allowed tools.
+
+111
+00:06:50.259 --> 00:06:52.769
+Y aprobar importa más que nunca.
+
+112
+00:06:52.819 --> 00:06:55.850
+Para que el SDK ejecute una
+herramienta propia sin preguntar,
+
+113
+00:06:55.890 --> 00:06:59.274
+la documentación indica
+listarla en allowed tools.
+
+114
+00:06:59.314 --> 00:07:03.317
+A noviembre de dos mil veintiséis, desde
+la versión dos punto uno punto trescientos
+
+115
+00:07:03.357 --> 00:07:07.866
+dos de Claude Code, una aplicación
+del SDK arranca en modo default,
+
+116
+00:07:07.906 --> 00:07:11.969
+y en ese modo se deniega cualquier llamada
+que necesite aprobación y no la tenga.
+
+117
+00:07:12.522 --> 00:07:16.586
+Por eso las opciones del coordinador
+llevan allowed tools con dos entradas:
+
+118
+00:07:16.626 --> 00:07:19.820
+todas las herramientas del
+servidor tienda, con el asterisco,
+
+119
+00:07:19.860 --> 00:07:22.512
+y la herramienta Agent.
+Ojo con el comodín:
+
+120
+00:07:22.552 --> 00:07:25.842
+solo vale detrás del prefijo
+y de un servidor concreto.
+
+121
+00:07:25.882 --> 00:07:28.812
+Un asterisco solo, o el prefijo
+eme ce pe con un asterisco,
+
+122
+00:07:28.852 --> 00:07:30.892
+se ignoran y no aprueban nada.
+
+123
+00:07:32.119 --> 00:07:34.784
+Quedan así dos capas, y
+conviene no mezclarlas.
+
+124
+00:07:34.824 --> 00:07:36.830
+Tools decide qué ve cada agente.
+
+125
+00:07:36.870 --> 00:07:40.275
+Allowed tools decide qué
+se ejecuta sin preguntar.
+
+126
+00:07:40.315 --> 00:07:43.103
+Preaprobar todo el servidor no le
+da a nadie más de lo que ya tiene,
+
+127
+00:07:43.143 --> 00:07:45.132
+porque cada subagente solo ve lo suyo.
+
+128
+00:07:45.560 --> 00:07:49.985
+¿Y el coordinador? En sus
+opciones, tools lleva solo Agent:
+
+129
+00:07:50.025 --> 00:07:53.190
+de las herramientas integradas,
+únicamente la de delegar.
+
+130
+00:07:53.230 --> 00:07:56.720
+Pero esa lista no afecta a las
+herramientas eme ce pe, así que el
+
+131
+00:07:56.760 --> 00:07:59.390
+coordinador también ve las de la tienda.
+
+132
+00:07:59.430 --> 00:08:04.510
+Su prompt le dice que no consulte datos,
+y el hook que anota nos dirá si lo hace.
+
+133
+00:08:04.550 --> 00:08:07.407
+Si quisieras impedirlo del
+todo, sería un hook que deniega,
+
+134
+00:08:07.447 --> 00:08:08.800
+como los del vídeo cuatro.
+
+135
+00:08:14.088 --> 00:08:17.818
+Recortar la lista no basta si una
+de las herramientas es un embudo.
+
+136
+00:08:18.186 --> 00:08:22.733
+Leer fichero recibe una ruta, la que
+sea, y devuelve lo que haya dentro.
+
+137
+00:08:22.773 --> 00:08:26.738
+Al de soporte le sirve para abrir
+tickets, pero también para abrir pedidos,
+
+138
+00:08:26.778 --> 00:08:30.178
+reseñas o código. La herramienta
+no sabe qué es un ticket.
+
+139
+00:08:31.397 --> 00:08:35.421
+En la prueba local se ve. Leer fichero
+abre el fichero de tickets de la semana
+
+140
+00:08:35.461 --> 00:08:39.337
+cuarenta y dos, y con la misma
+facilidad abre tienda punto pe y,
+
+141
+00:08:39.377 --> 00:08:41.458
+el código de la propia tienda.
+
+142
+00:08:41.498 --> 00:08:45.522
+En la demo la hemos encerrado en su
+carpeta para que no lea ficheros del
+
+143
+00:08:45.562 --> 00:08:48.388
+equipo, pero dentro de esa
+carpeta abre cualquier cosa.
+
+144
+00:08:48.835 --> 00:08:51.595
+La acotada se llama tickets de semana.
+
+145
+00:08:51.635 --> 00:08:55.335
+No recibe una ruta: recibe una
+semana, escrita con el año,
+
+146
+00:08:55.375 --> 00:08:57.995
+una uve doble y el número de semana.
+
+147
+00:08:58.035 --> 00:09:01.155
+Comprueba que está bien escrita
+y que hay datos de esa semana.
+
+148
+00:09:01.195 --> 00:09:03.985
+La ruta la construye ella,
+dentro de la carpeta de tickets,
+
+149
+00:09:04.025 --> 00:09:06.485
+y antes de abrir comprueba
+que no se ha salido.
+
+150
+00:09:07.840 --> 00:09:10.010
+Probamos lo que haría
+daño con la genérica.
+
+151
+00:09:10.050 --> 00:09:13.109
+Una ruta con puntos y barras
+que sale de la carpeta:
+
+152
+00:09:13.149 --> 00:09:15.145
+error, eso no es una semana.
+
+153
+00:09:15.185 --> 00:09:18.985
+Una semana sin la uve doble:
+mismo error, con el formato y un
+
+154
+00:09:19.459 --> 00:09:23.058
+ejemplo. La semana cuarenta y cinco:
+no hay datos, hay de la cuarenta a la
+
+155
+00:09:23.098 --> 00:09:25.968
+cuarenta y cuatro. Y la
+cuarenta y dos: tres tickets.
+
+156
+00:09:26.368 --> 00:09:30.218
+Fíjate en los mensajes, porque son
+errores útiles, como en el vídeo ocho.
+
+157
+00:09:30.258 --> 00:09:32.178
+No dicen solo que algo falló.
+
+158
+00:09:32.218 --> 00:09:37.328
+Dicen qué falló y qué hacer: cómo se
+escribe una semana y qué semanas hay.
+
+159
+00:09:37.458 --> 00:09:40.408
+El agente puede corregirse en la
+vuelta siguiente sin preguntar a nadie.
+
+160
+00:09:41.359 --> 00:09:43.745
+Y una distinción que
+viene del mismo vídeo.
+
+161
+00:09:43.785 --> 00:09:47.087
+Pedir una semana de la que
+no hay datos es un error.
+
+162
+00:09:47.127 --> 00:09:51.743
+Pero pedir los envíos de una semana en
+la que no salió ningún pedido no lo es:
+
+163
+00:09:51.933 --> 00:09:54.249
+es una lista vacía, y
+es un resultado válido.
+
+164
+00:09:54.289 --> 00:09:57.763
+La herramienta los separa para que el
+agente no confunda un fallo con un cero.
+
+165
+00:09:58.240 --> 00:10:00.679
+Hay otra ganancia, menos visible.
+
+166
+00:10:00.719 --> 00:10:06.039
+Una herramienta acotada se describe en
+una frase y no se confunde con otra:
+
+167
+00:10:06.079 --> 00:10:11.044
+tickets de semana dice que solo da tickets
+y que para envíos o reseñas hay otras.
+
+168
+00:10:11.084 --> 00:10:14.600
+Y devuelve justo lo que el agente
+necesita, que es lo que aconseja la
+
+169
+00:10:14.640 --> 00:10:18.530
+documentación: respuestas con solo la
+información que sirve para el siguiente
+
+170
+00:10:18.570 --> 00:10:19.470
+paso.
+
+171
+00:10:24.536 --> 00:10:27.146
+Hasta aquí, cada uno con lo suyo.
+
+172
+00:10:27.186 --> 00:10:30.324
+Pero el reparto estricto
+choca con un caso real.
+
+173
+00:10:30.364 --> 00:10:34.879
+El informe de logística dice que el pedido
+tres mil doscientos treinta y uno costó
+
+174
+00:10:34.919 --> 00:10:36.336
+setenta y nueve euros con noventa.
+
+175
+00:10:36.376 --> 00:10:39.796
+Antes de escribir esa cifra en la
+síntesis, el sintetizador quiere
+
+176
+00:10:39.836 --> 00:10:44.776
+confirmarla. Y eso pasa en cada
+síntesis, porque todas citan importes.
+
+177
+00:10:45.262 --> 00:10:49.820
+Hay dos salidas malas. Una es darle
+al sintetizador buscar pedido,
+
+178
+00:10:49.860 --> 00:10:52.302
+o volver a darle leer fichero.
+
+179
+00:10:52.342 --> 00:10:56.682
+Entonces vuelve a poder investigar por
+su cuenta, y estamos en el capítulo uno.
+
+180
+00:10:56.722 --> 00:11:00.322
+La otra es que cada comprobación
+pase por el coordinador:
+
+181
+00:11:00.362 --> 00:11:03.802
+una vuelta entera de la estrella por
+cada cifra, para algo que se hace a todas
+
+182
+00:11:03.842 --> 00:11:04.742
+horas.
+
+183
+00:11:05.159 --> 00:11:09.339
+La salida buena es una herramienta de
+otro papel, pero acotada a lo mínimo:
+
+184
+00:11:09.379 --> 00:11:14.959
+comprobar importe. Recibe un pedido
+y un importe y responde sí o no.
+
+185
+00:11:14.999 --> 00:11:18.367
+No devuelve el importe correcto
+ni ningún otro dato del pedido.
+
+186
+00:11:18.407 --> 00:11:21.669
+Sirve para lo frecuente, confirmar
+una cifra, y para nada más.
+
+187
+00:11:22.860 --> 00:11:26.449
+En la prueba local, el pedido tres mil
+doscientos treinta y uno con setenta y
+
+188
+00:11:26.489 --> 00:11:28.431
+nueve con noventa: coincide.
+
+189
+00:11:28.471 --> 00:11:32.639
+Con ochenta y nueve con noventa: no
+coincide, y una nota que dice que,
+
+190
+00:11:32.679 --> 00:11:35.809
+si necesita el importe correcto,
+se lo pida al coordinador.
+
+191
+00:11:35.849 --> 00:11:38.469
+Con un pedido que no existe, el nueve
+mil novecientos noventa y nueve:
+
+192
+00:11:38.509 --> 00:11:40.519
+error, y el mismo camino.
+
+193
+00:11:40.979 --> 00:11:44.719
+Porque lo que no se resuelve
+con esa puerta vuelve por
+
+194
+00:11:45.243 --> 00:11:49.099
+el centro. El prompt del sintetizador le
+dice que, si le falta algo de un pedido,
+
+195
+00:11:49.139 --> 00:11:51.739
+no lo busque: que diga qué falta.
+
+196
+00:11:51.779 --> 00:11:55.619
+Y el del coordinador le dice que, en ese
+caso, se lo pida al de logística y vuelva
+
+197
+00:11:55.659 --> 00:11:58.099
+a pasarle todo al sintetizador.
+
+198
+00:11:58.139 --> 00:12:01.169
+La estrella del vídeo dos sigue entera.
+
+199
+00:12:01.569 --> 00:12:03.629
+El criterio, entonces, es este.
+
+200
+00:12:03.669 --> 00:12:06.683
+Cada agente, las herramientas de su papel.
+
+201
+00:12:06.723 --> 00:12:09.806
+Alguna de otro papel solo para
+una necesidad muy frecuente,
+
+202
+00:12:09.846 --> 00:12:13.009
+y recortada hasta que
+no sirva para otra cosa.
+
+203
+00:12:13.049 --> 00:12:15.779
+Lo que sea raro o complejo, por el
+
+204
+00:12:16.606 --> 00:12:20.079
+coordinador. En la cuadrícula se ve como
+una diagonal con una sola marca fuera de
+
+205
+00:12:20.119 --> 00:12:22.549
+sitio, y esa marca está
+puesta a propósito.
+
+206
+00:12:23.001 --> 00:12:26.541
+Ese patrón es diseño nuestro,
+siguiendo lo que plantea la guía.
+
+207
+00:12:26.581 --> 00:12:30.601
+En las páginas que hemos leído están
+las piezas, tools en cada subagente y la
+
+208
+00:12:30.641 --> 00:12:34.771
+herramienta Agent en el coordinador,
+pero no el patrón con nombre propio.
+
+209
+00:12:35.571 --> 00:12:39.271
+Y un aviso de la documentación, para
+no buscar el control donde no está.
+
+210
+00:12:39.311 --> 00:12:43.511
+En la lista tools se puede escribir
+Agent con nombres de subagentes entre
+
+211
+00:12:43.551 --> 00:12:46.851
+paréntesis, para limitar
+a cuáles se puede lanzar.
+
+212
+00:12:46.891 --> 00:12:49.751
+Eso solo funciona en un agente
+que corre como hilo principal,
+
+213
+00:12:49.791 --> 00:12:52.491
+lanzado con la opción
+agent de Claude Code.
+
+214
+00:12:52.531 --> 00:12:55.741
+En la definición de un subagente,
+la lista entre paréntesis se ignora.
+
+215
+00:12:56.292 --> 00:13:00.101
+En nuestro diseño no hace falta, porque
+los subagentes no lanzan a otros:
+
+216
+00:13:00.141 --> 00:13:03.512
+limitamos el anidado a una
+capa, como en el vídeo dos.
+
+217
+00:13:03.552 --> 00:13:05.942
+Quien decide a quién se
+llama es el coordinador.
+
+218
+00:13:11.279 --> 00:13:15.649
+Cambiamos de agente. El de soporte
+atiende el ticket doscientos catorce.
+
+219
+00:13:15.689 --> 00:13:20.585
+La clienta escribe que la Trail Sierra le
+queda pequeña y pregunta cuándo llegó el
+
+220
+00:13:20.625 --> 00:13:23.159
+paquete. Su texto no
+trae el número de pedido.
+
+221
+00:13:23.199 --> 00:13:24.892
+El formulario del ticket, sí.
+
+222
+00:13:24.932 --> 00:13:28.299
+Lo devuelve una herramienta,
+extraer ticket, junto con el motivo.
+
+223
+00:13:29.155 --> 00:13:33.305
+Aquí el orden importa. Si el agente
+salta directo a seguir envío,
+
+224
+00:13:33.345 --> 00:13:36.215
+tiene que adivinar el pedido,
+o preguntárselo a la clienta,
+
+225
+00:13:36.255 --> 00:13:38.705
+que ya lo dio al rellenar el formulario.
+
+226
+00:13:38.745 --> 00:13:42.535
+Queremos que lo primero sea siempre
+extraer ticket, y que después mire el
+
+227
+00:13:42.575 --> 00:13:43.745
+pedido o el envío.
+
+228
+00:13:44.156 --> 00:13:47.512
+Para eso existe un parámetro que
+ya vimos en el vídeo diecisiete,
+
+229
+00:13:47.552 --> 00:13:50.052
+tool choice, y aquí solo lo recordamos.
+
+230
+00:13:50.092 --> 00:13:54.166
+Tiene cuatro valores. Auto: el modelo
+decide si llama a una herramienta o
+
+231
+00:13:54.206 --> 00:13:57.646
+contesta, y es el valor por
+defecto cuando hay herramientas.
+
+232
+00:13:57.686 --> 00:14:00.976
+Any: tiene que llamar
+a alguna, la que elija.
+
+233
+00:14:01.035 --> 00:14:03.926
+Tool con un nombre:
+tiene que llamar a esa.
+
+234
+00:14:03.966 --> 00:14:05.956
+Y none: no puede llamar a ninguna.
+
+235
+00:14:06.713 --> 00:14:09.513
+Así lo plantea la guía de la
+certificación para el orden.
+
+236
+00:14:09.553 --> 00:14:14.333
+En la primera llamada pones tool
+choice de tipo tool con extraer ticket.
+
+237
+00:14:14.373 --> 00:14:16.473
+La respuesta empieza
+directamente por esa llamada:
+
+238
+00:14:16.513 --> 00:14:18.897
+el modelo no puede
+contestar ni escoger otra.
+
+239
+00:14:18.937 --> 00:14:22.663
+Y en las llamadas siguientes vuelves a
+auto, para que decida él con los datos del
+
+240
+00:14:22.703 --> 00:14:23.763
+ticket ya delante.
+
+241
+00:14:24.467 --> 00:14:26.227
+Any sirve para otra garantía.
+
+242
+00:14:26.267 --> 00:14:29.627
+No queremos que el agente conteste a
+la clienta sin haber consultado nada.
+
+243
+00:14:29.667 --> 00:14:33.397
+En el segundo turno no importa qué
+consulte, el pedido o el envío,
+
+244
+00:14:33.437 --> 00:14:35.187
+pero algo tiene que consultar.
+
+245
+00:14:35.227 --> 00:14:39.067
+Con any, el modelo elige la herramienta,
+pero no puede responder con texto.
+
+246
+00:14:39.107 --> 00:14:41.277
+Del tercer turno en adelante, auto.
+
+247
+00:14:41.832 --> 00:14:45.153
+Lo que esperamos de ese recorrido,
+en un modelo que admita forzar:
+
+248
+00:14:45.193 --> 00:14:48.823
+en el primer turno, extraer ticket, que
+devuelve el pedido tres mil doscientos
+
+249
+00:14:48.863 --> 00:14:51.063
+treinta y uno y el motivo talla.
+
+250
+00:14:51.103 --> 00:14:53.654
+En el segundo, seguir
+envío o buscar pedido.
+
+251
+00:14:53.694 --> 00:14:55.927
+Y en el tercero, la
+respuesta a la clienta.
+
+252
+00:14:55.967 --> 00:14:58.413
+Es lo que se espera, no una
+salida que hayamos visto.
+
+253
+00:15:03.683 --> 00:15:07.213
+Ahora lo que ha cambiado. A
+noviembre de dos mil veintiséis,
+
+254
+00:15:07.253 --> 00:15:11.670
+la documentación lista seis modelos
+recientes en los que tool choice con any o
+
+255
+00:15:11.710 --> 00:15:15.353
+con una herramienta concreta
+devuelve un error cuatrocientos.
+
+256
+00:15:15.393 --> 00:15:18.963
+La API rechaza la petición.
+Auto y none siguen funcionando,
+
+257
+00:15:19.003 --> 00:15:21.462
+y otros modelos sí admiten forzar.
+
+258
+00:15:21.502 --> 00:15:23.863
+El modelo de nuestra
+demo es uno de esos seis.
+
+259
+00:15:24.752 --> 00:15:29.122
+Por eso la primera vía de la demo captura
+ese error, lo imprime y deja paso a las
+
+260
+00:15:29.162 --> 00:15:34.182
+otras dos. Con estos modelos, ni forzar
+el primer paso ni any para garantizar una
+
+261
+00:15:34.222 --> 00:15:37.872
+llamada sirven ya tal cual. La
+idea de la guía sigue siendo buena.
+
+262
+00:15:37.912 --> 00:15:39.886
+Lo que cambia es quién la garantiza.
+
+263
+00:15:40.246 --> 00:15:43.640
+La segunda vía es la que
+propone la referencia de la API.
+
+264
+00:15:43.680 --> 00:15:47.711
+Tool choice en auto. La
+expectativa, escrita en el prompt:
+
+265
+00:15:47.751 --> 00:15:52.056
+llama primero a extraer ticket, y después
+consulta el pedido o el envío antes de
+
+266
+00:15:52.096 --> 00:15:56.471
+contestar. Y strict en las herramientas,
+para que los datos que mande el modelo
+
+267
+00:15:56.511 --> 00:15:59.436
+cumplan el esquema, como
+vimos en el vídeo diecisiete.
+
+268
+00:16:00.264 --> 00:16:04.210
+Pero auto no garantiza la llamada,
+y la documentación lo dice:
+
+269
+00:16:04.250 --> 00:16:06.818
+comprueba que llegó y, si no, repite.
+
+270
+00:16:06.858 --> 00:16:09.299
+Eso hace nuestra función llama a.
+
+271
+00:16:09.339 --> 00:16:13.271
+Mira si la respuesta trae un bloque
+tool use y, si le das un nombre,
+
+272
+00:16:13.311 --> 00:16:17.319
+si es de esa herramienta. Sin
+nombre, hace el papel de any:
+
+273
+00:16:17.359 --> 00:16:19.618
+vale cualquier herramienta,
+pero no solo texto.
+
+274
+00:16:20.018 --> 00:16:24.258
+Si la comprobación falla, el programa
+repite la petición con un recordatorio al
+
+275
+00:16:24.298 --> 00:16:28.538
+final del último mensaje, detrás de los
+resultados de herramienta si los hay.
+
+276
+00:16:28.578 --> 00:16:31.467
+La respuesta que no servía
+no entra en la conversación.
+
+277
+00:16:31.507 --> 00:16:34.938
+Tras tres intentos sin la
+llamada, se rinde con un error.
+
+278
+00:16:34.978 --> 00:16:37.280
+Antes, esa garantía te la daba la API.
+
+279
+00:16:37.320 --> 00:16:39.258
+Ahora son unas pocas líneas tuyas.
+
+280
+00:16:40.348 --> 00:16:42.252
+Un detalle más de la misma referencia.
+
+281
+00:16:42.292 --> 00:16:45.562
+Disable parallel tool use
+sigue valiendo con auto:
+
+282
+00:16:45.602 --> 00:16:47.240
+como mucho una llamada por respuesta.
+
+283
+00:16:47.280 --> 00:16:52.106
+Lo que desaparece en esos modelos es la
+combinación que daba exactamente una,
+
+284
+00:16:52.146 --> 00:16:55.486
+la de esa opción con any o
+con una herramienta forzada.
+
+285
+00:16:55.526 --> 00:16:58.693
+La demo la usa en el primer
+turno: si llega extraer ticket,
+
+286
+00:16:58.733 --> 00:17:00.453
+llega sola y es la primera.
+
+287
+00:17:00.820 --> 00:17:03.520
+La tercera vía no le pregunta al modelo.
+
+288
+00:17:03.560 --> 00:17:07.730
+Si el primer paso es una consulta fija,
+como leer el formulario del ticket,
+
+289
+00:17:07.770 --> 00:17:12.020
+tu programa la hace antes de entrar en
+el bucle y mete los datos en el primer
+
+290
+00:17:12.060 --> 00:17:15.630
+mensaje. Extraer ticket
+ni siquiera se ofrece como
+
+291
+00:17:16.182 --> 00:17:18.160
+herramienta. El orden no depende
+de lo que decida el modelo,
+
+292
+00:17:18.200 --> 00:17:20.130
+porque no se lo has dejado decidir.
+
+293
+00:17:21.674 --> 00:17:27.281
+¿Y en el Agent SDK? El Agent SDK de
+Python no tiene una opción tool choice:
+
+294
+00:17:27.321 --> 00:17:29.921
+la hemos buscado en la
+versión instalada y no está.
+
+295
+00:17:29.961 --> 00:17:32.165
+Allí el orden se impone de dos maneras.
+
+296
+00:17:32.205 --> 00:17:34.780
+Haciendo el primer paso en tu
+código antes de llamar a query,
+
+297
+00:17:34.820 --> 00:17:38.566
+como en la tercera vía. O con la
+puerta previa del vídeo cuatro.
+
+298
+00:17:38.916 --> 00:17:41.201
+Es el mismo mecanismo de entonces.
+
+299
+00:17:41.241 --> 00:17:45.652
+Un hook post tool use anota
+que extraer ticket ya se hizo.
+
+300
+00:17:45.692 --> 00:17:50.796
+Y un hook pre tool use sobre buscar pedido
+y seguir envío deniega la llamada mientras
+
+301
+00:17:50.836 --> 00:17:53.330
+no esté anotado, con un
+motivo que el modelo lee:
+
+302
+00:17:53.370 --> 00:17:57.076
+primero, extrae el ticket. El hook
+no fuerza qué llama el modelo,
+
+303
+00:17:57.116 --> 00:17:59.504
+pero no deja pasar nada fuera de orden.
+
+304
+00:17:59.903 --> 00:18:02.373
+Con qué te quedas. El
+modelo mental de la guía:
+
+305
+00:18:02.413 --> 00:18:05.563
+forzar el primer paso, any para
+que no se escape con texto,
+
+306
+00:18:05.603 --> 00:18:10.063
+y auto para el resto. Y para construir
+hoy, con los modelos más recientes:
+
+307
+00:18:10.103 --> 00:18:13.661
+auto con la instrucción y una comprobación
+tuya, el paso hecho en código,
+
+308
+00:18:13.701 --> 00:18:17.903
+o un hook en el Agent SDK. Es la misma
+idea con la garantía en otro sitio.
+
+309
+00:18:23.194 --> 00:18:27.964
+Cuatro ideas para llevarte. Sin la
+lista tools, un subagente hereda todo,
+
+310
+00:18:28.004 --> 00:18:32.604
+y eso no es un reparto. Cada agente,
+las herramientas de su papel,
+
+311
+00:18:32.644 --> 00:18:34.861
+acotadas y con errores útiles.
+
+312
+00:18:34.901 --> 00:18:37.911
+Una herramienta de otro papel
+solo para lo muy frecuente,
+
+313
+00:18:37.951 --> 00:18:41.522
+recortada al mínimo, y lo
+demás por el coordinador.
+
+314
+00:18:41.562 --> 00:18:46.274
+Y tools limita, allowed tools aprueba, y
+el orden de los pasos hoy lo garantizas
+
+315
+00:18:46.314 --> 00:18:47.214
+tú.
+
+316
+00:18:47.235 --> 00:18:49.525
+Tres preguntas para
+comprobar que lo tienes.
+
+317
+00:18:49.565 --> 00:18:53.778
+Una: has listado una herramienta eme ce
+pe en la lista tools de un subagente,
+
+318
+00:18:53.818 --> 00:18:56.725
+y todas sus llamadas se
+deniegan; ¿qué te falta?
+
+319
+00:18:56.765 --> 00:19:00.845
+Dos: el sintetizador necesita a veces
+la fecha de entrega de un pedido;
+
+320
+00:19:00.885 --> 00:19:04.925
+¿le das seguir envío o lo mandas
+por el coordinador, y por qué?
+
+321
+00:19:04.965 --> 00:19:08.525
+Tres: tu agente tiene que leer el
+formulario antes que nada y el modelo no
+
+322
+00:19:08.565 --> 00:19:10.835
+admite forzar; ¿qué dos caminos tienes?
+
+323
+00:19:11.265 --> 00:19:15.339
+La práctica. Ejecuta en
+local el fichero del reparto.
+
+324
+00:19:15.379 --> 00:19:20.015
+Añade al sintetizador buscar pedido
+y mira cómo cambia la cuadrícula.
+
+325
+00:19:20.055 --> 00:19:24.960
+Después añádela también a la lista de las
+que no, y mira qué marcas desaparecen:
+
+326
+00:19:25.000 --> 00:19:28.461
+también la de logística, porque
+esa lista la comparten todos.
+
+327
+00:19:28.501 --> 00:19:32.505
+Y escribe tu propia versión acotada
+de leer fichero para las reseñas,
+
+328
+00:19:32.545 --> 00:19:33.955
+con un error que diga qué hacer.
+
+329
+00:19:35.102 --> 00:19:37.620
+En el siguiente vídeo
+pasamos a Claude Code:
+
+330
+00:19:37.660 --> 00:19:41.375
+cómo se conectan servidores eme ce pe
+y cómo elegir entre sus herramientas
+
+331
+00:19:41.415 --> 00:19:42.315
+integradas.

@@ -1,0 +1,1317 @@
+WEBVTT
+Kind: captions
+Language: es
+
+1
+00:00:10.210 --> 00:00:13.900
+Código Sin Siesta. Preparando
+Claude Certified Architect,
+
+2
+00:00:13.940 --> 00:00:19.902
+Foundations. Vídeo seis: sesiones,
+reanudar, bifurcar o empezar de nuevo.
+
+3
+00:00:25.172 --> 00:00:29.362
+En los vídeos dos y tres pusimos a
+trabajar a un equipo de agentes en una
+
+4
+00:00:29.402 --> 00:00:33.812
+investigación: por qué han subido
+las devoluciones de la tienda.
+
+5
+00:00:33.852 --> 00:00:36.332
+Un trabajo así no se termina en una tarde.
+
+6
+00:00:36.372 --> 00:00:39.812
+Dura varios días. Y entre un
+día y otro, el mundo sigue:
+
+7
+00:00:39.852 --> 00:00:44.202
+alguien toca el código, llegan datos
+nuevos, el equipo decide cosas.
+
+8
+00:00:45.529 --> 00:00:49.295
+Hoy vamos a ver qué haces
+cuando vuelves a ese trabajo.
+
+9
+00:00:49.335 --> 00:00:53.704
+Tienes tres caminos. Seguir la
+misma conversación donde la dejaste.
+
+10
+00:00:53.744 --> 00:00:57.259
+Abrir una rama para probar
+algo sin perder lo que tenías.
+
+11
+00:00:57.299 --> 00:01:01.438
+O empezar una conversación nueva
+con un resumen de lo que ya sabes.
+
+12
+00:01:01.478 --> 00:01:04.612
+Los tres sirven, y elegir mal sale caro.
+
+13
+00:01:05.057 --> 00:01:09.057
+Primero, qué es una sesión. Es el
+historial de la conversación con el
+
+14
+00:01:09.097 --> 00:01:14.257
+agente: tu petición, cada herramienta que
+pidió, cada resultado que recibió y cada
+
+15
+00:01:14.297 --> 00:01:19.338
+respuesta que dio. Claude Code y el Agent
+SDK la guardan en disco mientras trabajas.
+
+16
+00:01:19.378 --> 00:01:23.547
+Por eso puedes volver a ella después
+de cerrar el terminal o de reiniciar tu
+
+17
+00:01:23.587 --> 00:01:24.487
+programa.
+
+18
+00:01:24.688 --> 00:01:28.466
+Volver a una sesión significa que el
+agente recupera todo ese contexto:
+
+19
+00:01:28.506 --> 00:01:33.147
+los ficheros que ya leyó, el análisis
+que ya hizo y las decisiones que ya tomó.
+
+20
+00:01:33.187 --> 00:01:35.117
+No tiene que empezar a mirar desde cero.
+
+21
+00:01:35.157 --> 00:01:37.426
+Esa es la gran ventaja de reanudar.
+
+22
+00:01:37.466 --> 00:01:39.677
+Y, como vamos a ver, también es su riesgo.
+
+23
+00:01:40.547 --> 00:01:43.627
+Porque hay un matiz que conviene
+grabarse desde el principio:
+
+24
+00:01:43.667 --> 00:01:47.047
+la sesión guarda la
+conversación, no los ficheros.
+
+25
+00:01:47.087 --> 00:01:50.817
+Lo que el agente leyó el lunes está
+en el historial tal como era el lunes.
+
+26
+00:01:50.867 --> 00:01:54.437
+Si el martes alguien cambia ese
+fichero, la sesión no se entera.
+
+27
+00:01:54.477 --> 00:01:56.737
+Para el agente, el fichero
+sigue diciendo lo que decía.
+
+28
+00:02:02.086 --> 00:02:06.393
+Empezamos por lo más habitual:
+seguir mañana donde lo dejaste hoy.
+
+29
+00:02:06.433 --> 00:02:11.096
+Para eso, la sesión se tiene que poder
+encontrar, y la forma más cómoda es
+
+30
+00:02:11.136 --> 00:02:15.611
+ponerle un nombre. Nuestra investigación
+se va a llamar devoluciones tienda.
+
+31
+00:02:16.002 --> 00:02:18.866
+En Claude Code tienes
+dos maneras de nombrarla.
+
+32
+00:02:18.906 --> 00:02:22.640
+Al arrancar, con la opción name,
+que también se escribe con una ene.
+
+33
+00:02:22.680 --> 00:02:25.862
+O ya dentro de la sesión,
+con el comando rename.
+
+34
+00:02:26.054 --> 00:02:29.814
+El nombre aparece en la lista de
+sesiones y en el título del terminal,
+
+35
+00:02:29.854 --> 00:02:31.728
+y es lo que vas a usar para volver.
+
+36
+00:02:32.077 --> 00:02:36.837
+Al día siguiente, desde la terminal,
+usas la opción resume con ese nombre.
+
+37
+00:02:36.877 --> 00:02:40.739
+Si hay una sesión que se llama
+exactamente así, la reabre directamente.
+
+38
+00:02:40.779 --> 00:02:44.377
+Si el nombre encaja con varias, abre el
+selector de sesiones con ese texto ya
+
+39
+00:02:44.417 --> 00:02:46.214
+escrito, para que elijas tú.
+
+40
+00:02:46.254 --> 00:02:49.367
+Y en la misma línea puedes pasarle
+la primera petición del día.
+
+41
+00:02:49.991 --> 00:02:54.463
+Hay dos atajos más. La opción continue
+reabre la sesión más reciente de la
+
+42
+00:02:54.503 --> 00:02:57.743
+carpeta en la que estás,
+sin nombre ni identificador.
+
+43
+00:02:57.783 --> 00:03:00.039
+Va bien cuando trabajas en una sola cosa.
+
+44
+00:03:00.079 --> 00:03:03.623
+Y la opción resume sin nada
+detrás abre el selector:
+
+45
+00:03:03.663 --> 00:03:07.553
+una lista de sesiones donde puedes buscar,
+ver una vista previa y también cambiar el
+
+46
+00:03:07.593 --> 00:03:08.493
+nombre.
+
+47
+00:03:08.832 --> 00:03:13.562
+Un detalle que confunde. Si no le pones
+nombre, la sesión aparece igualmente en la
+
+48
+00:03:13.602 --> 00:03:17.262
+lista de sesiones en marcha con una
+etiqueta, hecha con el nombre de la
+
+49
+00:03:17.302 --> 00:03:22.192
+carpeta y dos caracteres. Esa
+etiqueta no sirve para reanudar.
+
+50
+00:03:22.232 --> 00:03:26.212
+Lo que sí sirve es el título que Claude
+Code genera a partir de tu primera
+
+51
+00:03:26.252 --> 00:03:30.984
+petición. Aun así, un nombre elegido
+por ti es mucho más fácil de recordar.
+
+52
+00:03:31.895 --> 00:03:35.938
+Y algo que no se guarda: las
+opciones con las que arrancaste.
+
+53
+00:03:35.978 --> 00:03:40.173
+Si el lunes abriste la sesión con un
+servidor eme ce pe, una carpeta extra o
+
+54
+00:03:40.213 --> 00:03:44.447
+una lista de herramientas permitidas,
+el martes tienes que volver a pasarlas.
+
+55
+00:03:44.487 --> 00:03:48.104
+Vuelve la conversación. La
+configuración del arranque, no.
+
+56
+00:03:48.545 --> 00:03:53.285
+Ahora, lo mismo por código,
+con el Agent SDK de Python.
+
+57
+00:03:53.325 --> 00:03:57.695
+Aquí la pieza que cuenta no es el
+nombre, es el identificador de la sesión,
+
+58
+00:03:57.735 --> 00:04:01.539
+el session id. Lo lees del mensaje
+de resultado, el result message,
+
+59
+00:04:01.579 --> 00:04:05.585
+que lo trae siempre, tanto si la tarea
+salió bien como si terminó en error.
+
+60
+00:04:05.625 --> 00:04:08.529
+Ese identificador es lo que guardas.
+
+61
+00:04:08.909 --> 00:04:12.718
+Para volver, se lo pasas a la opción
+resume junto con la petición nueva,
+
+62
+00:04:12.758 --> 00:04:15.729
+y el agente sigue con
+todo el contexto anterior.
+
+63
+00:04:15.789 --> 00:04:19.409
+Si solo quieres la sesión más reciente
+de la carpeta, sin guardar nada,
+
+64
+00:04:19.449 --> 00:04:21.789
+tienes continue conversation.
+
+65
+00:04:21.829 --> 00:04:25.909
+Las dos no se combinan: o la
+más reciente, o una concreta.
+
+66
+00:04:25.949 --> 00:04:29.399
+Y si todo ocurre dentro del mismo
+programa, el cliente del SDK mantiene la
+
+67
+00:04:29.439 --> 00:04:33.018
+sesión entre una pregunta y la
+siguiente sin que gestiones nada.
+
+68
+00:04:33.377 --> 00:04:35.637
+Aquí hay una diferencia
+que conviene conocer.
+
+69
+00:04:35.677 --> 00:04:39.287
+La guía de la certificación habla de
+reanudar con el nombre de la sesión,
+
+70
+00:04:39.327 --> 00:04:41.788
+y en Claude Code es exactamente así.
+
+71
+00:04:41.828 --> 00:04:45.957
+Pero a noviembre de dos mil veintiséis, la
+documentación del SDK describe la opción
+
+72
+00:04:45.997 --> 00:04:49.940
+resume con un identificador
+de sesión, no con un nombre.
+
+73
+00:04:49.980 --> 00:04:52.657
+Que acepte un nombre desde Python
+no lo hemos podido comprobar.
+
+74
+00:04:53.601 --> 00:04:56.527
+Así que en la demo lo
+resolvemos sin adivinar.
+
+75
+00:04:56.567 --> 00:05:00.681
+Al terminar la primera sesión le ponemos
+título con la función rename session.
+
+76
+00:05:00.721 --> 00:05:04.976
+Y para volver, la función list sessions
+nos da las sesiones de la carpeta:
+
+77
+00:05:05.016 --> 00:05:08.021
+buscamos la que tiene ese
+título y nos quedamos con su
+
+78
+00:05:08.610 --> 00:05:10.360
+identificador. El nombre
+es para las personas.
+
+79
+00:05:10.400 --> 00:05:12.241
+El identificador, para el código.
+
+80
+00:05:12.701 --> 00:05:14.999
+Y una trampa entre las dos herramientas.
+
+81
+00:05:15.039 --> 00:05:19.481
+Las sesiones creadas con el SDK, o con
+Claude Code en modo no interactivo,
+
+82
+00:05:19.521 --> 00:05:23.351
+no salen en el selector, y
+la opción continue las salta.
+
+83
+00:05:23.391 --> 00:05:26.723
+Si quieres abrir en el terminal
+una sesión que empezó tu programa,
+
+84
+00:05:26.763 --> 00:05:29.381
+pásale su identificador
+a la opción resume.
+
+85
+00:05:34.699 --> 00:05:36.919
+Volvamos a la semana de la tienda.
+
+86
+00:05:36.959 --> 00:05:41.289
+El lunes abrimos la sesión devoluciones
+tienda y le pedimos que leyera cuatro
+
+87
+00:05:41.329 --> 00:05:45.897
+ficheros: las devoluciones de
+octubre, los tickets de soporte,
+
+88
+00:05:45.937 --> 00:05:49.519
+el cálculo del envío y la
+política de devoluciones.
+
+89
+00:05:49.559 --> 00:05:53.694
+Lo que esperamos que encuentre,
+porque así hemos preparado los datos,
+
+90
+00:05:53.734 --> 00:05:56.926
+es un patrón: pedidos que pasan justo
+del mínimo para el envío gratis,
+
+91
+00:05:56.966 --> 00:06:00.279
+y luego devuelven lo que
+se añadió para llegar.
+
+92
+00:06:01.554 --> 00:06:05.496
+Esa misma tarde, alguien del equipo de
+precios sube ese mínimo de cincuenta a
+
+93
+00:06:05.536 --> 00:06:09.644
+sesenta euros. Es un cambio de
+una línea en el fichero del envío.
+
+94
+00:06:09.684 --> 00:06:12.913
+Pero el análisis del lunes se
+apoyaba justo en ese número.
+
+95
+00:06:12.953 --> 00:06:15.920
+Y en la sesión sigue estando el
+fichero tal como lo leyó el agente:
+
+96
+00:06:15.960 --> 00:06:16.860
+con cincuenta.
+
+97
+00:06:17.289 --> 00:06:20.909
+Si el martes reanudas sin decir nada,
+el agente trabaja con lo que tiene en el
+
+98
+00:06:20.949 --> 00:06:25.025
+historial. Y lo que tiene es un
+resultado de herramienta viejo,
+
+99
+00:06:25.065 --> 00:06:28.049
+que parece tan fiable como cualquier otro.
+
+100
+00:06:28.089 --> 00:06:31.588
+Puede razonar sobre un umbral que
+ya no existe sin darse cuenta.
+
+101
+00:06:31.628 --> 00:06:35.359
+No es un fallo del modelo: nadie le
+ha dicho que el mundo ha cambiado.
+
+102
+00:06:36.399 --> 00:06:39.598
+¿Y no se da cuenta solo? A
+noviembre de dos mil veintiséis,
+
+103
+00:06:39.638 --> 00:06:44.199
+Claude Code puede añadir a la conversación
+una nota cuando un fichero que el agente
+
+104
+00:06:44.239 --> 00:06:48.294
+editó cambia en disco.
+Fíjate en la palabra:
+
+105
+00:06:48.334 --> 00:06:50.949
+editó. Este fichero lo leyó, no lo editó.
+
+106
+00:06:51.017 --> 00:06:54.073
+Y la documentación no dice que
+esa nota llegue al reanudar.
+
+107
+00:06:54.113 --> 00:06:55.649
+Así que no cuentes con ella.
+
+108
+00:06:56.607 --> 00:06:59.327
+La solución es sencilla, y es cosa tuya.
+
+109
+00:06:59.367 --> 00:07:03.127
+Al reanudar, tu primer
+mensaje dice qué ha cambiado.
+
+110
+00:07:03.167 --> 00:07:07.327
+Qué ficheros de los que ya analizó han
+cambiado, y qué cambió en cada uno.
+
+111
+00:07:07.367 --> 00:07:10.647
+Qué ficheros siguen igual.
+Y una instrucción clara:
+
+112
+00:07:10.687 --> 00:07:15.307
+vuelve a leer solo los que han cambiado, y
+dime qué conclusiones dependían de ellos.
+
+113
+00:07:15.708 --> 00:07:18.428
+¿Por qué decirle también
+lo que no ha cambiado?
+
+114
+00:07:18.468 --> 00:07:23.246
+Porque si solo le dices que algo cambió,
+lo prudente para él es volver a mirarlo
+
+115
+00:07:23.286 --> 00:07:26.068
+todo. Y entonces pierdes justo
+lo que querías ganar al reanudar:
+
+116
+00:07:26.108 --> 00:07:27.278
+el trabajo
+
+117
+00:07:27.903 --> 00:07:31.218
+ya hecho. Con la lista completa, vuelve
+a leer un fichero y conserva el resto del
+
+118
+00:07:31.258 --> 00:07:32.158
+análisis.
+
+119
+00:07:32.554 --> 00:07:35.914
+Para saber qué ha cambiado no
+hace falta tirar de memoria.
+
+120
+00:07:35.954 --> 00:07:40.823
+En la demo, al cerrar el lunes, guardamos
+una huella de cada fichero analizado.
+
+121
+00:07:40.863 --> 00:07:43.194
+El martes la comparamos con la de ahora.
+
+122
+00:07:43.234 --> 00:07:45.364
+De los cuatro ficheros, ha cambiado uno:
+
+123
+00:07:45.404 --> 00:07:48.448
+el del envío. Con esa lista y
+una línea que explica el cambio,
+
+124
+00:07:48.488 --> 00:07:49.554
+se monta el aviso.
+
+125
+00:07:50.058 --> 00:07:52.238
+Y el script del martes hace tres cosas.
+
+126
+00:07:52.278 --> 00:07:53.748
+Busca la sesión por su nombre.
+
+127
+00:07:53.788 --> 00:07:56.158
+Monta el aviso con los ficheros cambiados.
+
+128
+00:07:56.198 --> 00:07:59.938
+Y reanuda con ese aviso
+delante de la pregunta del día:
+
+129
+00:07:59.978 --> 00:08:02.458
+con el mínimo nuevo, ¿sigue
+en pie el patrón del lunes?
+
+130
+00:08:02.954 --> 00:08:06.594
+Si en Claude Code esto lo haces a
+menudo, se puede apoyar en un hook,
+
+131
+00:08:06.634 --> 00:08:07.740
+que vimos en el vídeo cuatro.
+
+132
+00:08:07.780 --> 00:08:12.729
+Pero con un detalle. El texto que un
+hook añadió a mitad de sesión se guarda,
+
+133
+00:08:12.769 --> 00:08:16.654
+y al reanudar se repite tal cual,
+sin volver a ejecutar el hook:
+
+134
+00:08:16.694 --> 00:08:19.844
+una fecha o un commit
+que metió quedan viejos.
+
+135
+00:08:19.884 --> 00:08:23.564
+El hook de inicio de sesión, en cambio,
+sí vuelve a ejecutarse al reanudar,
+
+136
+00:08:23.604 --> 00:08:26.104
+y ese es el sitio para
+refrescar el contexto.
+
+137
+00:08:31.396 --> 00:08:35.746
+Martes por la tarde. Con el análisis al
+día, el equipo quiere rehacer el cálculo
+
+138
+00:08:35.786 --> 00:08:39.211
+del envío para que no
+compense inflar pedidos.
+
+139
+00:08:39.251 --> 00:08:43.746
+Hay dos ideas. Una: mantener el envío
+gratis por umbral, pero descontarlo del
+
+140
+00:08:43.786 --> 00:08:47.326
+reembolso si una devolución
+deja el pedido por debajo.
+
+141
+00:08:47.366 --> 00:08:50.696
+Otra: quitar el umbral y cobrar
+a todos una tarifa plana baja.
+
+142
+00:08:51.390 --> 00:08:56.018
+Las dos parten del mismo sitio: todo lo
+que el agente ya sabe de las devoluciones.
+
+143
+00:08:56.058 --> 00:08:58.918
+Si las pruebas una detrás de
+otra en la misma conversación,
+
+144
+00:08:58.958 --> 00:09:00.408
+la primera condiciona a la
+
+145
+00:09:00.948 --> 00:09:05.234
+segunda. Y si abres dos sesiones nuevas,
+cada una tiene que volver a analizarlo
+
+146
+00:09:05.274 --> 00:09:08.628
+todo. Lo que quieres es copiar la
+conversación hasta aquí y seguir por dos
+
+147
+00:09:08.668 --> 00:09:11.008
+caminos distintos. Eso es bifurcar.
+
+148
+00:09:11.509 --> 00:09:15.179
+Bifurcar crea una sesión nueva que
+empieza con una copia del historial de la
+
+149
+00:09:15.219 --> 00:09:18.449
+original. La copia tiene
+su propio identificador.
+
+150
+00:09:18.489 --> 00:09:21.885
+La original no se toca: conserva
+su identificador y su historial,
+
+151
+00:09:21.925 --> 00:09:24.109
+y puedes volver a ella cuando quieras.
+
+152
+00:09:24.149 --> 00:09:27.219
+Al final tienes sesiones independientes,
+que reanudas por separado.
+
+153
+00:09:27.866 --> 00:09:30.960
+En Claude Code, dentro de la
+sesión, tienes el comando branch,
+
+154
+00:09:31.000 --> 00:09:34.175
+con un nombre si quieres. Copia
+la conversación hasta ese punto,
+
+155
+00:09:34.215 --> 00:09:37.390
+te cambia a la copia y te
+enseña los dos identificadores:
+
+156
+00:09:37.430 --> 00:09:39.460
+el de la rama y el de la original.
+
+157
+00:09:39.500 --> 00:09:43.700
+Desde la terminal, añades la opción
+fork session a resume o a continue.
+
+158
+00:09:44.082 --> 00:09:47.742
+Por código es la misma opción resume,
+con el identificador de la base,
+
+159
+00:09:47.782 --> 00:09:50.018
+más fork session a verdadero.
+
+160
+00:09:50.058 --> 00:09:53.380
+El identificador de la rama lo lees,
+como siempre, del result message,
+
+161
+00:09:53.420 --> 00:09:57.752
+y es distinto del original. En la
+demo lanzamos las dos ramas a la vez,
+
+162
+00:09:57.792 --> 00:10:01.282
+cada una con su encargo, y les ponemos
+nombre para encontrarlas después.
+
+163
+00:10:02.046 --> 00:10:04.745
+Y ahora, la advertencia
+más importante del vídeo.
+
+164
+00:10:04.785 --> 00:10:07.682
+Bifurcar copia la
+conversación, no los ficheros.
+
+165
+00:10:07.722 --> 00:10:11.625
+Si una rama edita el cálculo del envío,
+ese cambio es real para todas las sesiones
+
+166
+00:10:11.665 --> 00:10:13.511
+que trabajan en la misma carpeta.
+
+167
+00:10:13.551 --> 00:10:16.735
+Dos ramas que editan el mismo
+fichero se pisan el trabajo.
+
+168
+00:10:17.318 --> 00:10:21.048
+Por eso, en la demo, las
+ramas son de solo lectura:
+
+169
+00:10:21.118 --> 00:10:24.126
+cada una escribe su propuesta
+y sus tests en la respuesta,
+
+170
+00:10:24.166 --> 00:10:27.838
+sin tocar nada. Si de verdad
+quieres que cada rama cambie código,
+
+171
+00:10:27.878 --> 00:10:30.898
+dale a cada una su propia
+copia del repositorio.
+
+172
+00:10:30.938 --> 00:10:34.728
+Para eso están los worktrees: sesiones
+en paralelo, cada una en su rama de git.
+
+173
+00:10:35.440 --> 00:10:40.170
+Con las dos propuestas delante, comparas
+como compararías dos presupuestos:
+
+174
+00:10:40.210 --> 00:10:44.450
+qué tests proponen, qué casos
+cubren, cuánto código tocan.
+
+175
+00:10:44.490 --> 00:10:46.770
+La que gane la sigues reanudando su rama.
+
+176
+00:10:46.810 --> 00:10:50.320
+La otra no estorba: se queda en la lista
+con su nombre, por si mañana hace falta.
+
+177
+00:10:50.771 --> 00:10:54.991
+Un último aviso. Si reanudas la misma
+sesión en dos terminales a la vez,
+
+178
+00:10:55.031 --> 00:10:59.931
+sin bifurcar, las dos escriben en el mismo
+historial, y cuando vuelvas a ella pueden
+
+179
+00:10:59.971 --> 00:11:02.191
+faltar mensajes de una de las dos.
+
+180
+00:11:02.231 --> 00:11:05.851
+Para seguir dos caminos a la vez,
+la respuesta es siempre la misma:
+
+181
+00:11:06.031 --> 00:11:06.931
+bifurca cada uno.
+
+182
+00:11:12.110 --> 00:11:17.240
+Jueves. Han pasado cosas. El miércoles se
+volvieron a exportar las devoluciones con
+
+183
+00:11:17.280 --> 00:11:22.120
+el mes completo. El equipo eligió la
+tarifa plana, y el fichero del envío está
+
+184
+00:11:22.160 --> 00:11:27.295
+reescrito. Y la sesión del lunes arrastra
+lecturas de datos que ya no son los de
+
+185
+00:11:27.335 --> 00:11:31.120
+ahora, dos ramas de discusión y
+alguna hipótesis que se descartó.
+
+186
+00:11:32.167 --> 00:11:34.197
+Podrías reanudar y mandar un aviso largo:
+
+187
+00:11:34.237 --> 00:11:37.644
+esto cambió, esto también, y esto otro.
+
+188
+00:11:37.697 --> 00:11:40.687
+Pero cuando el aviso ocupa
+más que lo que sigue valiendo,
+
+189
+00:11:40.727 --> 00:11:44.917
+reanudar deja de compensar. El agente
+tendría delante muchos resultados de
+
+190
+00:11:44.957 --> 00:11:48.187
+herramienta viejos y una
+lista de correcciones encima.
+
+191
+00:11:48.242 --> 00:11:52.497
+Y en cada paso tendría que acordarse
+de qué parte de lo que ve ya no vale.
+
+192
+00:11:52.929 --> 00:11:56.837
+Una sesión nueva con un resumen
+estructurado evita ese problema.
+
+193
+00:11:56.877 --> 00:12:01.329
+El agente empieza solo con lo que sigue
+siendo cierto, escrito de forma ordenada,
+
+194
+00:12:01.369 --> 00:12:03.638
+y lee los ficheros de hoy por primera vez.
+
+195
+00:12:03.678 --> 00:12:06.892
+No hay un resultado viejo
+compitiendo con uno nuevo.
+
+196
+00:12:06.932 --> 00:12:11.339
+Esa es la razón de fondo: no le pides que
+olvide, le das menos cosas que olvidar.
+
+197
+00:12:11.849 --> 00:12:15.526
+La documentación va en la misma línea,
+a noviembre de dos mil veintiséis,
+
+198
+00:12:15.566 --> 00:12:20.009
+cada página por su motivo. La de sesiones
+del SDK, para retomar trabajo en otra
+
+199
+00:12:20.049 --> 00:12:22.759
+máquina, propone no depender de reanudar:
+
+200
+00:12:22.799 --> 00:12:27.049
+guardar los resultados, las decisiones y
+los cambios, y pasarlos al prompt de una
+
+201
+00:12:27.089 --> 00:12:31.277
+sesión nueva. Y la guía de prompts
+dice que, al limpiar el contexto,
+
+202
+00:12:31.317 --> 00:12:34.779
+a veces conviene empezar con una
+ventana nueva en lugar de compactar,
+
+203
+00:12:34.819 --> 00:12:37.239
+porque el estado se recupera
+bien desde los ficheros.
+
+204
+00:12:38.025 --> 00:12:40.245
+Claude Code añade un motivo distinto.
+
+205
+00:12:40.285 --> 00:12:44.415
+Si has corregido lo mismo dos veces y
+sigue mal, una tercera corrección solo
+
+206
+00:12:44.455 --> 00:12:49.145
+suma intentos fallidos a una conversación
+que el modelo vuelve a leer entera.
+
+207
+00:12:49.185 --> 00:12:53.025
+Mejor limpiar y escribir una petición
+nueva que recoja lo aprendido.
+
+208
+00:12:53.065 --> 00:12:57.030
+El comando clear empieza con el contexto
+vacío y guarda la sesión anterior,
+
+209
+00:12:57.070 --> 00:12:58.755
+que puedes reanudar después.
+
+210
+00:12:59.252 --> 00:13:03.012
+¿Qué lleva el resumen? En la
+demo, seis apartados fijos.
+
+211
+00:13:03.052 --> 00:13:05.152
+El objetivo de la investigación.
+
+212
+00:13:05.192 --> 00:13:08.062
+Los hechos comprobados, cada
+uno con su fuente y su fecha.
+
+213
+00:13:08.102 --> 00:13:11.122
+Lo descartado y por qué, para
+que nadie lo vuelva a probar.
+
+214
+00:13:11.162 --> 00:13:14.982
+Las decisiones tomadas. Lo que ya no vale,
+con los ficheros que hay que volver a
+
+215
+00:13:15.022 --> 00:13:16.572
+leer. Y el siguiente paso.
+
+216
+00:13:17.022 --> 00:13:19.142
+Lo de estructurado no es por estética.
+
+217
+00:13:19.182 --> 00:13:22.882
+Con apartados fijos, quien escribe el
+resumen no se deja nada importante,
+
+218
+00:13:22.922 --> 00:13:24.962
+y el agente sabe dónde mirar.
+
+219
+00:13:25.002 --> 00:13:28.502
+La fuente y la fecha de cada
+hecho le dicen cuánto fiarse.
+
+220
+00:13:28.542 --> 00:13:31.562
+Y el apartado de lo que ya
+no vale es el que más ayuda:
+
+221
+00:13:31.602 --> 00:13:35.922
+convierte un historial confuso en una
+lista corta de cosas por comprobar.
+
+222
+00:13:36.797 --> 00:13:41.257
+¿Quién lo escribe? Puedes pedírselo a
+la propia sesión vieja antes de dejarla,
+
+223
+00:13:41.297 --> 00:13:45.059
+con una petición que reanuda
+y solo pide el resumen.
+
+224
+00:13:45.099 --> 00:13:46.897
+Pero revísalo tú antes de usarlo.
+
+225
+00:13:46.937 --> 00:13:50.647
+Si el resumen arrastra un dato viejo,
+la sesión nueva lo hereda como si fuera
+
+226
+00:13:50.687 --> 00:13:53.577
+cierto, y ahora sin ninguna
+pista de que no lo es.
+
+227
+00:13:54.082 --> 00:13:56.824
+El script del jueves no reanuda nada.
+
+228
+00:13:56.864 --> 00:14:01.612
+Lee el resumen, comprueba que están los
+seis apartados, monta la primera petición
+
+229
+00:14:01.652 --> 00:14:05.922
+con el resumen dentro y lanza
+una consulta normal, sin resume.
+
+230
+00:14:05.962 --> 00:14:09.322
+A la sesión nueva le damos otro
+nombre, devoluciones jueves.
+
+231
+00:14:09.362 --> 00:14:11.956
+La del lunes sigue ahí, por
+si hay que consultar algo.
+
+232
+00:14:17.237 --> 00:14:19.517
+Juntemos todo en una decisión.
+
+233
+00:14:19.557 --> 00:14:23.067
+La pregunta no es cuánto tiempo ha
+pasado, sino cuánto de lo que hay en la
+
+234
+00:14:23.107 --> 00:14:25.157
+conversación sigue valiendo.
+
+235
+00:14:25.197 --> 00:14:28.437
+Si vale casi todo, reanudar
+es lo mejor que tienes.
+
+236
+00:14:28.477 --> 00:14:31.771
+Si buena parte está vieja, un
+resumen y una sesión nueva.
+
+237
+00:14:32.210 --> 00:14:36.000
+Reanuda cuando el análisis sigue en
+pie y han cambiado pocos ficheros,
+
+238
+00:14:36.040 --> 00:14:38.870
+que puedes nombrar y
+explicar en un aviso corto.
+
+239
+00:14:38.910 --> 00:14:42.640
+Ese fue nuestro martes: un
+fichero, una línea de explicación,
+
+240
+00:14:42.680 --> 00:14:44.680
+y el resto del trabajo intacto.
+
+241
+00:14:44.720 --> 00:14:48.450
+Reanudar ahorra volver a leer y volver
+a razonar lo que ya estaba bien.
+
+242
+00:14:48.927 --> 00:14:52.727
+Empieza de nuevo cuando los resultados de
+herramienta del historial ya no describen
+
+243
+00:14:52.767 --> 00:14:58.457
+el mundo: datos reexportados, ficheros
+reescritos, decisiones que han dado la
+
+244
+00:14:58.497 --> 00:15:02.537
+vuelta. También cuando la conversación
+arrastra intentos fallidos o caminos
+
+245
+00:15:02.577 --> 00:15:05.476
+descartados que distraen
+más de lo que ayudan.
+
+246
+00:15:05.516 --> 00:15:09.107
+Y recuerda que reanudar no sale gratis:
+cada petición vuelve a mandar la
+
+247
+00:15:09.147 --> 00:15:11.847
+conversación entera.
+Ese fue nuestro jueves.
+
+248
+00:15:12.875 --> 00:15:16.435
+Y bifurca cuando el pasado vale
+y lo que no sabes es el futuro:
+
+249
+00:15:16.475 --> 00:15:19.290
+dos maneras de seguir
+desde el mismo punto.
+
+250
+00:15:19.608 --> 00:15:22.400
+Una regla práctica para cada
+vez que vuelvas a un trabajo:
+
+251
+00:15:22.670 --> 00:15:26.750
+antes de escribir nada, pregúntate
+qué ha cambiado desde la última vez.
+
+252
+00:15:26.790 --> 00:15:29.353
+Si cabe en un párrafo, reanuda y díselo.
+
+253
+00:15:29.393 --> 00:15:32.025
+Si no cabe, resume y empieza de nuevo.
+
+254
+00:15:37.265 --> 00:15:41.141
+Cuatro ideas para llevarte. Una
+sesión guarda la conversación,
+
+255
+00:15:41.181 --> 00:15:46.275
+no los ficheros. Reanudar con
+nombre te devuelve todo el contexto,
+
+256
+00:15:46.315 --> 00:15:48.295
+y lo que haya cambiado se
+
+257
+00:15:48.842 --> 00:15:52.325
+lo dices tú. Bifurcar copia la
+conversación para probar dos caminos,
+
+258
+00:15:52.365 --> 00:15:55.086
+pero los ficheros siguen
+siendo los mismos.
+
+259
+00:15:55.126 --> 00:15:58.495
+Y cuando lo viejo pesa más que lo que
+vale, un resumen estructurado y una sesión
+
+260
+00:15:58.535 --> 00:15:59.435
+nueva.
+
+261
+00:16:00.765 --> 00:16:03.395
+Tres preguntas para
+comprobar que lo tienes.
+
+262
+00:16:03.435 --> 00:16:07.945
+Una: reanudas una sesión del viernes
+y sabes que alguien cambió dos de los
+
+263
+00:16:07.985 --> 00:16:12.095
+ficheros que analizó; ¿qué
+escribes en tu primer mensaje?
+
+264
+00:16:12.135 --> 00:16:16.785
+Dos: bifurcas para probar dos
+refactorizaciones y las dos ramas editan
+
+265
+00:16:16.825 --> 00:16:20.353
+el mismo fichero; ¿qué
+pasa y cómo lo evitas?
+
+266
+00:16:20.393 --> 00:16:24.370
+Tres: ¿qué apartado del resumen le
+ahorra más errores a la sesión nueva,
+
+267
+00:16:24.410 --> 00:16:25.310
+y por qué?
+
+268
+00:16:25.470 --> 00:16:30.773
+La práctica. Abre una sesión con nombre
+sobre un proyecto tuyo y pide un análisis.
+
+269
+00:16:30.813 --> 00:16:35.105
+Ciérrala, cambia un fichero de los
+que leyó y bifúrcala dos veces:
+
+270
+00:16:35.145 --> 00:16:38.703
+en una rama reanudas sin
+avisar, en la otra avisando.
+
+271
+00:16:38.743 --> 00:16:43.710
+Compara las respuestas. Después escribe el
+resumen con los seis apartados y empieza
+
+272
+00:16:43.750 --> 00:16:45.366
+con él una sesión nueva.
+
+273
+00:16:46.217 --> 00:16:50.313
+En el siguiente vídeo empezamos un
+bloque nuevo, el de las herramientas.
+
+274
+00:16:50.353 --> 00:16:53.647
+Y lo empezamos por lo básico: cómo
+escribir una herramienta para que el
+
+275
+00:16:53.687 --> 00:16:56.007
+modelo la elija bien, justo cuando toca.

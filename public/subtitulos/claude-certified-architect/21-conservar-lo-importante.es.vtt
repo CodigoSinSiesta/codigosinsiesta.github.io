@@ -1,0 +1,1514 @@
+WEBVTT
+Kind: captions
+Language: es
+
+1
+00:00:10.270 --> 00:00:13.850
+Código Sin Siesta. Preparando
+Claude Certified Architect,
+
+2
+00:00:13.890 --> 00:00:18.040
+Foundations. Vídeo veintiuno:
+conservar lo importante.
+
+3
+00:00:23.355 --> 00:00:25.605
+Tienes un agente de
+soporte que funciona bien.
+
+4
+00:00:25.645 --> 00:00:29.637
+Contesta preguntas sueltas, consulta
+pedidos, tramita devoluciones.
+
+5
+00:00:29.677 --> 00:00:34.193
+Y un día, en una conversación larga, le
+dice a una clienta que le van a devolver
+
+6
+00:00:34.233 --> 00:00:37.855
+«el importe acordado». No dice
+cuánto, porque ya no lo sabe.
+
+7
+00:00:38.410 --> 00:00:42.930
+Ese fallo no es del modelo. Es de cómo
+se construye lo que el modelo lee en cada
+
+8
+00:00:42.970 --> 00:00:47.670
+vuelta. De eso va este vídeo: de qué se
+pierde cuando una conversación crece o se
+
+9
+00:00:47.710 --> 00:00:51.260
+resume, y de cómo guardar aparte
+los datos que no se pueden perder.
+
+10
+00:00:51.784 --> 00:00:54.044
+Empezamos por la regla
+que lo explica todo.
+
+11
+00:00:54.084 --> 00:00:56.124
+La API de mensajes no guarda estado.
+
+12
+00:00:56.164 --> 00:00:57.764
+No recuerda la llamada anterior.
+
+13
+00:00:57.804 --> 00:01:01.717
+En cada petición mandas la conversación
+entera, desde el primer mensaje,
+
+14
+00:01:01.757 --> 00:01:03.664
+y con eso responde el modelo.
+
+15
+00:01:03.704 --> 00:01:06.284
+Lo que no va en la petición,
+para el modelo no existe.
+
+16
+00:01:06.982 --> 00:01:09.442
+Por eso mandar el historial
+completo no es un capricho.
+
+17
+00:01:09.482 --> 00:01:13.062
+Si en el turno veinte envías solo la
+última pregunta, el modelo no sabe de qué
+
+18
+00:01:13.102 --> 00:01:15.982
+pedido hablas ni qué
+prometiste en el turno ocho.
+
+19
+00:01:16.022 --> 00:01:20.192
+La coherencia de una conversación la pones
+tú, reenviando todo lo anterior cada vez.
+
+20
+00:01:20.719 --> 00:01:25.399
+Y eso tiene un coste. Todo lo que
+mandas cuenta en la ventana de contexto:
+
+21
+00:01:25.439 --> 00:01:30.249
+el prompt de sistema, cada mensaje, las
+definiciones de las herramientas y también
+
+22
+00:01:30.289 --> 00:01:31.898
+los resultados que devuelven.
+
+23
+00:01:31.938 --> 00:01:35.679
+Cada turno nuevo hace la petición
+un poco más grande que la anterior.
+
+24
+00:01:36.622 --> 00:01:41.382
+Nuestro caso de hoy. Lucía escribe al
+soporte de la tienda por dos asuntos.
+
+25
+00:01:41.422 --> 00:01:46.135
+El pedido mil cuarenta y dos le llegó con
+una taza rota, y quiere devolver solo la
+
+26
+00:01:46.175 --> 00:01:49.922
+taza. Y el pedido mil cuarenta y tres,
+unos auriculares que son un regalo,
+
+27
+00:01:49.962 --> 00:01:50.862
+va con retraso.
+
+28
+00:01:52.032 --> 00:01:54.952
+En la conversación quedan
+cerradas dos cosas.
+
+29
+00:01:54.992 --> 00:01:58.922
+Una devolución parcial de doce euros con
+noventa, a la misma tarjeta y no en un
+
+30
+00:01:58.962 --> 00:02:03.895
+vale. Y una fecha: los auriculares llegan
+el viernes veintisiete de noviembre.
+
+31
+00:02:03.935 --> 00:02:07.122
+Después Lucía sigue preguntando,
+por la dirección, por la factura,
+
+32
+00:02:07.162 --> 00:02:09.362
+por si tiene que mandar la taza.
+
+33
+00:02:09.512 --> 00:02:10.712
+La conversación se alarga.
+
+34
+00:02:11.259 --> 00:02:15.699
+El plan es este. Primero, ver qué les pasa
+a esos dos datos cuando la conversación se
+
+35
+00:02:15.739 --> 00:02:20.119
+resume. Después, por qué la posición y
+los resultados de herramienta agravan el
+
+36
+00:02:20.159 --> 00:02:23.159
+problema. Y luego construir tres defensas:
+
+37
+00:02:23.199 --> 00:02:27.609
+un bloque de hechos del caso, un recorte
+de lo que devuelven las herramientas,
+
+38
+00:02:27.649 --> 00:02:30.509
+y un formato para pasar
+datos de un agente a otro.
+
+39
+00:02:35.873 --> 00:02:39.328
+Cuando la conversación ya no
+cabe, o empieza a salir cara,
+
+40
+00:02:39.368 --> 00:02:41.693
+la solución de siempre es resumir.
+
+41
+00:02:41.853 --> 00:02:45.402
+Coges los turnos antiguos, pides
+un resumen y, a partir de ahí,
+
+42
+00:02:45.442 --> 00:02:48.249
+mandas el resumen en
+lugar de esos mensajes.
+
+43
+00:02:48.289 --> 00:02:50.063
+Los turnos recientes se quedan tal cual.
+
+44
+00:02:51.009 --> 00:02:54.769
+El problema es qué entiende
+un resumen por importante.
+
+45
+00:02:54.809 --> 00:02:58.639
+Un resumen cuenta la historia:
+quién escribió, qué le pasaba,
+
+46
+00:02:58.679 --> 00:03:02.859
+cómo quedó. Y para contar una
+historia, los datos exactos sobran.
+
+47
+00:03:02.899 --> 00:03:07.979
+Los importes, los porcentajes, las fechas
+y lo que el cliente dijo que esperaba
+
+48
+00:03:08.019 --> 00:03:10.129
+acaban convertidos en frases vagas.
+
+49
+00:03:10.562 --> 00:03:12.572
+Mira este resumen de nuestro caso.
+
+50
+00:03:12.612 --> 00:03:15.612
+Lo hemos escrito nosotros a mano,
+para enseñar la forma del problema;
+
+51
+00:03:15.652 --> 00:03:17.597
+no es la salida de ningún modelo.
+
+52
+00:03:17.637 --> 00:03:22.101
+Dice que un artículo llegó dañado
+y se acordó una devolución parcial.
+
+53
+00:03:22.141 --> 00:03:25.998
+Que el otro pedido va con retraso y
+tiene nueva fecha para esta semana.
+
+54
+00:03:26.038 --> 00:03:27.722
+Y que la clienta no quiere un vale.
+
+55
+00:03:28.914 --> 00:03:33.834
+Todo lo que dice es verdad. Y con él no se
+puede contestar a lo que Lucía pregunta a
+
+56
+00:03:33.874 --> 00:03:37.724
+continuación: cuánto me devolvéis
+exactamente y qué día llegan los
+
+57
+00:03:37.764 --> 00:03:42.114
+auriculares. Doce euros con noventa se
+ha quedado en una devolución parcial.
+
+58
+00:03:42.154 --> 00:03:44.994
+El viernes veintisiete, en esta semana.
+
+59
+00:03:45.034 --> 00:03:47.604
+Y los dos números de
+pedido han desaparecido.
+
+60
+00:03:48.205 --> 00:03:53.095
+Con cada etapa va a peor. La conversación
+sigue, vuelve a llenarse y se resume otra
+
+61
+00:03:53.135 --> 00:03:55.925
+vez: ahora se resume el resumen.
+
+62
+00:03:55.965 --> 00:03:59.325
+Lo que en la primera pasada era una
+devolución parcial, en la segunda puede
+
+63
+00:03:59.365 --> 00:04:02.005
+quedarse en una incidencia resuelta.
+
+64
+00:04:02.045 --> 00:04:05.705
+Cada pasada pule un poco más los
+detalles, y ninguna los devuelve.
+
+65
+00:04:06.913 --> 00:04:10.224
+Y cuando el dato ya no está en la
+petición, el modelo no tiene de dónde
+
+66
+00:04:10.264 --> 00:04:13.444
+sacarlo: no puede leer
+lo que no le mandas.
+
+67
+00:04:13.484 --> 00:04:16.504
+Qué contesta entonces lo
+veremos al ejecutar la demo.
+
+68
+00:04:16.544 --> 00:04:20.764
+Lo que sí sabemos ya es que la cifra
+exacta no puede salir de esa conversación.
+
+69
+00:04:21.244 --> 00:04:24.854
+La conclusión de este capítulo
+es una regla de diseño.
+
+70
+00:04:24.894 --> 00:04:28.494
+Un resumen sirve para conservar
+el hilo de la conversación.
+
+71
+00:04:28.534 --> 00:04:30.694
+No sirve para conservar datos.
+
+72
+00:04:30.764 --> 00:04:33.662
+Los datos que no se pueden perder
+tienen que vivir en otro sitio,
+
+73
+00:04:33.702 --> 00:04:35.044
+y enseguida vemos cuál.
+
+74
+00:04:40.406 --> 00:04:45.016
+Podrías pensar: entonces no resumo,
+lo mando todo, que la ventana
+
+75
+00:04:45.552 --> 00:04:47.995
+es grande. Hay dos razones
+para no fiarse de eso.
+
+76
+00:04:48.035 --> 00:04:52.926
+La primera tiene que ver con dónde queda
+cada dato dentro de una entrada larga.
+
+77
+00:04:52.966 --> 00:04:55.356
+La segunda, con qué es lo que la llena.
+
+78
+00:04:56.101 --> 00:05:00.571
+La guía del examen lo plantea así: en una
+entrada larga, el modelo aprovecha mejor
+
+79
+00:05:00.611 --> 00:05:04.896
+lo que está al principio y lo que está
+al final que lo que queda en medio.
+
+80
+00:05:04.936 --> 00:05:07.771
+A ese efecto se le suele llamar perdido
+
+81
+00:05:08.473 --> 00:05:12.530
+en el medio. En nuestro caso, la fecha
+prometida a Lucía se dijo en el turno
+
+82
+00:05:12.570 --> 00:05:15.971
+ocho, y cuanto más sigue la
+conversación, más enterrada queda.
+
+83
+00:05:16.534 --> 00:05:20.664
+Conviene saber qué dice la documentación,
+porque no dice exactamente eso.
+
+84
+00:05:20.704 --> 00:05:24.204
+En las páginas que hemos leído para este
+vídeo, a noviembre de dos mil veintiséis,
+
+85
+00:05:24.244 --> 00:05:27.464
+la expresión perdido
+en el medio no aparece.
+
+86
+00:05:27.504 --> 00:05:31.024
+Lo que aparece son dos ideas distintas,
+y merece la pena no mezclarlas.
+
+87
+00:05:31.776 --> 00:05:34.350
+La primera es de tamaño, no de posición.
+
+88
+00:05:34.390 --> 00:05:38.312
+La página sobre la ventana de contexto
+dice que, según crece el número de tokens,
+
+89
+00:05:38.352 --> 00:05:43.077
+bajan la precisión y la capacidad
+de recordar, y lo llama context rot.
+
+90
+00:05:43.117 --> 00:05:47.110
+Y saca una consecuencia: más
+contexto no es automáticamente mejor,
+
+91
+00:05:47.150 --> 00:05:50.388
+y elegir qué entra importa
+tanto como cuánto cabe.
+
+92
+00:05:50.788 --> 00:05:55.553
+La segunda es una recomendación de orden,
+para entradas con documentos largos.
+
+93
+00:05:55.593 --> 00:05:58.978
+La guía de buenas prácticas de prompts
+dice que pongas los documentos largos
+
+94
+00:05:59.018 --> 00:06:01.229
+arriba y la pregunta al final.
+
+95
+00:06:01.269 --> 00:06:05.918
+Y da un dato de sus propias pruebas: la
+pregunta al final puede mejorar la calidad
+
+96
+00:06:05.958 --> 00:06:09.708
+de la respuesta hasta un treinta por
+ciento, sobre todo con varios documentos.
+
+97
+00:06:10.223 --> 00:06:13.423
+Para diseñar, las tres cosas
+empujan en la misma dirección.
+
+98
+00:06:13.463 --> 00:06:16.983
+No dejes un dato crítico enterrado en
+mitad de un historial largo esperando que
+
+99
+00:06:17.023 --> 00:06:21.603
+el modelo lo encuentre. Si importa,
+súbelo a un sitio fijo y visible.
+
+100
+00:06:21.643 --> 00:06:23.133
+Y deja la pregunta para el final.
+
+101
+00:06:23.644 --> 00:06:26.354
+Segunda razón: qué llena el
+
+102
+00:06:26.831 --> 00:06:30.599
+contexto. En un agente con herramientas,
+cada consulta devuelve un bloque de datos,
+
+103
+00:06:30.639 --> 00:06:34.454
+ese bloque se queda en la conversación
+y se reenvía en todas las peticiones
+
+104
+00:06:34.494 --> 00:06:39.679
+siguientes. La documentación lo avisa: los
+resultados acumulados consumen la ventana,
+
+105
+00:06:39.719 --> 00:06:42.934
+y un agente de muchos turnos
+puede agotarla antes de terminar.
+
+106
+00:06:44.279 --> 00:06:47.883
+Mira el pedido mil cuarenta y dos tal
+como lo guarda el sistema de la tienda.
+
+107
+00:06:47.923 --> 00:06:51.851
+La clienta, la dirección, cada
+línea con su lote y su almacén,
+
+108
+00:06:51.891 --> 00:06:55.997
+el pago, cada movimiento del
+transportista, etiquetas internas.
+
+109
+00:06:56.037 --> 00:07:01.473
+Setenta y nueve campos. En texto,
+mil ochocientos sesenta caracteres.
+
+110
+00:07:01.513 --> 00:07:04.123
+Para contestar a Lucía
+hacen falta seis campos.
+
+111
+00:07:04.709 --> 00:07:08.979
+Y no se consulta una vez. En esta
+conversación el agente mira un pedido seis
+
+112
+00:07:09.019 --> 00:07:12.059
+veces, porque Lucía va
+y vuelve entre los dos.
+
+113
+00:07:12.099 --> 00:07:15.809
+Sin tocar nada, eso son nueve mil
+seiscientos cuarenta y cinco caracteres de
+
+114
+00:07:15.849 --> 00:07:18.059
+resultados dentro del historial.
+
+115
+00:07:18.099 --> 00:07:20.019
+Casi todo son datos que nadie ha pedido:
+
+116
+00:07:20.059 --> 00:07:23.789
+el lote de los filtros, el riesgo
+de fraude, la campaña de otoño.
+
+117
+00:07:24.576 --> 00:07:27.536
+Lo que gastas no guarda
+relación con lo que te aporta.
+
+118
+00:07:27.576 --> 00:07:31.786
+Mandas setenta y nueve campos
+en cada petición para usar seis.
+
+119
+00:07:31.826 --> 00:07:36.276
+Y los campos de más no son neutros: son
+el relleno que entierra el dato que sí
+
+120
+00:07:36.316 --> 00:07:39.176
+importaba, y el que adelanta el
+momento de tener que resumir.
+
+121
+00:07:44.507 --> 00:07:49.657
+Vamos con el arreglo. La idea es separar
+dos cosas que hasta ahora viajaban juntas:
+
+122
+00:07:49.697 --> 00:07:51.957
+la conversación y los hechos.
+
+123
+00:07:51.997 --> 00:07:53.867
+La conversación puede resumirse.
+
+124
+00:07:53.907 --> 00:07:58.196
+Los hechos, no. Así que los hechos salen
+del historial y van a un bloque propio,
+
+125
+00:07:58.236 --> 00:08:00.907
+que mantiene tu programa y
+que entra en cada petición.
+
+126
+00:08:01.392 --> 00:08:04.776
+Un hecho del caso es un dato
+en el que, si cambia una cifra,
+
+127
+00:08:04.816 --> 00:08:07.747
+cambia la respuesta. El
+importe de la devolución.
+
+128
+00:08:07.787 --> 00:08:10.475
+La fecha prometida. El número de pedido.
+
+129
+00:08:10.515 --> 00:08:13.007
+La vía del reembolso que pidió la clienta.
+
+130
+00:08:13.047 --> 00:08:16.392
+No entra ahí que Lucía saludó,
+ni que preguntó por la factura.
+
+131
+00:08:16.922 --> 00:08:19.933
+En la demo, cada hecho son cuatro cosas:
+
+132
+00:08:19.974 --> 00:08:24.805
+el dato, su valor, de
+dónde sale y de qué día es.
+
+133
+00:08:24.845 --> 00:08:29.275
+Importe a devolver, doce euros
+con noventa, sistema de pedidos,
+
+134
+00:08:29.315 --> 00:08:33.382
+veintitrés de noviembre. El origen
+y la fecha parecen burocracia,
+
+135
+00:08:33.422 --> 00:08:37.892
+pero son lo que te deja saber, tres días
+después, si ese dato sigue siendo de fiar.
+
+136
+00:08:39.259 --> 00:08:43.358
+¿Quién rellena el bloque? Tu programa,
+en el momento en que el dato aparece.
+
+137
+00:08:43.398 --> 00:08:47.398
+No el resumen, después. El importe se
+apunta cuando la herramienta de pedidos lo
+
+138
+00:08:47.438 --> 00:08:52.001
+devuelve. La fecha prometida, cuando se
+ejecuta la herramienta que reprograma el
+
+139
+00:08:52.041 --> 00:08:55.208
+envío. Las promesas y las
+aprobaciones pasan por herramientas,
+
+140
+00:08:55.248 --> 00:08:57.138
+así que tu código las ve pasar.
+
+141
+00:08:57.696 --> 00:09:00.646
+Segunda decisión: una capa por incidencia.
+
+142
+00:09:00.686 --> 00:09:05.476
+Lucía tiene dos asuntos abiertos, y si
+mezclas sus datos en una sola lista acabas
+
+143
+00:09:05.516 --> 00:09:08.376
+con un importe que no
+sabes de qué pedido es.
+
+144
+00:09:08.416 --> 00:09:12.696
+En el bloque, cada incidencia tiene su
+sección, con su número de pedido y su
+
+145
+00:09:12.736 --> 00:09:17.426
+tipo: devolución parcial del mil cuarenta
+y dos, retraso del mil cuarenta y tres.
+
+146
+00:09:18.113 --> 00:09:19.960
+Así queda el bloque de nuestro caso.
+
+147
+00:09:20.000 --> 00:09:23.296
+Dos incidencias, cinco hechos,
+cuatrocientos cincuenta y cuatro
+
+148
+00:09:23.336 --> 00:09:28.718
+caracteres. Menos de la cuarta parte de
+lo que ocupa un solo pedido sin recortar.
+
+149
+00:09:28.758 --> 00:09:31.775
+Y dentro está lo que el
+resumen había perdido:
+
+150
+00:09:31.815 --> 00:09:34.156
+los doce euros con noventa y
+el veintisiete de noviembre,
+
+151
+00:09:34.196 --> 00:09:35.726
+cada uno con su número de pedido.
+
+152
+00:09:36.419 --> 00:09:41.059
+Falta decidir dónde va. En la demo,
+la petición se monta siempre igual.
+
+153
+00:09:41.099 --> 00:09:44.259
+Arriba, el prompt de sistema:
+primero las instrucciones y,
+
+154
+00:09:44.299 --> 00:09:45.919
+detrás, el bloque
+
+155
+00:09:46.434 --> 00:09:49.491
+de hechos. Después, los mensajes:
+el resumen de lo antiguo,
+
+156
+00:09:49.531 --> 00:09:53.909
+los últimos turnos tal cual y, al final
+del todo, la pregunta de la clienta.
+
+157
+00:09:54.756 --> 00:09:57.196
+Fíjate en lo que consigue ese orden.
+
+158
+00:09:57.396 --> 00:10:02.076
+Los hechos están al principio, en un
+sitio fijo, y la pregunta está al final.
+
+159
+00:10:02.116 --> 00:10:05.746
+El resumen puede ser todo lo vago que
+quiera, porque ya no le pedimos que
+
+160
+00:10:05.786 --> 00:10:09.216
+conserve cifras. Y cuando la
+conversación se vuelva a resumir,
+
+161
+00:10:09.256 --> 00:10:12.840
+el bloque no pasa por ese resumen:
+lo vuelve a escribir tu programa,
+
+162
+00:10:12.880 --> 00:10:13.780
+entero.
+
+163
+00:10:14.292 --> 00:10:17.833
+Hay una condición: el bloque
+se actualiza, no se acumula.
+
+164
+00:10:17.873 --> 00:10:22.253
+Si la entrega se retrasa otra vez, la
+fecha prometida se sustituye en su sitio,
+
+165
+00:10:22.293 --> 00:10:24.443
+con su nuevo origen y su nueva fecha.
+
+166
+00:10:24.483 --> 00:10:27.553
+Un bloque de hechos con dos fechas
+distintas para la misma entrega es peor
+
+167
+00:10:27.593 --> 00:10:28.913
+que no tener bloque.
+
+168
+00:10:29.408 --> 00:10:33.608
+La demo hace dos pruebas. Primero le pide
+al modelo que resuma la parte antigua de
+
+169
+00:10:33.648 --> 00:10:37.014
+la conversación, para ver qué
+conserva un resumen de verdad.
+
+170
+00:10:37.054 --> 00:10:41.008
+Después hace la misma pregunta dos
+veces sobre el resumen vago de antes:
+
+171
+00:10:41.048 --> 00:10:44.248
+una sin el bloque de hechos y otra con él.
+
+172
+00:10:44.288 --> 00:10:47.518
+Todavía no la hemos ejecutado, así
+que no adelantamos qué contesta.
+
+173
+00:10:47.558 --> 00:10:50.828
+Lo que hay que mirar es si aparecen los
+doce euros con noventa y el veintisiete de
+
+174
+00:10:50.868 --> 00:10:51.928
+noviembre.
+
+175
+00:10:57.261 --> 00:10:59.741
+El bloque de hechos
+protege lo que importa.
+
+176
+00:10:59.781 --> 00:11:02.021
+Ahora toca dejar de
+meter lo que no importa.
+
+177
+00:11:02.061 --> 00:11:06.091
+Y el sitio para hacerlo es la frontera:
+el momento en que el resultado de una
+
+178
+00:11:06.131 --> 00:11:08.381
+herramienta va a entrar
+en la conversación.
+
+179
+00:11:08.421 --> 00:11:10.551
+Una vez dentro, se reenvía siempre.
+
+180
+00:11:11.061 --> 00:11:13.471
+En la demo es una función de una línea.
+
+181
+00:11:13.511 --> 00:11:16.700
+Hay una lista con los campos que
+el agente necesita para razonar:
+
+182
+00:11:16.740 --> 00:11:22.781
+número, estado, total, entrega prevista,
+y el estado y el importe de la devolución.
+
+183
+00:11:22.821 --> 00:11:26.451
+La función recortar se queda
+con esos y deja fuera el resto.
+
+184
+00:11:26.491 --> 00:11:29.181
+Lo que entra en la conversación
+es el resultado ya recortado.
+
+185
+00:11:29.683 --> 00:11:31.863
+Las cifras salen de ejecutar el código.
+
+186
+00:11:31.903 --> 00:11:36.193
+El pedido mil cuarenta y dos pasa
+de setenta y nueve campos a seis,
+
+187
+00:11:36.233 --> 00:11:40.183
+y de mil ochocientos sesenta
+caracteres a ciento sesenta y tres.
+
+188
+00:11:40.223 --> 00:11:44.437
+Las seis consultas de la conversación
+pasan de nueve mil seiscientos cuarenta y
+
+189
+00:11:44.477 --> 00:11:46.523
+cinco caracteres a
+novecientos cincuenta y siete.
+
+190
+00:11:46.563 --> 00:11:47.713
+Una décima parte.
+
+191
+00:11:48.228 --> 00:11:51.412
+La documentación pide lo mismo
+cuando habla de diseñar herramientas:
+
+192
+00:11:51.452 --> 00:11:54.928
+que sus respuestas traigan solo lo que
+tiene valor, con los campos que el modelo
+
+193
+00:11:54.968 --> 00:11:59.388
+necesita para decidir el paso siguiente,
+porque las respuestas hinchadas gastan
+
+194
+00:11:59.428 --> 00:12:02.668
+contexto y hacen más difícil
+encontrar lo que importa.
+
+195
+00:12:02.708 --> 00:12:05.073
+Si la herramienta es tuya, recorta dentro.
+
+196
+00:12:05.113 --> 00:12:07.008
+Si no lo es, recorta al recibir.
+
+197
+00:12:07.700 --> 00:12:12.427
+Una precaución. Recortar es
+decidir qué no va a ver el modelo,
+
+198
+00:12:12.467 --> 00:12:15.062
+así que la lista de campos
+depende de la tarea.
+
+199
+00:12:15.102 --> 00:12:17.540
+Para una devolución hace falta el importe;
+
+200
+00:12:17.580 --> 00:12:20.394
+para una queja sobre el reparto,
+los movimientos del transportista.
+
+201
+00:12:20.434 --> 00:12:24.824
+Si el agente necesita algo que
+has quitado, que pueda pedirlo:
+
+202
+00:12:24.990 --> 00:12:29.412
+mejor una segunda consulta concreta que
+setenta y nueve campos por si acaso.
+
+203
+00:12:29.832 --> 00:12:33.032
+Quedan dos puntos que tienen
+que ver con varios agentes.
+
+204
+00:12:33.072 --> 00:12:36.512
+No vamos a entrar en cómo se coordinan,
+que es materia de otros vídeos.
+
+205
+00:12:36.552 --> 00:12:41.432
+Solo en qué se pasan. Imagina el
+soporte de la tienda partido en dos:
+
+206
+00:12:41.472 --> 00:12:45.452
+un agente que busca en los pedidos y otro
+que redacta la respuesta a la clienta.
+
+207
+00:12:45.947 --> 00:12:50.107
+El que busca trabaja con los pedidos
+enteros, en su propio contexto.
+
+208
+00:12:50.147 --> 00:12:54.027
+El que redacta no los ve: solo
+recibe lo que el primero le devuelve.
+
+209
+00:12:54.067 --> 00:12:59.147
+Su contexto es pequeño a propósito, y por
+eso lo que le llega tiene que ser denso.
+
+210
+00:12:59.187 --> 00:13:00.867
+Datos, no un relato.
+
+211
+00:13:01.334 --> 00:13:04.902
+El error típico es que el primer
+agente devuelva su razonamiento.
+
+212
+00:13:04.942 --> 00:13:08.149
+He consultado el pedido, he
+visto que había una devolución,
+
+213
+00:13:08.189 --> 00:13:10.774
+parece que el importe
+corresponde a la taza.
+
+214
+00:13:10.814 --> 00:13:15.444
+Tres párrafos para un dato. El segundo
+agente tiene que leerlos enteros y volver
+
+215
+00:13:15.484 --> 00:13:19.224
+a sacar la cifra de una frase, que es
+la misma operación en la que un resumen
+
+216
+00:13:19.264 --> 00:13:20.374
+pierde cifras.
+
+217
+00:13:20.890 --> 00:13:23.850
+La alternativa es pedirle
+datos estructurados.
+
+218
+00:13:23.890 --> 00:13:27.500
+En la demo, el agente que busca tiene
+que contestar con un JSON que cumple un
+
+219
+00:13:27.540 --> 00:13:32.170
+esquema: una lista de hallazgos, y cada
+hallazgo con seis campos obligatorios.
+
+220
+00:13:32.210 --> 00:13:37.090
+Pedido, dato, valor,
+origen, fecha y método.
+
+221
+00:13:37.130 --> 00:13:39.850
+En ese formato no hay sitio para
+un párrafo de explicaciones.
+
+222
+00:13:40.331 --> 00:13:44.821
+Los tres últimos campos son los metadatos,
+y son justo lo que el segundo agente no
+
+223
+00:13:44.861 --> 00:13:47.021
+puede reconstruir por su cuenta.
+
+224
+00:13:47.061 --> 00:13:50.751
+El origen: si sale del sistema
+de pedidos o lo dijo la clienta.
+
+225
+00:13:50.931 --> 00:13:53.143
+La fecha: de cuándo es el dato.
+
+226
+00:13:53.183 --> 00:13:55.991
+Y el método: si se leyó
+de un campo o se calculó.
+
+227
+00:13:56.499 --> 00:14:01.339
+Con eso, quien redacta puede decidir
+cosas que sin metadatos no podría.
+
+228
+00:14:01.379 --> 00:14:04.059
+Si el importe viene
+del sistema, lo afirma.
+
+229
+00:14:04.099 --> 00:14:08.059
+Si viene solo de lo que recuerda la
+clienta, lo dice con cautela o pide
+
+230
+00:14:08.099 --> 00:14:12.089
+confirmación. Y si dos datos se
+contradicen, sabe cuál es más reciente y
+
+231
+00:14:12.129 --> 00:14:13.719
+de dónde salió cada uno.
+
+232
+00:14:14.262 --> 00:14:16.442
+Queda el orden en que se lo presentas.
+
+233
+00:14:16.482 --> 00:14:19.902
+La función que monta la entrada del
+redactor pone primero un resumen de
+
+234
+00:14:19.942 --> 00:14:24.072
+hallazgos, una línea por dato:
+importe a devolver, vía del reembolso,
+
+235
+00:14:24.112 --> 00:14:29.422
+entrega prevista. Debajo va el detalle,
+organizado con un encabezado por pedido.
+
+236
+00:14:29.462 --> 00:14:30.958
+Y al final, el encargo.
+
+237
+00:14:31.358 --> 00:14:35.318
+Es la misma lógica de la posición,
+aplicada a un texto que construyes tú.
+
+238
+00:14:35.358 --> 00:14:37.886
+Lo esencial arriba, donde no se pierde.
+
+239
+00:14:37.926 --> 00:14:41.998
+El detalle en secciones con título,
+para poder localizarlo sin leerlo todo.
+
+240
+00:14:42.038 --> 00:14:43.358
+Y lo que hay que hacer, al final.
+
+241
+00:14:44.285 --> 00:14:48.125
+Una medida para cerrar, con los hallazgos
+de ejemplo que hemos escrito nosotros.
+
+242
+00:14:48.165 --> 00:14:51.995
+El agente que busca lee tres mil
+doscientos quince caracteres de pedidos,
+
+243
+00:14:52.035 --> 00:14:55.525
+y al que redacta le llegan
+seiscientos ochenta y siete.
+
+244
+00:14:55.565 --> 00:14:59.355
+Este fichero tampoco está ejecutado: qué
+devuelve de verdad el primer agente y qué
+
+245
+00:14:59.395 --> 00:15:01.605
+redacta el segundo lo veremos al lanzarlo.
+
+246
+00:15:06.979 --> 00:15:10.942
+Todo lo anterior lo haces tú, en tu
+código, y es lo que hay que saber hacer.
+
+247
+00:15:10.981 --> 00:15:14.699
+Pero la plataforma ha seguido
+andando, y hoy tiene ayudas propias.
+
+248
+00:15:14.739 --> 00:15:19.075
+Las repasamos con fecha: esto es lo que
+dice la documentación a noviembre de dos
+
+249
+00:15:19.115 --> 00:15:21.139
+mil veintiséis, y los estados cambian.
+
+250
+00:15:21.886 --> 00:15:24.179
+La primera es la compactación.
+
+251
+00:15:24.219 --> 00:15:27.926
+El servidor sustituye los turnos antiguos
+por un resumen que escribe el propio
+
+252
+00:15:27.966 --> 00:15:30.861
+modelo, y tú no escribes
+código de resumen.
+
+253
+00:15:30.901 --> 00:15:34.905
+Tiene dos modalidades: una en la
+que decides tú cuándo se resume,
+
+254
+00:15:34.945 --> 00:15:37.664
+y otra automática, al llegar
+a un umbral de tokens.
+
+255
+00:15:37.704 --> 00:15:39.016
+Las dos están en beta.
+
+256
+00:15:39.458 --> 00:15:44.325
+Y sigue siendo un resumen. La propia
+documentación contempla que el resumen por
+
+257
+00:15:44.365 --> 00:15:48.398
+defecto deje fuera algo que un turno
+posterior necesita, y para ese caso te
+
+258
+00:15:48.438 --> 00:15:52.658
+deja escribir tus instrucciones de
+resumen, que sustituyen a las de serie.
+
+259
+00:15:52.698 --> 00:15:55.078
+Ahí puedes decir qué tiene que conservar.
+
+260
+00:15:55.118 --> 00:15:59.218
+Es una ayuda, no una garantía: el
+bloque de hechos sigue haciendo falta.
+
+261
+00:16:00.166 --> 00:16:02.346
+La segunda es la edición de contexto.
+
+262
+00:16:02.386 --> 00:16:06.286
+En vez de resumir, borra: cuando la
+conversación pasa de un umbral que
+
+263
+00:16:06.326 --> 00:16:10.515
+configuras tú, el servidor retira los
+resultados de herramienta más antiguos y
+
+264
+00:16:10.555 --> 00:16:13.656
+deja en su lugar un texto
+que avisa de que ya no están.
+
+265
+00:16:13.811 --> 00:16:17.686
+También está en beta. Es la respuesta del
+servidor a un problema que nosotros hemos
+
+266
+00:16:17.726 --> 00:16:19.507
+atacado antes, recortando.
+
+267
+00:16:19.907 --> 00:16:23.607
+La tercera es la herramienta de
+memoria, y esta sí es estable.
+
+268
+00:16:23.647 --> 00:16:26.587
+Le da al modelo un directorio
+de ficheros donde puede crear,
+
+269
+00:16:26.627 --> 00:16:31.217
+leer, actualizar y borrar notas que
+duran de una conversación a otra.
+
+270
+00:16:31.257 --> 00:16:34.257
+Con un detalle importante:
+funciona en el cliente.
+
+271
+00:16:34.297 --> 00:16:38.107
+El modelo pide la operación, y es tu
+aplicación la que la ejecuta y decide
+
+272
+00:16:38.147 --> 00:16:39.307
+dónde se guarda.
+
+273
+00:16:40.594 --> 00:16:43.953
+La documentación propone
+combinar compactación y memoria,
+
+274
+00:16:43.993 --> 00:16:47.853
+y su frase resume este vídeo: la
+compactación mantiene pequeño el contexto
+
+275
+00:16:47.893 --> 00:16:51.738
+activo, y la memoria conserva la
+información que tiene que sobrevivir al
+
+276
+00:16:51.778 --> 00:16:54.323
+resumen. Es la idea del bloque
+de hechos con otro nombre:
+
+277
+00:16:54.363 --> 00:16:56.553
+lo que no se puede perder,
+fuera del historial.
+
+278
+00:16:57.209 --> 00:17:00.227
+Un apunte sobre la
+primera regla del vídeo.
+
+279
+00:17:00.267 --> 00:17:04.139
+Decíamos que hay que reenviar el historial
+completo, y en la API de mensajes sigue
+
+280
+00:17:04.179 --> 00:17:07.430
+siendo así. A día de hoy existe
+además una función en beta,
+
+281
+00:17:07.470 --> 00:17:11.888
+los hilos de mensajes, en la que la API
+guarda la conversación un tiempo corto y
+
+282
+00:17:11.928 --> 00:17:14.849
+cada petición manda solo
+los mensajes nuevos.
+
+283
+00:17:14.889 --> 00:17:17.559
+Aun así, tu aplicación tiene que
+conservar todos los mensajes,
+
+284
+00:17:17.599 --> 00:17:18.809
+porque el hilo caduca.
+
+285
+00:17:19.394 --> 00:17:23.084
+Y en Claude Code, que es un
+agente con este mismo problema,
+
+286
+00:17:23.124 --> 00:17:27.024
+lo tienes a la vista. Compacta
+solo al acercarse al límite.
+
+287
+00:17:27.064 --> 00:17:30.544
+Puedes lanzar tú el comando compact
+con instrucciones, para que el resumen
+
+288
+00:17:30.584 --> 00:17:34.748
+conserve lo que tú eliges y no lo que
+el paso automático supone que importa.
+
+289
+00:17:34.788 --> 00:17:38.714
+Y el comando context te enseña qué está
+ocupando la ventana en ese momento.
+
+290
+00:17:39.225 --> 00:17:43.115
+Fíjate en que Claude Code aplica la
+misma idea que el bloque de hechos.
+
+291
+00:17:43.215 --> 00:17:46.765
+Después de compactar, el fichero claude
+punto eme de que está en la raíz del
+
+292
+00:17:46.805 --> 00:17:50.815
+proyecto no sale del resumen: se
+vuelve a leer del disco y entra entero.
+
+293
+00:17:50.855 --> 00:17:54.295
+Las instrucciones que no pueden
+perderse viven fuera de la conversación.
+
+294
+00:17:59.629 --> 00:18:03.449
+Cuatro ideas para llevarte. Lo que
+no va en la petición no existe,
+
+295
+00:18:03.489 --> 00:18:08.139
+y lo que va, cuenta. Un resumen
+conserva el hilo, no las cifras.
+
+296
+00:18:08.179 --> 00:18:11.219
+Los hechos del caso viven en un
+bloque aparte, por incidencia,
+
+297
+00:18:11.259 --> 00:18:13.779
+que tu programa escribe en cada petición.
+
+298
+00:18:13.819 --> 00:18:17.139
+Y lo que llega de una herramienta o de
+otro agente se recorta y se estructura en
+
+299
+00:18:17.179 --> 00:18:19.449
+la frontera, con su origen y su fecha.
+
+300
+00:18:20.463 --> 00:18:22.505
+Tres preguntas para
+comprobar que lo tienes.
+
+301
+00:18:22.545 --> 00:18:26.596
+Una: tu agente resume cada veinte
+turnos y, tras el segundo resumen,
+
+302
+00:18:26.636 --> 00:18:28.881
+ya no sabe el importe de una devolución;
+
+303
+00:18:28.921 --> 00:18:32.999
+¿dónde tenía que estar ese dato y
+quién tenía que haberlo escrito?
+
+304
+00:18:33.039 --> 00:18:36.388
+Dos: una clienta abre en la misma
+conversación una devolución y una
+
+305
+00:18:36.428 --> 00:18:40.566
+reclamación por un cobro; ¿cómo
+organizas sus datos para que
+
+306
+00:18:41.031 --> 00:18:45.095
+no se mezclen? Tres: un agente le pasa a
+otro tres párrafos contando cómo buscó;
+
+307
+00:18:45.135 --> 00:18:47.909
+¿qué le pedirías que
+devolviera, y con qué metadatos?
+
+308
+00:18:48.328 --> 00:18:52.408
+La práctica. Coge una herramienta
+tuya que devuelva muchos campos,
+
+309
+00:18:52.448 --> 00:18:56.928
+escribe su función de recorte y
+mide los caracteres antes y después.
+
+310
+00:18:56.968 --> 00:19:00.267
+Luego monta un bloque de hechos para
+una conversación con dos asuntos,
+
+311
+00:19:00.307 --> 00:19:03.812
+resume esa conversación a mano
+de la forma más vaga que puedas,
+
+312
+00:19:03.852 --> 00:19:07.278
+y comprueba que con el bloque se contesta
+una pregunta de importe y de fecha sin
+
+313
+00:19:07.318 --> 00:19:08.568
+mirar el historial.
+
+314
+00:19:09.510 --> 00:19:13.470
+En el siguiente vídeo, el veintidós,
+seguimos con el soporte de la tienda y con
+
+315
+00:19:13.510 --> 00:19:17.800
+otra decisión: cuándo el agente tiene
+que resolver él solo y cuándo tiene que
+
+316
+00:19:17.840 --> 00:19:19.550
+pasarle el caso a una persona.
+
+317
+00:19:19.590 --> 00:19:21.040
+Escalar o resolver.

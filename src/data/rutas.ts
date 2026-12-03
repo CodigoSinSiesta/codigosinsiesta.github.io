@@ -58,6 +58,7 @@ export interface Ruta {
   equivalencias?: Equivalencia[];
   equivalenciasNota?: string;
   etapas?: Etapa[];
+  etapasTitulo?: string; // título de la sección de etapas (por defecto, el del curso de Pi)
   // Páginas de apoyo que se enlazan desde la portada de la ruta.
   glosario?: string; // href del glosario del curso
   rutaCorta?: RutaCorta; // selección para quien tiene poco tiempo
@@ -230,6 +231,64 @@ export const RUTAS: Ruta[] = [
       problemas: 'https://github.com/CodigoSinSiesta/curso-pi-materiales/blob/main/PROBLEMAS.md',
       preguntas: 'https://github.com/CodigoSinSiesta/curso-pi-materiales/issues/new/choose',
     },
+    pasos: [],
+  },
+  {
+    slug: 'claude-certified-architect',
+    titulo: 'Preparando Claude Certified Architect – Foundations',
+    claim: 'Diseñar sistemas con Claude, decisión a decisión',
+    descripcion:
+      'Una serie en vídeo sobre lo que examina la certificación Claude Certified Architect – Foundations de Anthropic: arquitectura agéntica y orquestación, herramientas y MCP, Claude Code, prompts y salida estructurada, y contexto y fiabilidad. Cada vídeo sale de la documentación pública, con ejemplos y preguntas propios sobre una misma tienda de juguete. Es una serie independiente: no es material oficial ni la respalda Anthropic. Son 31 vídeos, con sus guías.',
+    nivel: 'intermedio',
+    duracion: '~10 horas',
+    etapasTitulo: 'Dominio a dominio, hasta las prácticas',
+    paraQuien:
+      'Quien diseña o construye sistemas con Claude (agentes con la API o el Agent SDK, Claude Code en un equipo, extracción de datos) y quien prepara la certificación. Sirve igual aunque no vayas a examinarte.',
+    etapas: [
+      { titulo: 'Qué se examina', videos: 'Vídeo 00', descripcion: 'Cómo es el examen, cómo se reparten los cinco dominios y cómo usar la serie.' },
+      {
+        titulo: 'Arquitectura agéntica y orquestación',
+        videos: 'Vídeos 01 a 06',
+        descripcion: 'El bucle agéntico, coordinador y subagentes, el contexto que se les pasa, hooks y puertas, descomponer el trabajo y gestionar sesiones.',
+      },
+      {
+        titulo: 'Herramientas y MCP',
+        videos: 'Vídeos 07 a 10',
+        descripcion: 'Herramientas que el modelo elija bien, errores que el agente pueda usar, qué herramientas dar a cada agente y MCP en Claude Code.',
+      },
+      {
+        titulo: 'Claude Code',
+        videos: 'Vídeos 11 a 15',
+        descripcion: 'CLAUDE.md y reglas por ruta, comandos y skills, modo plan, refinar con ejemplos, tests y entrevista, y Claude Code en CI/CD.',
+      },
+      {
+        titulo: 'Prompts y salida estructurada',
+        videos: 'Vídeos 16 a 20',
+        descripcion: 'Criterios explícitos y few-shot, salida estructurada con tool_use, validar y reintentar, lotes y revisión con varias instancias.',
+      },
+      {
+        titulo: 'Contexto y fiabilidad',
+        videos: 'Vídeos 21 a 25',
+        descripcion: 'Qué conservar del contexto, cuándo escalar a una persona, errores entre agentes, explorar código grande y revisión humana con procedencia.',
+      },
+      { titulo: 'Prácticas y repaso', videos: 'Vídeos 26 a 30', descripcion: 'Cuatro prácticas de principio a fin y un repaso por escenarios.' },
+    ],
+    aprenderas: [
+      'Escribir el bucle de un agente y decidir cuándo para, cuándo delega en subagentes y qué contexto les pasa',
+      'Diseñar herramientas y mensajes de error que el modelo use bien, y conectar servidores MCP',
+      'Preparar Claude Code para un equipo: CLAUDE.md, skills, modo plan y CI/CD',
+      'Obtener salida estructurada fiable con esquemas, validación, reintentos y lotes',
+      'Cuidar el contexto y la fiabilidad: qué conservar, cuándo escalar y cómo dejar rastro de cada dato',
+    ],
+    requisitos: [
+      'Saber programar (las demos están en Python) y moverte por la terminal',
+      'Haber usado Claude por chat, por la API o con Claude Code',
+    ],
+    noIncluye: [
+      'Preguntas del examen: es confidencial. La serie no reproduce las preguntas de ejemplo de la guía de la certificación ni los cursos de Anthropic Academy',
+      'Un sustituto de la guía de la certificación: léela antes de examinarte',
+      'El respaldo de Anthropic ni la garantía de aprobar',
+    ],
     pasos: [],
   },
 ];

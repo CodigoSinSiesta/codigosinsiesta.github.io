@@ -1,0 +1,1371 @@
+WEBVTT
+Kind: captions
+Language: es
+
+1
+00:00:10.270 --> 00:00:14.267
+Código Sin Siesta. Preparando
+Claude Certified Architect,
+
+2
+00:00:14.307 --> 00:00:18.860
+Foundations. Vídeo siete: una
+herramienta que el modelo elija bien.
+
+3
+00:00:24.260 --> 00:00:26.100
+Ya tienes un agente con herramientas.
+
+4
+00:00:26.140 --> 00:00:31.080
+Funciona, y un día ves en los registros
+que ha llamado a la que no era.
+
+5
+00:00:31.120 --> 00:00:34.580
+El cliente preguntaba cuánto le iban
+a devolver, y el agente fue a mirar el
+
+6
+00:00:34.620 --> 00:00:36.794
+pedido. No ha fallado el bucle.
+
+7
+00:00:36.834 --> 00:00:40.310
+Ha fallado algo que escribiste tú:
+la definición de la herramienta.
+
+8
+00:00:41.332 --> 00:00:43.370
+Recuerda lo que vimos en el primer vídeo.
+
+9
+00:00:43.410 --> 00:00:46.463
+En cada llamada le mandas al
+modelo la lista de herramientas,
+
+10
+00:00:46.503 --> 00:00:49.674
+y de cada una ve lo que tú
+hayas escrito en su definición:
+
+11
+00:00:49.714 --> 00:00:53.809
+un nombre, una descripción y un
+esquema con los datos de entrada.
+
+12
+00:00:53.849 --> 00:00:57.596
+No ve tu código, no ve tu base de
+datos y no sabe qué hay detrás.
+
+13
+00:00:58.011 --> 00:00:59.835
+Así que el modelo elige leyendo.
+
+14
+00:00:59.875 --> 00:01:04.891
+Lee la petición del cliente, lee tus
+definiciones y decide cuál encaja.
+
+15
+00:01:04.931 --> 00:01:07.370
+Si el texto que le das
+es bueno, elige bien.
+
+16
+00:01:07.410 --> 00:01:13.379
+Si es pobre, adivina. Y de las tres
+piezas, la que más pesa es la descripción:
+
+17
+00:01:13.419 --> 00:01:16.481
+la documentación de la API dice
+que es, con mucha diferencia,
+
+18
+00:01:16.521 --> 00:01:19.451
+el factor más importante en el
+rendimiento de una herramienta.
+
+19
+00:01:20.221 --> 00:01:22.461
+Por eso conviene cambiar
+la forma de mirarla.
+
+20
+00:01:22.501 --> 00:01:25.741
+La descripción no es un
+comentario para tus compañeros.
+
+21
+00:01:25.781 --> 00:01:28.901
+Es el texto con el que el
+modelo decide, en cada petición,
+
+22
+00:01:28.941 --> 00:01:30.821
+si esta herramienta es la que toca.
+
+23
+00:01:30.861 --> 00:01:34.741
+Funciona como un selector, y se
+escribe pensando en quien la va a leer,
+
+24
+00:01:34.781 --> 00:01:35.681
+que es el modelo.
+
+25
+00:01:36.023 --> 00:01:37.900
+Hoy vamos a ver cinco cosas.
+
+26
+00:01:37.940 --> 00:01:41.100
+Dos herramientas de la tienda
+que se confunden, y por qué.
+
+27
+00:01:41.140 --> 00:01:43.310
+Qué tiene que llevar
+una buena descripción.
+
+28
+00:01:43.350 --> 00:01:47.690
+Cuándo conviene partir una herramienta
+en varias y cuándo agrupar varias en una.
+
+29
+00:01:47.730 --> 00:01:51.112
+Cómo el prompt de sistema puede
+estropear una elección que estaba bien.
+
+30
+00:01:51.152 --> 00:01:53.140
+Y qué hacer cuando el catálogo crece.
+
+31
+00:01:58.506 --> 00:02:02.266
+Nuestra tienda tiene un asistente
+de soporte con dos herramientas.
+
+32
+00:02:02.306 --> 00:02:05.794
+Una se llama analizar pedido,
+y su descripción dice:
+
+33
+00:02:05.834 --> 00:02:07.786
+analiza un pedido de la tienda.
+
+34
+00:02:07.826 --> 00:02:10.729
+La otra se llama analizar
+devolución, y dice:
+
+35
+00:02:10.769 --> 00:02:13.186
+analiza la devolución de un pedido.
+
+36
+00:02:13.226 --> 00:02:17.866
+Seis palabras cada una. Quien las escribió
+sabía perfectamente qué hacía cada una.
+
+37
+00:02:17.906 --> 00:02:18.806
+El modelo no.
+
+38
+00:02:19.460 --> 00:02:21.506
+Mira lo que tiene delante el modelo.
+
+39
+00:02:21.546 --> 00:02:23.965
+Dos nombres que empiezan
+con el mismo verbo.
+
+40
+00:02:24.005 --> 00:02:28.356
+Dos descripciones que empiezan con la
+misma palabra, y las dos hablan de un
+
+41
+00:02:28.396 --> 00:02:32.804
+pedido. Y analizar puede querer
+decir casi cualquier cosa:
+
+42
+00:02:32.844 --> 00:02:36.616
+¿leer los datos?, ¿calcular
+algo?, ¿tomar una decisión?
+
+43
+00:02:37.218 --> 00:02:42.285
+Ahora llega un cliente y escribe: ya no
+quiero la lámpara del pedido mil cuarenta
+
+44
+00:02:42.325 --> 00:02:45.000
+y dos, ¿qué hago? ¿Cuál toca?
+
+45
+00:02:45.123 --> 00:02:48.910
+El cliente nombra un pedido, pero lo
+que quiere es deshacerse de una lámpara,
+
+46
+00:02:48.950 --> 00:02:51.080
+y no ha dicho la palabra devolución.
+
+47
+00:02:51.140 --> 00:02:53.530
+Las dos descripciones
+encajan con la frase.
+
+48
+00:02:53.996 --> 00:02:56.770
+Con una descripción mínima,
+entre dos herramientas parecidas,
+
+49
+00:02:56.810 --> 00:02:59.610
+el modelo no tiene con qué distinguir.
+
+50
+00:02:59.791 --> 00:03:02.120
+La elección queda en manos de
+detalles que tú no controlas,
+
+51
+00:03:02.160 --> 00:03:04.320
+como una palabra de la petición.
+
+52
+00:03:04.849 --> 00:03:07.262
+Y el resultado no es un error que salte.
+
+53
+00:03:07.302 --> 00:03:11.399
+Es peor: la petición se va a la
+herramienta equivocada y todo sigue
+
+54
+00:03:11.439 --> 00:03:15.664
+adelante. La herramienta devuelve algo,
+el modelo responde con lo que tiene,
+
+55
+00:03:15.704 --> 00:03:19.599
+y el cliente recibe los datos de su pedido
+cuando lo que quería era devolver una
+
+56
+00:03:19.639 --> 00:03:24.266
+lámpara. Eso es lo que provocan dos
+descripciones ambiguas o que se solapan:
+
+57
+00:03:24.306 --> 00:03:27.189
+peticiones que acaban donde
+no deben, sin ningún aviso.
+
+58
+00:03:27.814 --> 00:03:32.174
+Hay un segundo problema,
+escondido en analizar devolución.
+
+59
+00:03:32.214 --> 00:03:34.644
+Por dentro hace tres trabajos distintos:
+
+60
+00:03:34.684 --> 00:03:39.834
+decir si algo se puede devolver, calcular
+cuánto dinero se reembolsa y decir cómo va
+
+61
+00:03:39.874 --> 00:03:44.664
+una devolución abierta. Para elegir entre
+los tres tiene un parámetro que se llama
+
+62
+00:03:44.704 --> 00:03:47.674
+acción, de texto libre y
+sin ninguna explicación.
+
+63
+00:03:47.714 --> 00:03:50.374
+El modelo tiene que
+inventarse qué escribir ahí.
+
+64
+00:03:51.388 --> 00:03:54.711
+En la demo hay un revisor
+pequeño, que no llama a la API.
+
+65
+00:03:54.751 --> 00:03:58.247
+Recorre el catálogo y avisa de
+lo que se ve a simple vista:
+
+66
+00:03:58.287 --> 00:04:01.583
+nombres que empiezan igual,
+descripciones de una sola frase,
+
+67
+00:04:01.623 --> 00:04:05.543
+descripciones que no dicen qué
+queda fuera y parámetros sin
+
+68
+00:04:06.062 --> 00:04:09.103
+explicar. Con este catálogo de
+dos herramientas da nueve avisos.
+
+69
+00:04:14.485 --> 00:04:17.715
+Vamos a arreglarlo,
+empezando por la descripción.
+
+70
+00:04:17.755 --> 00:04:21.431
+La documentación de la API
+pide que explique cuatro cosas.
+
+71
+00:04:21.471 --> 00:04:25.365
+Qué hace la herramienta. Cuándo
+hay que usarla, y cuándo no.
+
+72
+00:04:25.681 --> 00:04:27.935
+Qué significa cada parámetro.
+
+73
+00:04:27.975 --> 00:04:31.225
+Y sus límites: por ejemplo,
+qué información no devuelve.
+
+74
+00:04:32.237 --> 00:04:35.577
+Y da una medida: al menos tres
+o cuatro frases por herramienta,
+
+75
+00:04:35.617 --> 00:04:38.575
+y más si es compleja. No
+es por escribir mucho.
+
+76
+00:04:38.615 --> 00:04:41.517
+Es que en una sola frase
+no caben esas cuatro cosas.
+
+77
+00:04:42.080 --> 00:04:46.080
+La guía de la certificación lo concreta un
+poco más, y conviene tener su lista en la
+
+78
+00:04:46.120 --> 00:04:51.050
+cabeza. Una buena descripción
+lleva el formato de las entradas,
+
+79
+00:04:51.090 --> 00:04:55.960
+ejemplos de las preguntas que la
+disparan, los casos límite y qué queda
+
+80
+00:04:56.580 --> 00:04:59.439
+fuera. Vamos a ver las cuatro
+cosas en una herramienta nuestra.
+
+81
+00:05:00.378 --> 00:05:04.069
+Esta es comprobar devolución,
+una de las herramientas nuevas.
+
+82
+00:05:04.109 --> 00:05:09.269
+Su primera frase dice qué hace: dice si
+un artículo de un pedido se puede devolver
+
+83
+00:05:09.346 --> 00:05:13.679
+todavía. La segunda dice cuándo usarla,
+con las palabras que usa un cliente de
+
+84
+00:05:13.719 --> 00:05:17.760
+verdad: cuando pregunte si puede devolver
+algo, o diga que ya no lo quiere.
+
+85
+00:05:17.800 --> 00:05:21.115
+Y con una pregunta de ejemplo:
+¿puedo devolver las zapatillas?
+
+86
+00:05:21.155 --> 00:05:24.799
+Ahí cabe la frase de la lámpara, que
+antes podía caer en cualquiera de las dos.
+
+87
+00:05:26.124 --> 00:05:31.864
+La tercera frase dice qué devuelve:
+si se puede o no, el motivo y la fecha
+
+88
+00:05:32.368 --> 00:05:36.554
+límite. La cuarta es un caso límite:
+si el pedido aún no se ha entregado,
+
+89
+00:05:36.594 --> 00:05:38.764
+responde que no y explica por qué.
+
+90
+00:05:38.804 --> 00:05:41.898
+Es justo lo que le pasa al pedido
+mil cuarenta y dos, el de la lámpara,
+
+91
+00:05:41.938 --> 00:05:46.014
+que sigue en preparación. Sin esa frase,
+el modelo no sabe qué esperar de un pedido
+
+92
+00:05:46.054 --> 00:05:47.824
+que no ha salido del almacén.
+
+93
+00:05:48.773 --> 00:05:53.284
+Y las últimas frases marcan la frontera,
+que es lo que más ayuda a elegir.
+
+94
+00:05:53.324 --> 00:05:57.353
+Solo consulta: no abre la
+devolución ni calcula el dinero.
+
+95
+00:05:57.393 --> 00:05:59.953
+Para el importe, usa calcular reembolso.
+
+96
+00:05:59.993 --> 00:06:03.093
+Para una devolución ya
+abierta, estado devolución.
+
+97
+00:06:03.133 --> 00:06:06.033
+La descripción no solo dice
+cuándo usar esta herramienta.
+
+98
+00:06:06.073 --> 00:06:08.193
+Dice cuál es la otra cuando esta no toca.
+
+99
+00:06:08.792 --> 00:06:12.312
+Falta el formato de las
+entradas, y eso va en el esquema.
+
+100
+00:06:12.352 --> 00:06:15.144
+Cada parámetro lleva
+su propia descripción.
+
+101
+00:06:15.184 --> 00:06:19.604
+El número de pedido: cuatro cifras,
+sin almohadilla, con un ejemplo.
+
+102
+00:06:19.644 --> 00:06:22.992
+El artículo: la referencia
+tal como sale en el pedido.
+
+103
+00:06:23.032 --> 00:06:26.352
+Si no lo escribes, el modelo puede
+mandarte el número con almohadilla un día
+
+104
+00:06:26.392 --> 00:06:28.522
+y el nombre del producto al siguiente.
+
+105
+00:06:29.009 --> 00:06:32.409
+Para las entradas más
+complicadas hay una ayuda más.
+
+106
+00:06:32.449 --> 00:06:36.118
+La definición admite un campo
+opcional, input examples:
+
+107
+00:06:36.158 --> 00:06:40.550
+una lista de entradas de ejemplo, que
+tienen que ser válidas según el esquema.
+
+108
+00:06:40.590 --> 00:06:45.369
+En calcular reembolso hay dos, una
+con un artículo y otra con dos.
+
+109
+00:06:45.409 --> 00:06:48.447
+La documentación pone el orden
+claro: primero la descripción,
+
+110
+00:06:48.487 --> 00:06:51.246
+y los ejemplos para herramientas
+con entradas complejas.
+
+111
+00:06:51.286 --> 00:06:53.449
+Cada ejemplo ocupa sitio en el contexto.
+
+112
+00:06:53.981 --> 00:06:59.221
+Queda el nombre. Analizar no decía nada,
+así que analizar pedido pasa a llamarse
+
+113
+00:06:59.261 --> 00:07:02.970
+buscar pedido, que dice lo
+que hace: traer los datos.
+
+114
+00:07:03.010 --> 00:07:05.461
+Y su descripción también cierra la puerta:
+
+115
+00:07:05.501 --> 00:07:08.953
+no dice si algo se puede
+devolver ni cuánto se reembolsa.
+
+116
+00:07:08.993 --> 00:07:11.641
+Renombrar y reescribir van juntos.
+
+117
+00:07:11.681 --> 00:07:14.931
+Un nombre nuevo con la descripción
+de antes deja el solape donde estaba.
+
+118
+00:07:16.297 --> 00:07:18.354
+Un detalle práctico sobre los nombres.
+
+119
+00:07:18.454 --> 00:07:22.876
+La API solo admite letras sin
+acento, números, guion y guion bajo,
+
+120
+00:07:22.916 --> 00:07:24.834
+hasta ciento veintiocho caracteres.
+
+121
+00:07:24.874 --> 00:07:27.406
+Por eso devolución va
+sin tilde en el nombre.
+
+122
+00:07:27.446 --> 00:07:30.204
+En la descripción sí puedes
+escribir con todas las letras.
+
+123
+00:07:30.709 --> 00:07:34.713
+Pasamos el revisor al catálogo
+nuevo: cuatro herramientas,
+
+124
+00:07:34.753 --> 00:07:38.556
+entre cuatro y seis frases en
+cada descripción, y ningún aviso.
+
+125
+00:07:38.596 --> 00:07:40.411
+Ojo con lo que eso significa.
+
+126
+00:07:40.451 --> 00:07:42.804
+El revisor comprueba que
+no falta nada evidente.
+
+127
+00:07:42.844 --> 00:07:46.357
+Que el modelo elija bien solo se
+sabe probándolo con peticiones,
+
+128
+00:07:46.397 --> 00:07:47.989
+y a eso llegamos dentro de un momento.
+
+129
+00:07:53.329 --> 00:07:58.089
+Volvemos a analizar devolución, la
+herramienta que hacía tres trabajos.
+
+130
+00:07:58.129 --> 00:08:00.699
+Es lo que se llama una
+herramienta genérica:
+
+131
+00:08:00.739 --> 00:08:05.434
+un nombre amplio, una entrada vaga,
+y por dentro varias cosas distintas.
+
+132
+00:08:05.474 --> 00:08:10.169
+El modelo no puede saber qué va a recibir,
+porque depende de un parámetro que nadie
+
+133
+00:08:10.209 --> 00:08:11.109
+le ha explicado.
+
+134
+00:08:11.976 --> 00:08:14.777
+La guía de la certificación
+pide saber partirla:
+
+135
+00:08:14.817 --> 00:08:19.086
+convertir una herramienta genérica
+en varias de propósito concreto,
+
+136
+00:08:19.126 --> 00:08:22.376
+cada una con su contrato
+de entrada y de salida.
+
+137
+00:08:22.416 --> 00:08:25.603
+En la tienda salen tres.
+La primera ya la conoces:
+
+138
+00:08:25.643 --> 00:08:30.146
+comprobar devolución recibe un pedido
+y un artículo, y devuelve si se puede,
+
+139
+00:08:30.186 --> 00:08:32.416
+el motivo y la fecha límite.
+
+140
+00:08:33.489 --> 00:08:36.864
+Calcular reembolso recibe un
+pedido y una lista de artículos,
+
+141
+00:08:36.904 --> 00:08:39.219
+y devuelve el importe y el desglose.
+
+142
+00:08:39.259 --> 00:08:44.119
+Y estado devolución recibe solo el pedido,
+y devuelve si hay una devolución abierta y
+
+143
+00:08:44.159 --> 00:08:48.769
+en qué paso está. Tres entradas distintas,
+tres salidas distintas y tres momentos
+
+144
+00:08:48.809 --> 00:08:50.579
+distintos de la conversación.
+
+145
+00:08:51.596 --> 00:08:54.406
+Con el contrato claro, el
+recorrido se puede seguir.
+
+146
+00:08:54.446 --> 00:08:59.046
+El cliente pregunta si puede devolver las
+zapatillas del pedido mil cuarenta y tres.
+
+147
+00:08:59.086 --> 00:09:02.476
+Lo que se espera es que el
+modelo pida comprobar devolución.
+
+148
+00:09:02.516 --> 00:09:06.473
+Con los datos de la demo, la función
+responde que sí, hasta el diez de
+
+149
+00:09:06.513 --> 00:09:10.626
+diciembre. Si después pregunta cuánto
+recibe, toca calcular reembolso:
+
+150
+00:09:10.666 --> 00:09:12.496
+cincuenta y cuatro euros con noventa.
+
+151
+00:09:12.993 --> 00:09:18.030
+Y ahora el matiz, porque aquí la
+documentación mira hacia el otro lado.
+
+152
+00:09:18.070 --> 00:09:21.903
+A noviembre de dos mil veintiséis, la
+documentación de la API recomienda agrupar
+
+153
+00:09:21.943 --> 00:09:24.954
+las operaciones relacionadas
+en menos herramientas.
+
+154
+00:09:24.994 --> 00:09:28.723
+Su ejemplo: en vez de una herramienta
+para crear una pull request,
+
+155
+00:09:28.763 --> 00:09:32.863
+otra para revisarla y otra para
+fusionarla, una sola con un parámetro que
+
+156
+00:09:32.903 --> 00:09:36.413
+dice la acción. Y da el motivo:
+menos herramientas, y más capaces,
+
+157
+00:09:36.453 --> 00:09:38.473
+reducen la ambigüedad al elegir.
+
+158
+00:09:39.366 --> 00:09:44.266
+¿Se contradicen? La documentación no dice
+cuándo hacer una cosa y cuándo la otra,
+
+159
+00:09:44.306 --> 00:09:46.946
+así que el criterio que
+viene ahora es nuestro.
+
+160
+00:09:46.986 --> 00:09:48.716
+Las dos recomendaciones buscan lo mismo:
+
+161
+00:09:48.756 --> 00:09:53.316
+que el modelo no dude. Una herramienta
+genérica le hace dudar sobre qué hace.
+
+162
+00:09:53.417 --> 00:09:56.576
+Muchas herramientas diminutas
+le hacen dudar sobre cuál coger.
+
+163
+00:09:57.254 --> 00:10:00.194
+La prueba que te proponemos
+es mirar el contrato.
+
+164
+00:10:00.234 --> 00:10:03.451
+Si al cambiar de operación cambian
+los datos que entran y lo que sale,
+
+165
+00:10:03.491 --> 00:10:05.586
+son herramientas distintas: parte.
+
+166
+00:10:05.626 --> 00:10:07.434
+Es el caso de las devoluciones.
+
+167
+00:10:07.474 --> 00:10:10.566
+Si los datos son los mismos y
+solo cambia el verbo, agrupa,
+
+168
+00:10:10.606 --> 00:10:12.764
+y pon el verbo en una
+lista cerrada de valores.
+
+169
+00:10:13.269 --> 00:10:16.089
+En la tienda, el ejemplo
+de agrupar son los tickets.
+
+170
+00:10:16.129 --> 00:10:20.449
+Cerrar, reabrir y escalar un ticket
+reciben lo mismo, el número de ticket y
+
+171
+00:10:20.489 --> 00:10:24.419
+una nota, y devuelven lo mismo,
+el ticket con su estado nuevo.
+
+172
+00:10:24.459 --> 00:10:28.819
+Van en una sola herramienta, actualizar
+ticket, con la acción en una lista cerrada
+
+173
+00:10:28.859 --> 00:10:32.551
+de tres valores. La diferencia con
+analizar devolución es justo esa:
+
+174
+00:10:32.591 --> 00:10:35.389
+allí la acción era texto
+libre y nadie la explicaba.
+
+175
+00:10:35.871 --> 00:10:38.651
+Lo que no vale es quedarse con una regla.
+
+176
+00:10:38.691 --> 00:10:42.431
+Ni partir es siempre mejor,
+ni agrupar es siempre mejor.
+
+177
+00:10:42.871 --> 00:10:48.341
+Vale la pregunta: con esta lista delante,
+¿puede el modelo saber cuál toca y qué le
+
+178
+00:10:48.381 --> 00:10:49.351
+va a devolver?
+
+179
+00:10:54.656 --> 00:10:57.596
+Ya tenemos buenos nombres
+y buenas descripciones.
+
+180
+00:10:57.636 --> 00:11:00.476
+Y todavía se puede
+estropear desde otro sitio:
+
+181
+00:11:00.516 --> 00:11:01.786
+el prompt de
+
+182
+00:11:02.310 --> 00:11:05.296
+sistema. Tiene sentido si piensas
+en cómo llega todo al modelo.
+
+183
+00:11:05.336 --> 00:11:09.536
+Según la documentación, la API construye
+un único prompt con las definiciones de
+
+184
+00:11:09.576 --> 00:11:12.076
+las herramientas y con
+tu prompt de sistema.
+
+185
+00:11:12.116 --> 00:11:13.813
+El modelo lo lee todo junto.
+
+186
+00:11:14.213 --> 00:11:17.909
+Así que una instrucción tuya
+compite con tus descripciones.
+
+187
+00:11:17.949 --> 00:11:20.879
+Y aquí está el riesgo que señala
+la guía de la certificación:
+
+188
+00:11:20.919 --> 00:11:25.833
+una instrucción escrita con palabras clave
+puede crear una asociación que no querías.
+
+189
+00:11:25.873 --> 00:11:29.723
+Tú pensabas en un caso concreto, y el
+modelo se queda con que cierta palabra
+
+190
+00:11:29.763 --> 00:11:31.543
+significa cierta herramienta.
+
+191
+00:11:31.944 --> 00:11:35.054
+Un ejemplo de la tienda. Alguien
+del equipo quiere que no se acepten
+
+192
+00:11:35.094 --> 00:11:38.544
+devoluciones fuera de plazo,
+y añade al prompt de sistema:
+
+193
+00:11:38.584 --> 00:11:42.204
+ante cualquier consulta sobre una
+devolución, comprueba siempre la
+
+194
+00:11:42.244 --> 00:11:44.014
+devolución antes de responder.
+
+195
+00:11:44.054 --> 00:11:46.642
+La intención es buena.
+Pero mira las palabras:
+
+196
+00:11:46.682 --> 00:11:50.424
+cualquier, devolución, comprueba, siempre.
+
+197
+00:11:51.415 --> 00:11:55.446
+Lo que cabe esperar es que esa frase
+ate la palabra devolución a comprobar
+
+198
+00:11:55.486 --> 00:11:58.736
+devolución, por encima de lo
+que digan las descripciones.
+
+199
+00:11:58.776 --> 00:12:03.089
+Un cliente pregunta cómo va su devolución,
+y en vez de estado devolución sale
+
+200
+00:12:03.129 --> 00:12:07.052
+comprobar devolución. Otro pregunta
+cuánto le devuelven, y lo mismo.
+
+201
+00:12:07.092 --> 00:12:10.796
+Habíamos separado tres herramientas con
+cuidado, y una frase del prompt las vuelve
+
+202
+00:12:10.836 --> 00:12:11.736
+a juntar.
+
+203
+00:12:12.073 --> 00:12:14.375
+La corrección no es borrar la instrucción.
+
+204
+00:12:14.415 --> 00:12:18.633
+Es decir lo que de verdad querías:
+no aceptes una devolución sin haber
+
+205
+00:12:18.673 --> 00:12:22.513
+confirmado, con comprobar devolución,
+que el artículo está en plazo;
+
+206
+00:12:22.553 --> 00:12:25.793
+para todo lo demás,
+elige la herramienta por
+
+207
+00:12:26.645 --> 00:12:30.303
+su descripción. Ahora la frase tiene una
+condición concreta y nombra la herramienta
+
+208
+00:12:30.343 --> 00:12:33.113
+exacta, en vez de dejar
+suelta una palabra clave.
+
+209
+00:12:33.687 --> 00:12:36.433
+Y esto se revisa igual
+que se revisa el código.
+
+210
+00:12:36.473 --> 00:12:39.897
+Cada vez que alguien toque el prompt
+de sistema, busca las frases tajantes,
+
+211
+00:12:39.937 --> 00:12:44.820
+las que llevan siempre, nunca o
+cualquier, y hazte dos preguntas.
+
+212
+00:12:44.860 --> 00:12:48.197
+¿Coincide alguna de sus palabras con
+el nombre o con la descripción de una
+
+213
+00:12:48.237 --> 00:12:52.617
+herramienta? ¿Y contradice lo que esa
+descripción dice sobre cuándo usarla?
+
+214
+00:12:53.087 --> 00:12:55.207
+El revisor de la demo marca esas frases:
+
+215
+00:12:55.247 --> 00:12:57.247
+en el prompt con la trampa encuentra una.
+
+216
+00:12:57.287 --> 00:12:59.954
+Decidir si pisa una
+descripción te toca a ti.
+
+217
+00:13:00.304 --> 00:13:02.908
+¿Y cómo sabes si todo esto ha servido?
+
+218
+00:13:02.948 --> 00:13:08.254
+Probándolo. La demo trae diez peticiones
+de cliente, varias ambiguas a propósito,
+
+219
+00:13:08.294 --> 00:13:11.211
+cada una con la herramienta
+que debería elegirse.
+
+220
+00:13:11.251 --> 00:13:13.204
+Las lanza contra cuatro configuraciones:
+
+221
+00:13:13.244 --> 00:13:18.194
+el catálogo de antes, el de después, el de
+después con la instrucción tramposa y el
+
+222
+00:13:18.234 --> 00:13:20.420
+de después con la corregida.
+
+223
+00:13:20.460 --> 00:13:24.750
+En cada una cuenta cuántas veces el
+modelo pide, en su primera respuesta,
+
+224
+00:13:24.790 --> 00:13:26.474
+la herramienta esperada y solo esa.
+
+225
+00:13:27.742 --> 00:13:30.762
+No te voy a dar el resultado, porque
+en este vídeo la comparación no está
+
+226
+00:13:30.802 --> 00:13:35.382
+ejecutada, y una cifra de acierto
+que no hemos medido no vale nada.
+
+227
+00:13:35.422 --> 00:13:39.902
+Quédate con el método: un conjunto fijo de
+peticiones, la herramienta esperada para
+
+228
+00:13:39.942 --> 00:13:42.872
+cada una y la misma prueba
+cada vez que cambies un nombre,
+
+229
+00:13:42.912 --> 00:13:45.343
+una descripción o el prompt de sistema.
+
+230
+00:13:50.603 --> 00:13:52.523
+Hasta aquí, cuatro herramientas.
+
+231
+00:13:52.563 --> 00:13:57.207
+Un agente real acaba teniendo muchas
+más, y entonces aparece otro problema:
+
+232
+00:13:57.247 --> 00:14:01.523
+aunque cada descripción sea buena,
+hay demasiadas entre las que elegir.
+
+233
+00:14:01.563 --> 00:14:04.853
+A noviembre de dos mil veintiséis, la
+documentación dice que la capacidad del
+
+234
+00:14:04.893 --> 00:14:08.447
+modelo para escoger la herramienta
+correcta empeora cuando pasas de entre
+
+235
+00:14:08.487 --> 00:14:11.083
+treinta y cincuenta
+herramientas disponibles.
+
+236
+00:14:11.549 --> 00:14:13.909
+Para eso hay una pieza
+que conviene conocer:
+
+237
+00:14:13.949 --> 00:14:16.829
+la búsqueda de herramientas, tool search.
+
+238
+00:14:16.869 --> 00:14:19.669
+En lugar de cargar todas las
+definiciones desde el principio,
+
+239
+00:14:19.709 --> 00:14:23.189
+el modelo busca en tu catálogo
+y carga solo las que necesita.
+
+240
+00:14:23.229 --> 00:14:25.309
+Y busca justo en lo que venimos cuidando:
+
+241
+00:14:25.349 --> 00:14:28.849
+los nombres y las descripciones de
+las herramientas, y los nombres y las
+
+242
+00:14:28.889 --> 00:14:30.407
+descripciones de sus parámetros.
+
+243
+00:14:30.826 --> 00:14:34.136
+Se usa así. Añades la herramienta
+de búsqueda a la lista,
+
+244
+00:14:34.176 --> 00:14:38.428
+y marcas con defer loading las
+herramientas que no deben cargarse de
+
+245
+00:14:38.468 --> 00:14:42.326
+entrada. Las sigues mandando todas en cada
+petición, pero solo entran en el contexto
+
+246
+00:14:42.366 --> 00:14:44.426
+cuando el modelo las encuentra.
+
+247
+00:14:44.466 --> 00:14:47.376
+La documentación aconseja dejar
+sin marcar las que más se usan,
+
+248
+00:14:47.416 --> 00:14:48.526
+entre tres y cinco.
+
+249
+00:14:49.955 --> 00:14:54.059
+¿Cuándo merece la pena? La documentación
+la recomienda cuando tienes diez
+
+250
+00:14:54.099 --> 00:14:58.014
+herramientas o más, cuando las
+definiciones ocupan mucho contexto o
+
+251
+00:14:58.054 --> 00:15:00.750
+cuando ves que el acierto
+baja al añadir herramientas.
+
+252
+00:15:00.790 --> 00:15:03.897
+Con menos de diez, o si todas
+se usan en todas las peticiones,
+
+253
+00:15:03.937 --> 00:15:05.964
+la llamada normal encaja mejor.
+
+254
+00:15:06.004 --> 00:15:07.909
+Nuestra tienda, con
+cuatro, no la necesita.
+
+255
+00:15:08.615 --> 00:15:12.039
+Con catálogos grandes, además,
+los nombres ganan peso.
+
+256
+00:15:12.079 --> 00:15:15.569
+La documentación recomienda ponerles
+delante el servicio o el recurso al que
+
+257
+00:15:15.609 --> 00:15:20.599
+pertenecen. Así no chocan entre sí, y una
+sola búsqueda encuentra el grupo entero.
+
+258
+00:15:20.639 --> 00:15:22.509
+No es lo mismo que nos
+pasaba al principio:
+
+259
+00:15:22.549 --> 00:15:26.116
+allí se repetía un verbo que no decía
+nada, y aquí se repite el servicio y lo
+
+260
+00:15:26.156 --> 00:15:27.639
+que viene detrás distingue.
+
+261
+00:15:28.900 --> 00:15:31.950
+Y una nota para quien recibe las
+herramientas de un servidor MCP.
+
+262
+00:15:31.990 --> 00:15:35.605
+En la versión vigente de la
+especificación, cada herramienta lleva un
+
+263
+00:15:35.645 --> 00:15:40.056
+nombre, un esquema de entrada y una
+descripción, que allí es opcional.
+
+264
+00:15:40.096 --> 00:15:44.293
+Si un servidor te la da pobre o
+vacía, el modelo elige igual de mal.
+
+265
+00:15:44.333 --> 00:15:47.322
+Todo lo de hoy vale lo mismo para las
+herramientas que escribes tú y para las
+
+266
+00:15:47.362 --> 00:15:48.335
+que vienen de fuera.
+
+267
+00:15:53.934 --> 00:15:58.434
+Cuatro ideas para llevarte. El modelo
+elige leyendo el nombre y la descripción,
+
+268
+00:15:58.474 --> 00:16:00.934
+y la descripción es lo que más pesa.
+
+269
+00:16:00.974 --> 00:16:05.274
+Una buena descripción dice qué hace la
+herramienta, cuándo usarla y cuándo no,
+
+270
+00:16:05.314 --> 00:16:08.854
+qué entra, qué devuelve y cuál es la otra.
+
+271
+00:16:08.894 --> 00:16:11.714
+Partir o agrupar se decide
+mirando el contrato.
+
+272
+00:16:11.754 --> 00:16:15.684
+Y el prompt de sistema también elige:
+revísalo junto con las descripciones.
+
+273
+00:16:16.679 --> 00:16:19.094
+Tres preguntas para
+comprobar que lo tienes.
+
+274
+00:16:19.453 --> 00:16:23.675
+Una: dos herramientas tienen descripciones
+de una línea y el modelo las confunde;
+
+275
+00:16:23.715 --> 00:16:25.787
+¿qué dos cosas cambias primero?
+
+276
+00:16:25.827 --> 00:16:30.539
+Dos: una herramienta recibe un texto libre
+que decide entre tres trabajos distintos;
+
+277
+00:16:30.579 --> 00:16:33.455
+¿la partes o la dejas, y por qué?
+
+278
+00:16:33.495 --> 00:16:37.984
+Tres: las descripciones están bien, pero
+el modelo elige mal desde que alguien tocó
+
+279
+00:16:38.024 --> 00:16:40.284
+el prompt de sistema; ¿qué buscas en él?
+
+280
+00:16:40.771 --> 00:16:46.411
+La práctica. Coge dos herramientas tuyas
+que se parezcan y escribe diez peticiones,
+
+281
+00:16:46.451 --> 00:16:47.741
+cada una con la
+
+282
+00:16:48.393 --> 00:16:50.436
+herramienta que esperas.
+Lánzalas y cuenta.
+
+283
+00:16:50.476 --> 00:16:54.941
+Después renombra, reescribe las
+descripciones con sus fronteras y repite
+
+284
+00:16:54.981 --> 00:16:59.731
+la misma prueba. Y para terminar, añade al
+prompt de sistema una instrucción con una
+
+285
+00:16:59.771 --> 00:17:01.931
+palabra clave y mira
+si cambia el resultado.
+
+286
+00:17:02.944 --> 00:17:06.597
+En el siguiente vídeo seguimos con las
+herramientas, pero por el otro lado:
+
+287
+00:17:06.637 --> 00:17:09.692
+qué tiene que devolver una herramienta
+cuando falla, para que el agente pueda
+
+288
+00:17:09.732 --> 00:17:11.162
+hacer algo con ese error.
