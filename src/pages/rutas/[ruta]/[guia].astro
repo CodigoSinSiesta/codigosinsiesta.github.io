@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import ProgresoGuia from '../../../components/ProgresoGuia.svelte';
+import Paradas from '../../../components/Paradas.svelte';
 import { getCollection, render } from 'astro:content';
 import { RUTAS } from '../../../data/rutas';
 import { VIDEOS_BASE_URL } from '../../../data/site';
@@ -44,6 +45,13 @@ const pesos = capitulos.map((c, i) =>
 );
 // Enlaces a las demás secciones (código, fuentes, transcripción): en la variante con vídeo sustituyen al TOC.
 const secciones = headings.filter((h) => h.depth === 2 && h.text !== 'Resumen por capítulos');
+
+// Paradas a mitad del vídeo: un JSON por ruta (lo escribe `actividades/exportar_web.py` del repo del curso),
+// con las actividades de cada vídeo por id de guía.
+const ficherosParadas = import.meta.glob<{ default: Record<string, unknown[]> }>('../../../data/paradas/*.json', {
+  eager: true,
+});
+const paradas = ficherosParadas[`../../../data/paradas/${guia.data.ruta}.json`]?.default[guia.id] ?? [];
 ---
 
 <Base title={guia.data.title} description={guia.data.description} activeHref="/rutas">
@@ -104,6 +112,8 @@ const secciones = headings.filter((h) => h.depth === 2 && h.text !== 'Resumen po
                 </ol>
               </>
             )}
+
+            {paradas.length > 0 && <Paradas client:load ruta={guia.data.ruta} paradas={paradas} />}
 
             {secciones.length > 0 && (
               <nav class="guia__secciones" aria-label="Más de este vídeo">

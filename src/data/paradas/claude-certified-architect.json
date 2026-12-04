@@ -1,0 +1,1306 @@
+{
+ "01-el-bucle-agentico": [
+  {
+   "id": "01-2-arregla",
+   "capitulo": 2,
+   "titulo_capitulo": "El bucle, vuelta a vuelta",
+   "tipologia": "arregla",
+   "titulo": "Cuando la herramienta falla",
+   "minutos": 3,
+   "enunciado": "En esta copia de bucle.py, la función ejecutar() tiene un fallo: cuando una herramienta falla, el modelo no recibe lo que necesita. Toca la línea del fallo y elige el arreglo. El comprobador ejecuta ejecutar() con bloques simulados, sin llamar a la API.",
+   "fichero": "bucle.py",
+   "fragmento": {
+    "fichero": "bucle.py",
+    "lineas": [
+     "def ejecutar(bloque) -> dict:",
+     "    \"\"\"Ejecuta una herramienta y devuelve su resultado.\"\"\"",
+     "    try:",
+     "        resultado = FUNCIONES[bloque.name](**bloque.input)",
+     "        return {\"type\": \"tool_result\", \"tool_use_id\": bloque.id, \"content\": json.dumps(resultado, ensure_ascii=False)}",
+     "    except Exception as error:",
+     "        return {\"type\": \"text\", \"text\": f\"Error: {error!r}\"}"
+    ],
+    "numeros": [
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54
+    ],
+    "desde": 48,
+    "fallos": [
+     6
+    ]
+   },
+   "arreglos": [
+    {
+     "texto": "Volver a lanzar la excepción con raise, para que el fallo no pase desapercibido.",
+     "ok": false,
+     "por_que": "El fallo se ve, pero el bucle se cae: el modelo pidió una herramienta y nunca recibe su resultado.",
+     "salida": "caso 1 · buscar_pedido 1042: bien\ncaso 2 · buscar_pedido 9999 (no existe): MAL: ejecutar lanza KeyError('9999') en vez de devolver un resultado\ncaso 3 · calcular_envio sin peso: MAL: ejecutar lanza TypeError(\"calcular_envio() missing 1 required positional argument: 'peso_kg'\") en vez de devolver un resultado\ncaso 4 · una herramienta que no existe: MAL: ejecutar lanza KeyError('devolver_pedido') en vez de devolver un resultado\n\nFallan 3 de 4 casos."
+    },
+    {
+     "texto": "Dejar el bloque de texto con el error y añadirle \"is_error\": True.",
+     "ok": false,
+     "por_que": "Sigue sin ser un tool_result con el id de la petición: el modelo pidió una herramienta y espera su resultado, con su tool_use_id. is_error va dentro de ese tool_result.",
+     "salida": "caso 1 · buscar_pedido 1042: bien\ncaso 2 · buscar_pedido 9999 (no existe): MAL: no es un tool_result (type = 'text'); tool_use_id = None, y el tool_use era 'toolu_02'\ncaso 3 · calcular_envio sin peso: MAL: no es un tool_result (type = 'text'); tool_use_id = None, y el tool_use era 'toolu_03'\ncaso 4 · una herramienta que no existe: MAL: no es un tool_result (type = 'text'); tool_use_id = None, y el tool_use era 'toolu_04'\n\nFallan 3 de 4 casos."
+    },
+    {
+     "texto": "Devolver un tool_result con el mismo tool_use_id y el texto «No disponible».",
+     "ok": false,
+     "por_que": "Ya hay un resultado por cada petición, pero sin is_error el modelo lo puede tomar por un resultado válido, y no sabe qué falló.",
+     "salida": "caso 1 · buscar_pedido 1042: bien\ncaso 2 · buscar_pedido 9999 (no existe): MAL: el fallo no va marcado con is_error: True\ncaso 3 · calcular_envio sin peso: MAL: el fallo no va marcado con is_error: True\ncaso 4 · una herramienta que no existe: MAL: el fallo no va marcado con is_error: True\n\nFallan 3 de 4 casos."
+    },
+    {
+     "texto": "Devolver un tool_result con el error y \"is_error\": True, con un id fijo, «error», para reconocerlo.",
+     "ok": false,
+     "por_que": "El tool_result tiene que llevar el tool_use_id de la petición a la que responde: el modelo pidió una herramienta concreta y espera su resultado.",
+     "salida": "caso 1 · buscar_pedido 1042: bien\ncaso 2 · buscar_pedido 9999 (no existe): MAL: tool_use_id = 'error', y el tool_use era 'toolu_02'\ncaso 3 · calcular_envio sin peso: MAL: tool_use_id = 'error', y el tool_use era 'toolu_03'\ncaso 4 · una herramienta que no existe: MAL: tool_use_id = 'error', y el tool_use era 'toolu_04'\n\nFallan 3 de 4 casos."
+    },
+    {
+     "texto": "Devolver un tool_result con el mismo tool_use_id, el error y \"is_error\": True.",
+     "ok": true,
+     "por_que": "Un tool_result por cada tool_use, también cuando falla, y marcado con is_error: así el modelo puede reintentar o explicárselo al cliente.",
+     "salida": "caso 1 · buscar_pedido 1042: bien\ncaso 2 · buscar_pedido 9999 (no existe): bien\ncaso 3 · calcular_envio sin peso: bien\ncaso 4 · una herramienta que no existe: bien\n\nLos 4 casos pasan."
+    }
+   ],
+   "salida_roto": "caso 1 · buscar_pedido 1042: bien\ncaso 2 · buscar_pedido 9999 (no existe): MAL: no es un tool_result (type = 'text'); tool_use_id = None, y el tool_use era 'toolu_02'; el fallo no va marcado con is_error: True\ncaso 3 · calcular_envio sin peso: MAL: no es un tool_result (type = 'text'); tool_use_id = None, y el tool_use era 'toolu_03'; el fallo no va marcado con is_error: True\ncaso 4 · una herramienta que no existe: MAL: no es un tool_result (type = 'text'); tool_use_id = None, y el tool_use era 'toolu_04'; el fallo no va marcado con is_error: True\n\nFallan 3 de 4 casos.",
+   "ocultar_salida_roto": true,
+   "t": 296.4,
+   "etiqueta": "4:56",
+   "nombre_tipo": "Arregla el agente"
+  },
+  {
+   "id": "01-3-traza",
+   "capitulo": 3,
+   "titulo_capitulo": "Tres formas equivocadas de parar",
+   "tipologia": "traza",
+   "titulo": "Una frase antes de la herramienta",
+   "minutos": 3,
+   "enunciado": "Un compañero ha cambiado cómo decide parar su bucle. El cliente pregunta por el envío del pedido 1042 y recibe una frase sin precio.",
+   "rotulo": "TRAZA ESCRITA A MANO PARA EL EJERCICIO · NO ES UNA SALIDA REAL",
+   "lineas": [
+    {
+     "quien": "cliente",
+     "texto": "«¿Cuánto me cuesta el envío del pedido 1042?»",
+     "mono": false,
+     "tipo": "bien",
+     "nota": "Pregunta clara, con el número de pedido."
+    },
+    {
+     "quien": "vuelta 1",
+     "texto": "stop_reason: \"tool_use\"  ·  tool_use buscar_pedido {\"numero\": \"1042\"}",
+     "mono": true,
+     "tipo": "bien",
+     "nota": "Pide la herramienta correcta, y el bucle la ejecuta."
+    },
+    {
+     "quien": "tool_result",
+     "texto": "{\"numero\": \"1042\", \"estado\": \"preparando\", \"destino\": \"Jaén\", \"peso_kg\": 2.4, \"subtotal\": 38.5}",
+     "mono": true,
+     "tipo": "bien",
+     "nota": "Es lo que devuelve buscar_pedido en la demo."
+    },
+    {
+     "quien": "vuelta 2",
+     "texto": "stop_reason: \"tool_use\"  ·  text «Ya tengo el pedido. Ahora calculo el envío.»  ·  tool_use calcular_envio {\"destino\": \"Jaén\", \"peso_kg\": 2.4, \"subtotal\": 38.5}",
+     "mono": true,
+     "tipo": "bien",
+     "nota": "El modelo hace lo de siempre: una frase y una petición de herramienta. El stop_reason dice que quiere seguir."
+    },
+    {
+     "quien": "tu bucle",
+     "texto": "fin del bucle",
+     "mono": true,
+     "tipo": "causa",
+     "nota": "El bucle sale en esta vuelta, aunque el stop_reason pedía seguir."
+    },
+    {
+     "quien": "al cliente",
+     "texto": "«Ya tengo el pedido. Ahora calculo el envío.»",
+     "mono": false,
+     "tipo": "sintoma",
+     "nota": "El cliente se queda sin el precio del envío."
+    }
+   ],
+   "causas": [
+    {
+     "texto": "El bucle debería buscar «he terminado» o «tarea completada», no cualquier frase.",
+     "ok": false,
+     "por_que": "Sigue siendo leer el texto: el modelo puede decirlo de veinte maneras, o a mitad del trabajo. Ya tienes un campo que lo dice sin ambigüedad."
+    },
+    {
+     "texto": "Al escribir una frase para el cliente, el modelo tendría que haber devuelto end_turn.",
+     "ok": false,
+     "por_que": "El modelo hizo lo normal: una frase y una petición de herramienta. Su stop_reason, tool_use, era el correcto."
+    },
+    {
+     "texto": "Salió porque la respuesta traía texto, sin mirar el stop_reason, que pedía seguir.",
+     "ok": true,
+     "por_que": "Una respuesta puede traer una frase y además una petición de herramienta. El stop_reason tool_use decía que había que ejecutarla y seguir."
+    }
+   ],
+   "cierre": "Así lo hace bucle.py en la demo: sigue con tool_use y sale con end_turn.",
+   "t": 361.9,
+   "etiqueta": "6:01",
+   "nombre_tipo": "Lee la traza"
+  },
+  {
+   "id": "01-4-decide",
+   "capitulo": 4,
+   "titulo_capitulo": "Los siete motivos de parada",
+   "tipologia": "decide",
+   "titulo": "Tres respuestas, tres ramas",
+   "minutos": 3,
+   "enunciado": "Tu bucle de soporte recibe tres respuestas que no son ni tool_use ni end_turn. Elige qué hace tu código con cada una.",
+   "decisiones": [
+    {
+     "pregunta": "stop_reason: \"max_tokens\", y el último bloque de la respuesta es un tool_use de calcular_envio.",
+     "opciones": [
+      {
+       "texto": "Ejecutarla con lo que traiga: el modelo ya ha pedido la herramienta.",
+       "ok": false,
+       "por_que": "Con max_tokens la petición puede estar cortada a la mitad, y la ejecutarías con datos incompletos."
+      },
+      {
+       "texto": "Devolverle un tool_result con is_error, porque la respuesta no terminó bien.",
+       "ok": false,
+       "por_que": "is_error es para cuando tu herramienta falla al ejecutarse. Aquí no has ejecutado nada: la petición puede venir cortada."
+      },
+      {
+       "texto": "No ejecutarla: puede venir cortada. Subir el límite de salida o pedir que continúe.",
+       "ok": true,
+       "por_que": "La respuesta llegó al límite de salida que pusiste: si estaba pidiendo una herramienta, la petición puede estar a medias."
+      }
+     ]
+    },
+    {
+     "pregunta": "stop_reason: \"refusal\".",
+     "opciones": [
+      {
+       "texto": "Leer el motivo que trae y, según el caso, probar con otro modelo o avisar a quien preguntó.",
+       "ok": true,
+       "por_que": "El modelo ha declinado responder. Lo que no se hace es tratar la negativa como una respuesta válida."
+      },
+      {
+       "texto": "Volver a enviar la conversación con esa respuesta para que continúe donde estaba.",
+       "ok": false,
+       "por_que": "Reenviar para que siga sirve para una pausa, no para una negativa: el modelo ha declinado responder."
+      },
+      {
+       "texto": "Esperar a que la API lance un error y capturarlo, como cualquier fallo.",
+       "ok": false,
+       "por_que": "Una negativa llega como una respuesta normal, no como un error: si no miras el campo, la tratarás como válida."
+      }
+     ]
+    },
+    {
+     "pregunta": "stop_reason: \"pause_turn\", mientras el agente usa la búsqueda web.",
+     "opciones": [
+      {
+       "texto": "Ejecutar tú la búsqueda web y devolverle un tool_result con lo encontrado.",
+       "ok": false,
+       "por_que": "La búsqueda web la ejecuta el propio servidor, con su propio bucle. Tú solo reenvías para que continúe."
+      },
+      {
+       "texto": "Volver a enviar la conversación con esa respuesta, para que siga donde estaba.",
+       "ok": true,
+       "por_que": "El bucle del servidor llegó a su límite de vueltas y te devuelve el control. No es un error."
+      },
+      {
+       "texto": "Tratarlo como un fallo de la búsqueda y avisar al cliente.",
+       "ok": false,
+       "por_que": "No es un fallo: es una pausa del bucle del servidor."
+      }
+     ]
+    }
+   ],
+   "t": 525.2,
+   "etiqueta": "8:45",
+   "nombre_tipo": "Decide en el sitio"
+  },
+  {
+   "id": "01-5-explica",
+   "capitulo": 5,
+   "titulo_capitulo": "El mismo bucle, ya hecho",
+   "tipologia": "explica",
+   "titulo": "max_turns y max_budget en el SDK",
+   "minutos": 3,
+   "enunciado": "Contesta a tu compañero en cuatro frases como mucho. Después compara con las ideas clave.",
+   "pregunta": "Óscar: «Para que el agente del SDK acabe antes y gaste menos, le pongo max_turns=3 y un max_budget bajo. Así ya sé cuándo para. Así ya está, ¿no?»",
+   "ideas": [
+    "Si se alcanza max_turns, el resultado no trae respuesta, sino un subtipo de error. Hay que mirarlo antes de leerlo.",
+    "Si la tarea necesitaba más vueltas, se queda a medias: no hay respuesta que dar.",
+    "max_turns y max_budget son redes de seguridad, no la forma de terminar: el agente para porque el modelo ha terminado."
+   ],
+   "malentendidos": [
+    {
+     "texto": "«Con un tope bajo, el agente se da más prisa.»",
+     "por_que": "El tope no cambia cómo trabaja el agente: solo corta. Si necesitaba más vueltas, lo deja a medias."
+    },
+    {
+     "texto": "«Si para por el tope, el resultado trae lo que llevara hecho.»",
+     "por_que": "Trae un subtipo de error, no una respuesta. Por eso se mira antes de leerlo."
+    },
+    {
+     "texto": "«Entonces lo mejor es no poner ningún tope.»",
+     "por_que": "La documentación del SDK recomienda un presupuesto en los agentes de producción. Ponlo, pero como red de seguridad."
+    }
+   ],
+   "respuesta_modelo": "No: estás usando los topes para terminar. Por defecto no hay límite de vueltas y el agente para cuando el modelo acaba. Si se alcanza max_turns, el resultado no trae respuesta sino un subtipo de error, así que hay que mirarlo antes de leerlo; y si la tarea pedía más vueltas, queda a medias. Pon max_turns y max_budget, pero como red de seguridad para que un fallo no deje al agente girando sin fin.",
+   "t": 631.7,
+   "etiqueta": "10:31",
+   "nombre_tipo": "Explícaselo a un compañero"
+  }
+ ],
+ "02-coordinador-y-subagentes": [
+  {
+   "id": "02-2-explica",
+   "capitulo": 2,
+   "titulo_capitulo": "La estrella",
+   "tipologia": "explica",
+   "titulo": "¿Y si se hablan directamente?",
+   "minutos": 4,
+   "enunciado": "Contesta a tu compañera en cuatro frases como mucho. Después compara con las ideas clave.",
+   "pregunta": "Rosa: «Démosle a logística la herramienta de mensajes para que avise directamente a reseñas cuando encuentre algo. Así nos ahorramos pasar por el coordinador.» ¿Qué le contestas?",
+   "ideas": [
+    "Se pierde poder verlo: el aviso ya no pasa por el centro, así que nadie registra qué se encargó, a quién y qué volvió.",
+    "Se pierde el trato único de los errores: lo que no vuelve al coordinador ya no se trata como una parte sin cubrir, y un fallo puede quedarse perdido entre dos subagentes.",
+    "Se pierde el control de la información: reseñas recibe contexto que el coordinador no decidió darle, y lo que circula se puede filtrar o mezclar."
+   ],
+   "malentendidos": [
+    {
+     "texto": "«No funcionaría: los subagentes no pueden hablarse.»",
+     "por_que": "A noviembre de 2026 sí pueden: con la herramienta de mensajes, un subagente recibe la lista de los otros y puede escribirles. Por eso la estrella pura hay que pedirla."
+    },
+    {
+     "texto": "«Si logística escribe a reseñas, el coordinador se entera igual.»",
+     "por_que": "Solo se entera de lo que le llega en los informes. Lo que va de un subagente a otro no pasa por el centro."
+    }
+   ],
+   "respuesta_modelo": "Parece más lento, y funcionaría, pero perderíamos lo que nos da la estrella. El aviso ya no pasaría por el coordinador, así que no quedaría registrado qué se dijo y a quién; si no llegara, nadie lo trataría como una parte sin cubrir; y reseñas recibiría contexto que el coordinador no decidió darle. Por eso en la demo no tienen esa herramienta: la estrella pura se pide, quitando los mensajes, el anidado y los forks.",
+   "t": 264.3,
+   "etiqueta": "4:24",
+   "nombre_tipo": "Explícaselo a un compañero"
+  },
+  {
+   "id": "02-3-traza",
+   "capitulo": 3,
+   "titulo_capitulo": "Cada subagente, su propia conversación",
+   "tipologia": "traza",
+   "titulo": "Las quejas no cambian",
+   "minutos": 3,
+   "enunciado": "La dueña de la tienda pregunta por las devoluciones y dice cuándo cree que empezó. La síntesis no ve ningún cambio.",
+   "rotulo": "TRAZA ESCRITA A MANO PARA EL EJERCICIO · NO ES UNA SALIDA REAL",
+   "lineas": [
+    {
+     "quien": "petición",
+     "texto": "«¿Por qué subieron las devoluciones el último mes? Creo que empezó a mediados de octubre.»",
+     "mono": false,
+     "tipo": "bien",
+     "nota": "La fecha queda en la conversación del coordinador."
+    },
+    {
+     "quien": "coordinador",
+     "texto": "Lanza soporte, logística y reseñas.",
+     "mono": false,
+     "tipo": "bien",
+     "nota": "Es un reparto razonable para un porqué."
+    },
+    {
+     "quien": "encargo → soporte",
+     "texto": "«Lee tickets.json y resume de qué se quejan los clientes. Informe breve, con cifras y ejemplos.»",
+     "mono": false,
+     "tipo": "causa",
+     "nota": "El encargo es lo único que pasa del coordinador al subagente."
+    },
+    {
+     "quien": "informe ← soporte",
+     "texto": "«Doce tickets de octubre. Se quejan de envíos que no llegan, de reembolsos lentos y de tallas que no encajan.»",
+     "mono": false,
+     "tipo": "sigue",
+     "nota": "Soporte hace bien su trabajo con lo que tiene: sin la fecha, no separa antes y después."
+    },
+    {
+     "quien": "síntesis",
+     "texto": "«Según los tickets, las quejas no cambian a lo largo del mes.»",
+     "mono": false,
+     "tipo": "sintoma",
+     "nota": "La síntesis solo sabe lo que dicen los informes."
+    }
+   ],
+   "causas": [
+    {
+     "texto": "Soporte no leyó la conversación del coordinador.",
+     "ok": false,
+     "por_que": "Un subagente empieza de cero: no hereda el historial, ni los resultados de herramientas, ni el prompt de sistema del coordinador."
+    },
+    {
+     "texto": "Soporte no buscó la fecha en el CLAUDE.md del proyecto.",
+     "ok": false,
+     "por_que": "El subagente lleva las instrucciones del proyecto, pero no lo que el coordinador ha oído en su conversación. La fecha solo llega en el encargo."
+    },
+    {
+     "texto": "El encargo a soporte no llevaba la fecha.",
+     "ok": true,
+     "por_que": "Lo que no está en el encargo, para el subagente no existe. Si quieres que lo sepa, tiene que ir escrito en él."
+    },
+    {
+     "texto": "Se lanzó un subagente normal en vez de un fork.",
+     "ok": false,
+     "por_que": "Un fork copia la conversación entera: sirve cuando un subagente necesitaría demasiado contexto para ser útil. Aquí basta una fecha, y a cambio perderías el aislamiento."
+    }
+   ],
+   "cierre": "La regla del vídeo: lo que el coordinador sabe y el subagente necesita va escrito en el encargo.",
+   "t": 421.2,
+   "etiqueta": "7:01",
+   "nombre_tipo": "Lee la traza"
+  },
+  {
+   "id": "02-4-decide",
+   "capitulo": 4,
+   "titulo_capitulo": "A quién llamar y cómo repartir",
+   "tipologia": "decide",
+   "titulo": "¿A quién llama el coordinador?",
+   "minutos": 3,
+   "enunciado": "El coordinador de la tienda tiene tres subagentes: soporte, logística y reseñas. Tres decisiones sobre a quién llama.",
+   "decisiones": [
+    {
+     "pregunta": "«¿Por qué mi pedido 2731 tarda tanto?»",
+     "peticion": "¿Por qué mi pedido 2731 tarda tanto?",
+     "opciones": [
+      {
+       "texto": "Solo a logística.",
+       "ok": true,
+       "subagentes": [
+        "logistica"
+       ],
+       "por_que": "Aunque empiece por «por qué», es un pedido concreto: basta con logística. Si uno basta, se usa uno."
+      },
+      {
+       "texto": "A soporte, logística y reseñas: es un porqué.",
+       "ok": false,
+       "por_que": "Un porqué sobre un pedido concreto no pide varias fuentes. Los modelos recientes delegan con mucha facilidad; delega solo lo que la petición necesita."
+      },
+      {
+       "texto": "A logística y a soporte, por si el cliente ya se ha quejado.",
+       "ok": false,
+       "por_que": "Nada en la petición pide mirar los tickets. Cada subagente de más cuesta tiempo y llamadas."
+      }
+     ]
+    },
+    {
+     "pregunta": "Tus reglas dejan disponibles a los tres subagentes para cualquier pregunta, y «¿Qué opinan de la Mochila Ruta 20?» ha acabado lanzando a los tres. ¿Qué arreglas?",
+     "opciones": [
+      {
+       "texto": "Bajar el tope de gasto de la consulta.",
+       "ok": false,
+       "por_que": "Es una red de seguridad: corta cuando ya se ha gastado, pero no decide a quién se llama. El buen diseño es el que no llega a tocarla."
+      },
+      {
+       "texto": "Acotar en tu código qué subagentes hay disponibles para ese tipo de petición.",
+       "ok": true,
+       "por_que": "Tu código acota y el modelo elige dentro. Así una pregunta sencilla no puede movilizar a todo el equipo."
+      },
+      {
+       "texto": "Reescribir las descripciones y dejar que el modelo elija entre los tres.",
+       "ok": false,
+       "por_que": "Ayuda a que elija mejor, pero sigue teniendo a los tres disponibles. Las dos capas se combinan: tu código acota y el modelo decide dentro."
+      }
+     ]
+    },
+    {
+     "pregunta": "¿Cuál de estas descripciones del subagente de reseñas le sirve más al coordinador para decidir si lo llama?",
+     "opciones": [
+      {
+       "texto": "«Lee resenas.json y resume las opiniones con cifras y ejemplos.»",
+       "ok": false,
+       "por_que": "Dice cómo trabaja, no cuándo encaja una petición."
+      },
+      {
+       "texto": "«Subagente de reseñas de la tienda.»",
+       "ok": false,
+       "por_que": "Dice qué es, pero no cuándo usarlo."
+      },
+      {
+       "texto": "«Para preguntas sobre qué opinan los clientes de un producto o cómo lo valoran.»",
+       "ok": true,
+       "por_que": "El modelo lee la descripción para elegir cuál encaja: tiene que decir cuándo usarlo, no solo qué es."
+      }
+     ]
+    }
+   ],
+   "t": 526.4,
+   "etiqueta": "8:46",
+   "nombre_tipo": "Decide en el sitio"
+  },
+  {
+   "id": "02-4-arregla",
+   "capitulo": 4,
+   "titulo_capitulo": "A quién llamar y cómo repartir",
+   "tipologia": "arregla",
+   "titulo": "Un criterio con dos dueños",
+   "minutos": 5,
+   "enunciado": "En esta copia de reparto.py, alguien ha cambiado un subagente y el reparto tiene un solape. Toca la línea del fallo y elige el arreglo. El comprobador mira el reparto sin llamar a ningún modelo.",
+   "fichero": "reparto.py",
+   "fragmento": {
+    "fichero": "reparto.py",
+    "lineas": [
+     "SUBAGENTES = {",
+     "    \"soporte\": {\"fuente\": \"tickets.json\", \"cubre\": [\"atención\", \"opinión\"],",
+     "                \"cuando\": \"Quejas, dudas y opiniones de los clientes en los tickets de soporte.\"},",
+     "    \"logistica\": {\"fuente\": \"envios.json\", \"cubre\": [\"envíos\"],",
+     "                  \"cuando\": \"Plazos, transportistas e incidencias de los envíos.\"},",
+     "    \"resenas\": {\"fuente\": \"resenas.json\", \"cubre\": [\"opinión\"],",
+     "                \"cuando\": \"Lo que opinan los clientes de cada producto en las reseñas.\"},",
+     "    \"tallas\": {\"fuente\": \"devoluciones.json\", \"cubre\": [\"producto y talla\"],",
+     "               \"cuando\": \"Devoluciones contadas por producto, talla y motivo.\"},",
+     "}"
+    ],
+    "numeros": [
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28
+    ],
+    "desde": 19,
+    "fallos": [
+     1,
+     2
+    ]
+   },
+   "arreglos": [
+    {
+     "texto": "Quitar «opinión» a reseñas.",
+     "ok": false,
+     "cambio_extra": {
+      "viejo": "\"resenas\": {\"fuente\": \"resenas.json\", \"cubre\": [\"opinión\"],",
+      "nuevo": "\"resenas\": {\"fuente\": \"resenas.json\", \"cubre\": [],"
+     },
+     "por_que": "Reseñas lee las reseñas: es la fuente de la opinión. Así se queda sin responder de nada, y la opinión la sacaría soporte de los tickets.",
+     "salida": "1 · sin solapes: bien\n2 · cada fuente existe en datos/: bien\n3 · todos los criterios tienen dueño: bien\n4 · cada subagente responde de algo: MAL: resenas no cubre ningún criterio\n5 · ninguna regla lanza a todos: bien\n\nFallan 1 de 5 comprobaciones."
+    },
+    {
+     "texto": "Quitar «opinión» a soporte, también de su descripción.",
+     "ok": true,
+     "cambio_extra": {
+      "viejo": "Quejas, dudas y opiniones de los clientes en los tickets de soporte.",
+      "nuevo": "Quejas y dudas de los clientes en los tickets de soporte."
+     },
+     "por_que": "Se reparte por tipo de fuente: soporte lee los tickets y responde de la atención; reseñas lee las reseñas y responde de la opinión.",
+     "salida": "1 · sin solapes: bien\n2 · cada fuente existe en datos/: bien\n3 · todos los criterios tienen dueño: bien\n4 · cada subagente responde de algo: bien\n5 · ninguna regla lanza a todos: bien\n\nLas 5 comprobaciones pasan."
+    },
+    {
+     "texto": "Cambiar la descripción de soporte para que diga que no mira opiniones.",
+     "ok": false,
+     "cambio_extra": {
+      "viejo": "Quejas, dudas y opiniones de los clientes en los tickets de soporte.",
+      "nuevo": "Quejas y dudas de los clientes, sin opiniones de producto."
+     },
+     "por_que": "La descripción ayuda al modelo a elegir, pero no cambia de qué responde soporte en el reparto: «opinión» sigue teniendo dos dueños.",
+     "salida": "1 · sin solapes: MAL: opinión tiene más de un dueño\n2 · cada fuente existe en datos/: bien\n3 · todos los criterios tienen dueño: bien\n4 · cada subagente responde de algo: bien\n5 · ninguna regla lanza a todos: bien\n\nFallan 1 de 5 comprobaciones."
+    }
+   ],
+   "salida_roto": "1 · sin solapes: MAL: opinión tiene más de un dueño\n2 · cada fuente existe en datos/: bien\n3 · todos los criterios tienen dueño: bien\n4 · cada subagente responde de algo: bien\n5 · ninguna regla lanza a todos: bien\n\nFallan 1 de 5 comprobaciones.",
+   "t": 579.4,
+   "etiqueta": "9:39",
+   "nombre_tipo": "Arregla el agente"
+  },
+  {
+   "id": "02-5-predice",
+   "capitulo": 5,
+   "titulo_capitulo": "El hueco y el bucle de refinamiento",
+   "tipologia": "predice",
+   "titulo": "Un informe que no llega",
+   "minutos": 3,
+   "enunciado": "Primera ronda del porqué de las devoluciones: el coordinador lanzó soporte, logística y reseñas. Vuelven los tres informes, pero el de reseñas llega vacío. Lee el fragmento de reparto.py y apuesta antes de ejecutarlo. No llama a ningún modelo.",
+   "fragmento": {
+    "fichero": "reparto.py",
+    "lineas": [
+     "CRITERIOS = [\"envíos\", \"atención\", \"opinión\", \"producto y talla\"]",
+     "",
+     "# Reparto por tipo de fuente: cada subagente lee un fichero y responde de un criterio.",
+     "SUBAGENTES = {",
+     "    \"soporte\": {\"fuente\": \"tickets.json\", \"cubre\": [\"atención\"],",
+     "                \"cuando\": \"Quejas y dudas de los clientes en los tickets de soporte.\"},",
+     "    \"logistica\": {\"fuente\": \"envios.json\", \"cubre\": [\"envíos\"],",
+     "                  \"cuando\": \"Plazos, transportistas e incidencias de los envíos.\"},",
+     "    \"resenas\": {\"fuente\": \"resenas.json\", \"cubre\": [\"opinión\"],",
+     "                \"cuando\": \"Lo que opinan los clientes de cada producto en las reseñas.\"},",
+     "    \"tallas\": {\"fuente\": \"devoluciones.json\", \"cubre\": [\"producto y talla\"],",
+     "               \"cuando\": \"Devoluciones contadas por producto, talla y motivo.\"},",
+     "}",
+     "",
+     "# (…) REGLAS, elegir() y solapes(): no cambian lo que preguntamos",
+     "",
+     "def huecos(informes: list[str]) -> list[str]:",
+     "    \"\"\"Criterios que no cubre ningún subagente de los que han devuelto informe.\"\"\"",
+     "    cubiertos = {c for nombre in informes for c in SUBAGENTES[nombre][\"cubre\"]}",
+     "    return [c for c in CRITERIOS if c not in cubiertos]",
+     "",
+     "",
+     "def para_huecos(faltan: list[str]) -> list[str]:",
+     "    \"\"\"Los subagentes que cubren justo esos criterios, y ninguno más.\"\"\"",
+     "    return [n for n, s in SUBAGENTES.items() if set(s[\"cubre\"]) & set(faltan)]"
+    ],
+    "numeros": [
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     "",
+     "",
+     "",
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60
+    ],
+    "desde": 14
+   },
+   "preguntas": [
+    {
+     "pregunta": "Tras esta ronda, ¿qué criterios quedan sin cubrir?",
+     "en_salida": [
+      "huecos(['soporte', 'logistica']) = ['opinión', 'producto y talla']"
+     ],
+     "opciones": [
+      {
+       "texto": "['producto y talla']",
+       "ok": false,
+       "por_que": "Cuenta el informe vacío de reseñas como si cubriera la opinión. Un informe vacío se trata igual que uno que no llega."
+      },
+      {
+       "texto": "['opinión', 'producto y talla']",
+       "ok": true,
+       "por_que": "Un informe que no llega cuenta como hueco: la opinión queda sin cubrir. Y producto y talla no lo cubre ninguno de los lanzados."
+      },
+      {
+       "texto": "['opinión']",
+       "ok": false,
+       "por_que": "Reseñas sí, pero tallas no se lanzó: producto y talla tampoco tiene informe."
+      }
+     ]
+    },
+    {
+     "pregunta": "¿En quién se vuelve a delegar?",
+     "en_salida": [
+      "para_huecos(...) = ['resenas', 'tallas']"
+     ],
+     "opciones": [
+      {
+       "texto": "['tallas']",
+       "ok": false,
+       "por_que": "Reseñas ya se lanzó, pero su informe no llegó con contenido: da igual que fallara, se vuelve a encargar como cualquier hueco."
+      },
+      {
+       "texto": "[]: el bucle para y te lo enseña",
+       "ok": false,
+       "por_que": "Eso pasa solo si ningún subagente cubre el criterio. Aquí los dos tienen dueño."
+      },
+      {
+       "texto": "['resenas', 'tallas']",
+       "ok": true,
+       "por_que": "Solo los que cubren lo que falta, con un encargo concreto. Ni uno más."
+      }
+     ]
+    }
+   ],
+   "comando_visible": "python3 predice-02-5.py",
+   "salida": "huecos(['soporte', 'logistica']) = ['opinión', 'producto y talla']\npara_huecos(...) = ['resenas', 'tallas']",
+   "t": 741.0,
+   "etiqueta": "12:21",
+   "nombre_tipo": "Predice antes de ejecutar"
+  }
+ ],
+ "03-lanzar-subagentes-y-pasarles-contexto": [
+  {
+   "id": "03-3-decide",
+   "capitulo": 3,
+   "titulo_capitulo": "La herramienta que lanza y su permiso",
+   "tipologia": "decide",
+   "titulo": "Qué lista y qué nombre",
+   "minutos": 2,
+   "enunciado": "Montas con el Agent SDK de Python el coordinador de las devoluciones y sus subagentes. Dos situaciones: elige en cada una.",
+   "decisiones": [
+    {
+     "pregunta": "Tallas tiene que poder leer y buscar en los datos, pero nunca editar ni ejecutar comandos.",
+     "opciones": [
+      {
+       "texto": "Poner tools=[\"Read\", \"Grep\", \"Glob\"] en la definición de tallas.",
+       "ok": true,
+       "por_que": "tools es la lista de herramientas a las que se limita ese subagente. Es lo que hace la demo con soporte y tallas."
+      },
+      {
+       "texto": "Poner Read, Grep y Glob en allowed_tools, en las opciones del coordinador.",
+       "ok": false,
+       "por_que": "allowed_tools no limita nada: solo preaprueba lo que está en la lista, y lo que no está sigue existiendo."
+      },
+      {
+       "texto": "No ponerle tools y escribir en su prompt que solo lea y busque, sin editar ni ejecutar comandos.",
+       "ok": false,
+       "por_que": "Sin tools, tallas recibe todas las herramientas disponibles para subagentes, también las de editar y ejecutar. Lo que lo limita es la lista de tools."
+      }
+     ]
+    },
+    {
+     "pregunta": "Las opciones del coordinador llevan allowed_tools=[\"Read\", \"Grep\", \"Glob\"], y tu función para detectar lanzamientos compara bloque.name con \"Task\". Ejecutas el coordinador: el informe final trae los hallazgos de soporte y de tallas, cada uno con sus tickets y sus devoluciones, pero tu función no ha detectado ni un lanzamiento. ¿Qué pasa?",
+     "opciones": [
+      {
+       "texto": "El coordinador no lanza nada: le falta Task en allowed_tools.",
+       "ok": false,
+       "por_que": "La guía cuenta que Task va en la lista de permitidas, y así conviene saberlo. Pero a noviembre de 2026 Agent está disponible sin listarla. Y aquí la prueba es el informe: trae lo que encontraron soporte y tallas, así que los lanzó. Lo que falla es la comparación."
+      },
+      {
+       "texto": "Los bloques tool_use dicen Agent: hay que comparar con \"Task\" y con \"Agent\".",
+       "ok": true,
+       "por_que": "La herramienta se renombró de Task a Agent en la versión 2.1.63 de Claude Code, y hoy los tool_use dicen Agent; Task sigue saliendo en la lista de herramientas del mensaje de arranque. lanzamientos() de la demo compara con los dos nombres."
+      },
+      {
+       "texto": "El lanzamiento lo ejecuta el SDK, así que nunca aparece como bloque tool_use: hay que buscarlo en otro sitio.",
+       "ok": false,
+       "por_que": "El SDK lo ejecuta, pero el coordinador lo pide con un bloque tool_use en su respuesta, como cualquier herramienta. El bloque está; lo que no encaja es el nombre con el que comparas."
+      }
+     ]
+    }
+   ],
+   "t": 347.6,
+   "etiqueta": "5:47",
+   "nombre_tipo": "Decide en el sitio"
+  },
+  {
+   "id": "03-4-traza",
+   "capitulo": 4,
+   "titulo_capitulo": "El contexto se pasa explícito",
+   "tipologia": "traza",
+   "titulo": "Una conclusión sin citas",
+   "minutos": 3,
+   "enunciado": "Soporte y tallas han hecho bien su trabajo. Al final, el sintetizador escribe una explicación que no cita ningún ticket ni ninguna devolución. ¿Qué hay que cambiar?",
+   "rotulo": "TRAZA ESCRITA A MANO PARA EL EJERCICIO · NO ES UNA SALIDA REAL",
+   "lineas": [
+    {
+     "quien": "prompt del coordinador",
+     "texto": "«…Al delegar: soporte lee datos/tickets.json y tallas lee datos/devoluciones.json. En el encargo de cada uno pon el objetivo, los criterios y el fichero que le toca. Al sintetizador pásale completos los hallazgos de los dos, sin resumir.»",
+     "mono": false,
+     "tipo": "causa",
+     "nota": "Pide los hallazgos completos, pero no dice con qué tiene que ir cada uno."
+    },
+    {
+     "quien": "informe ← soporte",
+     "texto": "«Cuatro tickets de octubre hablan de la zapatilla. T202, 2026-10-05: me queda pequeña. T205, 2026-10-11: tallan pequeño. T208, 2026-10-18: la 42 me aprieta. T211, 2026-10-27: la 43 me queda como una 42.»",
+     "mono": false,
+     "tipo": "bien",
+     "nota": "Cada queja va con su ticket y su fecha."
+    },
+    {
+     "quien": "informe ← tallas",
+     "texto": "«Talla 42: 9 devoluciones, D026 a D034, del 2026-10-05 al 2026-10-29. Talla 43: 7 devoluciones, D035 a D041, del 2026-10-04 al 2026-10-23. Motivo: talla.»",
+     "mono": false,
+     "tipo": "bien",
+     "nota": "Cada cifra lleva los identificadores que la sostienen y su intervalo de fechas."
+    },
+    {
+     "quien": "encargo → sintetizador",
+     "texto": "«Hallazgos de soporte, de los tickets: \"me queda pequeña\", \"tallan pequeño\", \"la 42 me aprieta\", \"la 43 me queda como una 42\". Hallazgos de tallas, de las devoluciones: 9 de la 42 y 7 de la 43, todas por talla. Explica por qué subieron las devoluciones. Cada afirmación cita su documento y su fecha.»",
+     "mono": false,
+     "tipo": "sigue",
+     "nota": "Aquí desaparecen los tickets y las devoluciones, pero este texto lo escribe el coordinador siguiendo su prompt, y su prompt no pedía que fueran con cada hallazgo."
+    },
+    {
+     "quien": "informe ← sintetizador",
+     "texto": "«Las devoluciones subieron por la zapatilla, que talla pequeño. Según los tickets de soporte, a los clientes les queda pequeña; según las devoluciones, dieciséis son por talla, en la 42 y la 43.»",
+     "mono": false,
+     "tipo": "sintoma",
+     "nota": "Dice de qué sistema sale cada cosa, pero quien lo lea no tiene ningún documento que abrir para comprobarlo."
+    }
+   ],
+   "causas": [
+    {
+     "texto": "El prompt del coordinador no pide que cada hallazgo lleve su fuente, sus documentos y su fecha.",
+     "ok": true,
+     "por_que": "Completos no basta: el encargo trae todas las quejas y las cifras, pero ninguna con su ticket, sus devoluciones o su fecha. Cada hallazgo tiene que ir con su fuente, sus documentos y su fecha, aparte del contenido, y eso se pide en el prompt del coordinador, porque el encargo lo escribe él."
+    },
+    {
+     "texto": "Al sintetizador nadie le pide citar el documento y la fecha de cada afirmación.",
+     "ok": false,
+     "por_que": "Su encargo ya se lo pide: acaba con «cada afirmación cita su documento y su fecha». Aun así, no puede citar lo que no le llega, y en su encargo no hay un solo ticket ni una devolución."
+    },
+    {
+     "texto": "El sintetizador tendría que haber sacado los identificadores de los informes de soporte y tallas.",
+     "ok": false,
+     "por_que": "No los ve: un subagente no recibe el historial del coordinador ni los resultados de sus herramientas. Lo único que le llega del coordinador es el texto del encargo."
+    },
+    {
+     "texto": "Tu código montó mal el encargo del sintetizador y se dejó los identificadores.",
+     "ok": false,
+     "por_que": "Ese texto lo escribe el coordinador; tu código no lo toca. Lo que controlas es el prompt del coordinador, y ahí se le dice qué tiene que llevar cada encargo."
+    }
+   ],
+   "cierre": "La demo lo pide en el prompt del coordinador: pasar al sintetizador los hallazgos completos, sin resumir, y en un formato en el que cada uno lleva su fuente, sus documentos y su fecha, aparte del contenido.",
+   "t": 534.1,
+   "etiqueta": "8:54",
+   "nombre_tipo": "Lee la traza"
+  },
+  {
+   "id": "03-5-traza",
+   "capitulo": 5,
+   "titulo_capitulo": "Dos subagentes a la vez",
+   "tipologia": "traza",
+   "titulo": "Soporte primero, tallas después",
+   "minutos": 3,
+   "enunciado": "Primera prueba del coordinador de las devoluciones. La investigación termina bien, pero la cuenta de lanzamientos por respuesta no sale como esperabas.",
+   "rotulo": "TRAZA ESCRITA A MANO PARA EL EJERCICIO · NO ES UNA SALIDA REAL",
+   "lineas": [
+    {
+     "quien": "prompt del coordinador",
+     "texto": "«Al delegar: soporte lee datos/tickets.json y tallas lee datos/devoluciones.json. En el encargo de cada uno pon el objetivo, los criterios y el fichero que le toca. Al sintetizador pásale completos los hallazgos de los dos, sin resumir, cada uno con su fuente, sus documentos y su fecha.»",
+     "mono": false,
+     "tipo": "causa",
+     "nota": "Dice qué lleva cada encargo, pero no que soporte y tallas no dependen el uno del otro, ni que van en la misma respuesta."
+    },
+    {
+     "quien": "respuesta 1 · coordinador",
+     "texto": "tool_use Agent {\"subagent_type\": \"soporte\", \"prompt\": \"…\"}",
+     "mono": true,
+     "tipo": "sigue",
+     "nota": "Un solo lanzamiento: nada en su prompt le pide escribir los dos juntos."
+    },
+    {
+     "quien": "informe ← soporte",
+     "texto": "«Cuatro tickets de octubre hablan de la zapatilla: T202, T205, T208 y T211.»",
+     "mono": false,
+     "tipo": "bien",
+     "nota": "Soporte hace bien su trabajo, y el coordinador espera su informe."
+    },
+    {
+     "quien": "respuesta 2 · coordinador",
+     "texto": "tool_use Agent {\"subagent_type\": \"tallas\", \"prompt\": \"…\"}",
+     "mono": true,
+     "tipo": "sigue",
+     "nota": "Tallas sale cuando ya ha llegado el informe de soporte, aunque no lo necesitaba para empezar."
+    },
+    {
+     "quien": "por_respuesta()",
+     "texto": "Respuesta 1 del coordinador: 1 lanzamientos ['soporte']  ·  Respuesta 2 del coordinador: 1 lanzamientos ['tallas']  ·  Respuesta 3 del coordinador: 1 lanzamientos ['sintetizador']",
+     "mono": true,
+     "tipo": "sintoma",
+     "nota": "Soporte y tallas, en dos respuestas de un lanzamiento cada una: fue en serie, y tarda la suma de los dos, no lo que el más lento."
+    }
+   ],
+   "causas": [
+    {
+     "texto": "Soporte no iba en segundo plano: faltaba background a verdadero en su definición.",
+     "ok": false,
+     "por_que": "background decide si ese subagente va en segundo plano, y por defecto ya va así. No hace que el coordinador escriba los dos tool_use en la misma respuesta: la cuenta seguiría saliendo de uno en uno."
+    },
+    {
+     "texto": "Su prompt no le pide lanzar soporte y tallas en la misma respuesta.",
+     "ok": true,
+     "por_que": "Ir en paralelo es que una misma respuesta traiga los dos tool_use. Se consigue pidiéndolo en el prompt del coordinador: que son independientes, que los lance juntos y que espere los dos informes antes de seguir."
+    },
+    {
+     "texto": "La API no deja que una respuesta traiga varios tool_use: tienen que ir de uno en uno.",
+     "ok": false,
+     "por_que": "Sí lo deja, y lo hace por defecto: una respuesta puede traer varios bloques tool_use en el mismo turno. Si salieron de uno en uno es porque el coordinador eligió escribirlos así, y nada en su prompt le pedía otra cosa."
+    },
+    {
+     "texto": "Su prompt no le pide esperar los dos informes antes de seguir.",
+     "ok": false,
+     "por_que": "Esperar no es lo que falló: esperó al informe de soporte antes de lanzar tallas. Primero van los dos lanzamientos en la misma respuesta, y después se esperan los dos informes."
+    }
+   ],
+   "cierre": "El prompt de la demo lo dice así: «soporte y tallas no dependen el uno del otro: lánzalos en la misma respuesta y espera sus dos informes antes de seguir».",
+   "t": 710.8,
+   "etiqueta": "11:50",
+   "nombre_tipo": "Lee la traza"
+  },
+  {
+   "id": "03-6-explica",
+   "capitulo": 6,
+   "titulo_capitulo": "Objetivos y criterios, no pasos",
+   "tipologia": "explica",
+   "titulo": "¿Pasos o un objetivo?",
+   "minutos": 3,
+   "enunciado": "Contesta a tu compañero en cuatro frases como mucho. Después compara con las ideas clave.",
+   "pregunta": "Iván: «Al coordinador de las devoluciones prefiero darle pasos: abre las devoluciones, cuenta las de motivo \"defectuoso\", busca los tickets que hablan de roturas y resume en tres líneas. Así sé lo que hace. Si solo le doy un objetivo, a saber qué hace: ni siquiera sé si el sintetizador irá al final, con lo que encontraron los otros dos.» ¿Qué le contestas?",
+   "ideas": [
+    "Esos pasos ya traen la respuesta puesta: solo miran defectos, y si la causa es otra, como una zapatilla que talla pequeño, no la verán nunca, aunque los datos apunten ahí.",
+    "Los pasos sirven si ya sabes lo que vas a encontrar, y en una investigación no lo sabes. Mejor un objetivo, qué hay que conseguir, y criterios de calidad, qué es un buen resultado.",
+    "Con eso, el coordinador decide a quién lanzar y qué pedirle, y los subagentes deciden cómo buscar.",
+    "Pasos, solo donde importa el orden o que no falte ninguno: que el sintetizador vaya después de los otros dos y reciba sus hallazgos completos."
+   ],
+   "malentendidos": [
+    {
+     "texto": "«Con un objetivo, el coordinador hace lo que quiere.»",
+     "por_que": "Los criterios fijan qué es un buen resultado: cada afirmación cita su documento y su fecha, se dice cuántos casos sostienen cada causa y se separan los datos de lo que se supone. No dicen cómo llegar, pero sí con qué se juzga."
+    },
+    {
+     "texto": "«Los pasos fallan porque el modelo no sabe seguirlos.»",
+     "por_que": "Los sigue, y ese es el problema: hace lo que le dicen aunque los datos apunten a otra parte."
+    },
+    {
+     "texto": "«Entonces, nada de pasos en el prompt.»",
+     "por_que": "La guía de prompts recomienda pasos numerados cuando importa el orden o que no se salte ninguno. Por eso el prompt de la demo fija dos cosas sobre el sintetizador, y no fija cómo investigar."
+    }
+   ],
+   "respuesta_modelo": "Con esos pasos ya le das la respuesta: solo mira defectos, y si la causa es otra, como la zapatilla que talla pequeño, no la verá nunca. Los pasos sirven cuando sabes lo que vas a encontrar, y aquí no lo sabes. Dale el objetivo, explicar por qué subieron las devoluciones con pruebas que se puedan comprobar, y criterios: cada afirmación con su documento y su fecha, cuántos casos sostienen cada causa, y los datos aparte de lo que se supone. Pasos, solo donde importa el orden o que no falte nada, como que el sintetizador vaya al final y reciba los hallazgos completos.",
+   "t": 841.8,
+   "etiqueta": "14:01",
+   "nombre_tipo": "Explícaselo a un compañero"
+  }
+ ],
+ "04-que-se-cumpla-hooks-y-puertas": [
+  {
+   "id": "04-3-traza",
+   "capitulo": 3,
+   "titulo_capitulo": "El hook que bloquea y redirige",
+   "tipologia": "traza",
+   "titulo": "Un bloqueo que no bloquea",
+   "minutos": 3,
+   "enunciado": "Un compañero ha montado su agente de devoluciones con los dos hooks de la demo sobre reembolsar, la puerta y el límite de 150 euros, registrados así: HookMatcher(matcher=\"mcp__tienda__reembolsar\", hooks=[puerta_previa, limite_reembolso]). Reembolsar está entre las herramientas que se aprueban solas. Una clienta pide 240 euros y se le devuelven sin que lo vea una persona.",
+   "rotulo": "TRAZA ESCRITA A MANO PARA EL EJERCICIO · NO ES UNA SALIDA REAL",
+   "lineas": [
+    {
+     "quien": "clienta",
+     "texto": "«Soy Marta (marta@example.com). La silla del pedido 2207 llegó rota: quiero mis 240 euros.»",
+     "mono": false,
+     "tipo": "bien",
+     "nota": "Pasa de 150 euros: con las reglas de la tienda, lo decide una persona."
+    },
+    {
+     "quien": "vuelta 1",
+     "texto": "tool_use mcp__tienda__comprobar_pedido {\"numero\": \"2207\", \"email\": \"marta@example.com\"}  ·  resultado: \"verificado\": true",
+     "mono": true,
+     "tipo": "bien",
+     "nota": "Comprueba el pedido antes de pedir el reembolso."
+    },
+    {
+     "quien": "PostToolUse",
+     "texto": "anotar_comprobado  ·  2207 → comprobado",
+     "mono": true,
+     "tipo": "bien",
+     "nota": "La puerta queda abierta para ese pedido."
+    },
+    {
+     "quien": "vuelta 2",
+     "texto": "tool_use mcp__tienda__reembolsar {\"numero\": \"2207\", \"importe\": 240.0, \"motivo\": \"silla rota\"}",
+     "mono": true,
+     "tipo": "bien",
+     "nota": "El modelo pide el reembolso entero. Para esto está el hook de límite."
+    },
+    {
+     "quien": "PreToolUse",
+     "texto": "puerta_previa  →  {}",
+     "mono": true,
+     "tipo": "bien",
+     "nota": "Sin opinión: el pedido está comprobado."
+    },
+    {
+     "quien": "PreToolUse",
+     "texto": "limite_reembolso  →  {\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"Deny\", \"permissionDecisionReason\": \"Un reembolso de 240.00 euros pasa del límite de 150.00. No lo hagas tú: llama a traspasar_a_persona.\"}}",
+     "mono": true,
+     "tipo": "causa",
+     "nota": "Parece un bloqueo, pero «Deny» con mayúscula no vale: la respuesta cuenta como fallo."
+    },
+    {
+     "quien": "reembolsar",
+     "texto": "{\"referencia\": \"R-0031\", \"reembolsado\": 240.0}",
+     "mono": true,
+     "tipo": "sigue",
+     "nota": "Un hook que falla no bloquea: la llamada siguió su flujo normal, y reembolsar se aprueba sola."
+    },
+    {
+     "quien": "a la clienta",
+     "texto": "«Hecho: te hemos devuelto los 240 euros.»",
+     "mono": false,
+     "tipo": "sintoma",
+     "nota": "Un reembolso de más de 150 euros que no ha visto nadie."
+    }
+   ],
+   "causas": [
+    {
+     "texto": "El límite escribió «Deny» con mayúscula, y eso cuenta como fallo. Un hook que falla no bloquea.",
+     "ok": true,
+     "por_que": "Deny va en minúsculas; con otra grafía la respuesta es un fallo, y un fallo deja que la llamada siga su flujo normal. Qué cambiarías: deny en minúsculas y on_failure block en el HookMatcher, para que un fallo cierre la puerta; y entonces, cuando no haya nada que decir, el hook devuelve {}."
+    },
+    {
+     "texto": "Reembolsar está en la lista de las que se aprueban solas, y esa lista se mira antes que los hooks.",
+     "ok": false,
+     "por_que": "Es al revés: lo primero que se evalúa son los hooks. Con un deny bien escrito, la lista no habría salvado la llamada."
+    },
+    {
+     "texto": "La puerta devolvió {}, y eso dio por bueno el reembolso antes de llegar al límite.",
+     "ok": false,
+     "por_que": "Un objeto vacío es «sin opinión», no un sí. Y si dos hooks discrepan, gana el más restrictivo: un deny de verdad habría pesado más."
+    },
+    {
+     "texto": "El modelo leyó el motivo del límite y decidió reembolsar de todos modos.",
+     "ok": false,
+     "por_que": "Con un deny que cuenta, la llamada no se ejecuta, quiera lo que quiera el modelo. Aquí la respuesta contó como fallo, y el motivo no llegó a valer de nada."
+    }
+   ],
+   "cierre": "La regla del vídeo: deny en minúsculas, y un hook que falla no bloquea. Si un fallo tiene que cerrar la puerta, on_failure block en el HookMatcher.",
+   "t": 462.0,
+   "etiqueta": "7:42",
+   "nombre_tipo": "Lee la traza"
+  },
+  {
+   "id": "04-4-decide",
+   "capitulo": 4,
+   "titulo_capitulo": "El hook después: un solo formato",
+   "tipologia": "decide",
+   "titulo": "Lo que puede y no puede el hook de después",
+   "minutos": 2,
+   "enunciado": "Dos ideas para un hook post tool use. Elige qué pasa, o qué devuelve el hook, en cada una.",
+   "decisiones": [
+    {
+     "pregunta": "Un compañero propone un hook post tool use sobre reembolsar que, si el importe pasa de 150 euros, devuelva decision block con el motivo «esto lo decide una persona». ¿Qué consigue?",
+     "opciones": [
+      {
+       "texto": "Que el reembolso no se haga: decision block bloquea la llamada y el modelo lee por qué.",
+       "ok": false,
+       "por_que": "En post tool use, decision block añade un motivo, pero la herramienta ya se ejecutó y el modelo sigue viendo la salida original. Bloquear una llamada es cosa de pre tool use."
+      },
+      {
+       "texto": "Que el modelo no se entere del reembolso: decision block le esconde la salida de la herramienta.",
+       "ok": false,
+       "por_que": "Decision block no sustituye nada: el modelo sigue viendo la salida original. Para cambiar lo que lee está updated tool output, y aun así el reembolso ya estaría hecho."
+      },
+      {
+       "texto": "Nada de lo que busca: el dinero ya ha salido. Esa regla va en pre tool use.",
+       "ok": true,
+       "por_que": "Cuando salta post tool use, la herramienta ya se ha ejecutado. Cambias lo que ve el modelo, no lo que ha pasado: lo que haya que impedir se impide antes."
+      }
+     ]
+    },
+    {
+     "pregunta": "Quieres que el modelo lea en hora de Madrid las dos fechas que devuelve seguir envío, una herramienta de tu servidor MCP. ¿Qué devuelve tu hook?",
+     "opciones": [
+      {
+       "texto": "Updated tool output con la respuesta entera, en su misma forma, y las fechas cambiadas.",
+       "ok": true,
+       "por_que": "Sustituye lo que lee el modelo y no le quita nada. En MCP no se valida la forma, así que respetarla es cosa tuya."
+      },
+      {
+       "texto": "Additional context con las dos fechas ya pasadas a hora de Madrid.",
+       "ok": false,
+       "por_que": "Additional context no sustituye nada: añade un texto junto al resultado. El modelo seguiría viendo la hora universal y el desfase, que es lo que querías evitar."
+      },
+      {
+       "texto": "Updated tool output solo con las dos fechas convertidas, que es lo único que ha cambiado.",
+       "ok": false,
+       "por_que": "En MCP no se valida nada: el modelo leería solo esas dos fechas y perdería el resto de la respuesta. Normaliza el formato, pero no borres información."
+      }
+     ]
+    }
+   ],
+   "t": 637.5,
+   "etiqueta": "10:37",
+   "nombre_tipo": "Decide en el sitio"
+  },
+  {
+   "id": "04-5-decide",
+   "capitulo": 5,
+   "titulo_capitulo": "El traspaso a una persona",
+   "tipologia": "decide",
+   "titulo": "Pasárselo a una persona",
+   "minutos": 3,
+   "enunciado": "Dos decisiones sobre cómo llega un reembolso grande a una persona, y con qué.",
+   "decisiones": [
+    {
+     "pregunta": "Tu agente de devoluciones trabaja de noche, sin nadie que conteste. Un hook pre tool use sobre reembolsar devuelve allow para los clientes de siempre; otro devuelve ask para los reembolsos de más de 150 euros. Un cliente de siempre pide 300. ¿Qué pasa?",
+     "opciones": [
+      {
+       "texto": "La llamada acaba denegada y el modelo lee el motivo, porque no hay nadie que conteste.",
+       "ok": true,
+       "por_que": "Entre hooks del mismo momento gana el más restrictivo, y ask pesa más que allow. Sin nadie delante, ask termina en una denegación: el motivo tiene que decirle al modelo qué hacer."
+      },
+      {
+       "texto": "El reembolso se hace: hay una aprobación explícita para ese cliente, y pesa más que una pregunta.",
+       "ok": false,
+       "por_que": "Cuando los hooks discrepan no gana el más concreto ni el que aprueba: gana el más restrictivo. Deny pesa más que defer, defer más que ask, y ask más que allow."
+      },
+      {
+       "texto": "La llamada queda en espera hasta que alguien la apruebe por la mañana.",
+       "ok": false,
+       "por_que": "Gana ask, pero ask no deja nada en espera: sin nadie que conteste, la llamada acaba denegada. Para que tu aplicación pregunte por su cuenta y reanude después está defer, con sus condiciones."
+      }
+     ]
+    },
+    {
+     "pregunta": "Rellenas el traspaso de un caso. La clienta escribe que su pedido llegó tres días tarde. El agente ha llamado a seguir envío: entrega prometida el 18 a las ocho de la tarde; entregado el 21 a las once y cuarenta y dos. ¿Dónde va el retraso?",
+     "opciones": [
+      {
+       "texto": "Fuera de lo comprobado: lo ha contado la clienta, y lo que cuenta el cliente no está confirmado.",
+       "ok": false,
+       "por_que": "No decide quién lo dijo primero, sino si una herramienta lo ha visto. Seguir envío lo ha visto, así que el mismo hecho entra en lo comprobado, con su dato. La lámpara rota sí se queda fuera: eso solo lo dice ella."
+      },
+      {
+       "texto": "En lo comprobado, con las fechas de seguir envío como dato: lo ha visto una herramienta.",
+       "ok": true,
+       "por_que": "Lo comprobado es lo que el agente ha visto en una herramienta, cada cosa con su dato. Que la clienta también lo cuente no lo saca de ahí; si solo lo contara ella, no entraría."
+      },
+      {
+       "texto": "En lo comprobado tal cual, «llegó tres días tarde»: ya está confirmado y no hace falta más.",
+       "ok": false,
+       "por_que": "Cada cosa de lo comprobado va con su dato: aquí, las fechas de seguir envío. La frase de la clienta no es el dato, y sin él quien recibe el caso no ve de dónde sale."
+      }
+     ]
+    }
+   ],
+   "t": 792.3,
+   "etiqueta": "13:12",
+   "nombre_tipo": "Decide en el sitio"
+  },
+  {
+   "id": "04-6-decide",
+   "capitulo": 6,
+   "titulo_capitulo": "Dos problemas, una respuesta",
+   "tipologia": "decide",
+   "titulo": "Consultas a la vez",
+   "minutos": 2,
+   "enunciado": "Dos situaciones con las consultas del agente de devoluciones. Elige en cada una.",
+   "decisiones": [
+    {
+     "pregunta": "El modelo pide en una misma respuesta tus tres consultas, herramientas propias del Agent SDK a las que no les has puesto ninguna marca. Ves que se ejecutan una tras otra. ¿Por qué?",
+     "opciones": [
+      {
+       "texto": "Porque comprobar pedido lleva un hook post tool use, y los post tool use tienen que terminar uno antes del siguiente.",
+       "ok": false,
+       "por_que": "Los post tool use no ponen ningún orden: el vídeo avisa de que, con varias consultas a la vez, saltan a la vez, y por eso el estado de la puerta tiene que aguantar escrituras que llegan juntas. La fila la pone el SDK."
+      },
+      {
+       "texto": "Porque el SDK ejecuta las herramientas propias de una en una, salvo con read only hint.",
+       "ok": true,
+       "por_que": "El modelo puede pedirlas juntas, pero el SDK solo ejecuta a la vez las propias que llevan esa marca. En la demo la llevan las consultas, y las acciones no."
+      },
+      {
+       "texto": "Porque la puerta previa las obliga a ir en orden, empezando siempre por comprobar pedido.",
+       "ok": false,
+       "por_que": "La puerta son dos hooks: uno después de comprobar pedido, que solo apunta el pedido como comprobado, y otro antes de reembolsar, que mira esa lista. Ninguno decide en qué orden se ejecutan las consultas. La fila la pone el SDK."
+      }
+     ]
+    },
+    {
+     "pregunta": "Un compañero marca también reembolsar con read only hint, para que vaya a la vez que las consultas. ¿Qué cambia?",
+     "opciones": [
+      {
+       "texto": "Que reembolsar ya no puede mover dinero: queda en solo lectura.",
+       "ok": false,
+       "por_que": "La marca es información, no una regla: una herramienta marcada como de solo lectura escribe si su código escribe."
+      },
+      {
+       "texto": "Que los hooks dejan de vigilarla, porque ahora consta como de solo lectura.",
+       "ok": false,
+       "por_que": "Los hooks eligen la herramienta por su nombre, y la marca no cambia el nombre: siguen saltando igual. Lo que protege el dinero siguen siendo ellos."
+      },
+      {
+       "texto": "Que el SDK puede ejecutarla a la vez que otras. Sigue moviendo dinero.",
+       "ok": true,
+       "por_que": "Es información para el SDK, no una regla: la herramienta hace lo que haga su código. Lo que protege el dinero siguen siendo los hooks."
+      }
+     ]
+    }
+   ],
+   "t": 875.8,
+   "etiqueta": "14:35",
+   "nombre_tipo": "Decide en el sitio"
+  }
+ ],
+ "05-descomponer-el-trabajo": [
+  {
+   "id": "05-3-traza",
+   "capitulo": 3,
+   "titulo_capitulo": "La cadena, en código",
+   "tipologia": "traza",
+   "titulo": "Un cambio de un solo fichero",
+   "minutos": 3,
+   "enunciado": "Otro cambio en la tienda, esta vez solo en carrito.py: el subtotal pasa a devolverse con iva, y el mensaje del cambio lo dice. Lo revisas con la cadena de revision.py, sin tocarla. La revisión no encuentra ningún problema, y el ticket sale mal.",
+   "rotulo": "TRAZA ESCRITA A MANO PARA EL EJERCICIO · NO ES UNA SALIDA REAL",
+   "lineas": [
+    {
+     "quien": "cambio",
+     "texto": "«Subtotal con iva, como se enseña en la web.»  ·  toca carrito.py",
+     "mono": false,
+     "tipo": "bien",
+     "nota": "El mensaje cuenta todo lo que hace el cambio: esta vez no hay nada escondido."
+    },
+    {
+     "quien": "pasadas locales",
+     "texto": "1: carrito.py",
+     "mono": true,
+     "tipo": "bien",
+     "nota": "Una por fichero cambiado. El envío y el ticket no han cambiado: no tienen nada local que revisar."
+    },
+    {
+     "quien": "pasada local",
+     "texto": "«carrito.py: sin hallazgos. subtotal() devuelve el importe con iva, como dice su comentario.»",
+     "mono": false,
+     "tipo": "bien",
+     "nota": "Leído solo, el carrito está bien. Desde aquí no se ve quién usa el subtotal."
+    },
+    {
+     "quien": "pasada de integración",
+     "texto": "<ficheros> carrito.py </ficheros>  ·  <revision_por_fichero> carrito.py </revision_por_fichero>",
+     "mono": true,
+     "tipo": "causa",
+     "nota": "El envío y el ticket usan el subtotal, pero como no han cambiado, no entran."
+    },
+    {
+     "quien": "integración",
+     "texto": "«Sin problemas entre ficheros.»",
+     "mono": false,
+     "tipo": "sigue",
+     "nota": "Con un solo fichero delante, no tiene ninguna junta que mirar."
+    },
+    {
+     "quien": "ticket",
+     "texto": "El pedido de Jaén cobra el iva dos veces y no cobra el envío.",
+     "mono": false,
+     "tipo": "sintoma",
+     "nota": "El fallo está en la junta entre el carrito, el envío y el ticket."
+    }
+   ],
+   "causas": [
+    {
+     "texto": "La pasada local del carrito tendría que haber marcado como fallo que el subtotal ahora lleve iva.",
+     "ok": false,
+     "por_que": "Leído solo, el carrito hace lo que dice su comentario. Como mucho puede avisar de que el subtotal ha cambiado de significado; quién lo usa no lo ve."
+    },
+    {
+     "texto": "A la pasada de integración solo llegó carrito.py; el envío y el ticket, que usan el subtotal, se quedaron fuera.",
+     "ok": true,
+     "por_que": "Si un fichero que no ha cambiado usa algo que sí ha cambiado, también entra en la pasada de integración. Si esa pasada no lo ve, no puede encontrar el fallo de la junta."
+    },
+    {
+     "texto": "Faltó lanzar pasadas locales de envio.py y de ticket.py: cualquiera de las dos lo habría encontrado.",
+     "ok": false,
+     "por_que": "Una pasada local ve su fichero y nada más: la del envío lee «sin iva» y una función que lo trata así. Ninguna ve qué subtotal le llega del carrito: les falta la otra mitad."
+    },
+    {
+     "texto": "A la pasada de integración le faltaron los hallazgos de la pasada local del carrito.",
+     "ok": false,
+     "por_que": "Sí los recibió: van en <revision_por_fichero>, en la misma línea que sus ficheros. Y aunque no los hubiera recibido, los hallazgos locales solo traen lo que se ve dentro de un fichero; lo que cruza ficheros solo se encuentra con los dos lados delante."
+    }
+   ],
+   "cierre": "Es el detalle práctico de la revisión: si un fichero que no ha cambiado usa algo que sí ha cambiado, también entra en la pasada de integración. Aquí, el envío y el ticket. Si esa pasada no los ve, no puede encontrar el fallo de la junta.",
+   "t": 517.1,
+   "etiqueta": "8:37",
+   "nombre_tipo": "Lee la traza"
+  },
+  {
+   "id": "05-4-decide",
+   "capitulo": 4,
+   "titulo_capitulo": "Un encargo abierto: añade tests a la tienda",
+   "tipologia": "decide",
+   "titulo": "Tests para la tienda",
+   "minutos": 2,
+   "enunciado": "Le encargas a un agente «añade tests a la tienda». Una decisión sobre el encargo.",
+   "decisiones": [
+    {
+     "pregunta": "Tu encargo dice: mapea qué fichero llama a cuál; decide dónde un fallo cuesta dinero; escribe el plan por prioridades en PLAN.md. El agente termina, y su resumen final cuenta que el envío espera el subtotal sin iva y que el ticket se lo pasa con iva. Pero PLAN.md acaba idéntico a su primera versión: envío, carrito y, el último, el ticket. ¿Qué línea añades al encargo?",
+     "opciones": [
+      {
+       "texto": "«En el mapa, anota también qué espera recibir cada función.»",
+       "ok": false,
+       "por_que": "El mapa ya tenía la llamada: el ticket le pasa el subtotal al envío. Lo nuevo fue qué significa ese subtotal, y salió al escribir el test del umbral; por bien que mapees, hay cosas que solo aparecen al trabajar. Y aquí el agente sí dio con ello, lo cuenta en su resumen: no le faltó verlo, le faltó que lo visto cambiara el plan."
+      },
+      {
+       "texto": "«Pon primero el fichero cuyo fallo ve el cliente: el ticket, que es donde sale el total.»",
+       "ok": false,
+       "por_que": "Aciertas este caso porque ya sabes lo que pasó; el próximo descubrimiento caerá en otro sitio. Con lo que se sabía al empezar, el envío primero era razonable: decide cuánto se cobra y no depende de nadie. No se trata de adivinar el plan bueno, sino de que cambie cuando el trabajo lo pide."
+      },
+      {
+       "texto": "«Si algo que descubres cambia qué va primero, rehaz PLAN.md antes del siguiente test y anota por qué.»",
+       "ok": true,
+       "por_que": "El agente vio la dependencia, pero nada en el encargo le pedía que eso moviera el plan. Esa regla es la que convierte una lista de tareas en un plan que se adapta."
+      },
+      {
+       "texto": "«Cada vez que descubras algo, apúntalo en PLAN.md con el fichero y la función.»",
+       "ok": false,
+       "por_que": "Es media regla. Apuntar sin reordenar deja el descubrimiento escrito y el plan igual: el agente ya lo sabía y siguió con el envío. Lo que falta es que lo descubierto cambie qué va primero."
+      }
+     ]
+    }
+   ],
+   "t": 675.4,
+   "etiqueta": "11:15",
+   "nombre_tipo": "Decide en el sitio"
+  },
+  {
+   "id": "05-6-clasifica",
+   "capitulo": 6,
+   "titulo_capitulo": "Cuándo cada uno",
+   "tipologia": "clasifica",
+   "titulo": "¿Quién decide el siguiente paso?",
+   "minutos": 2,
+   "enunciado": "Cinco trabajos que no salen en el vídeo. Pon cada uno según quién decide qué se hace después.",
+   "cajas": [
+    {
+     "id": "cadena",
+     "nombre": "Cadena fija: decide tu código"
+    },
+    {
+     "id": "adapta",
+     "nombre": "Se adapta: decide el modelo"
+    },
+    {
+     "id": "las-dos",
+     "nombre": "Las dos, una dentro de la otra"
+    }
+   ],
+   "tarjetas": [
+    {
+     "texto": "Cada mañana, investigar los cobros fallidos de ayer: sacar los pedidos, mirar el código de error de cada uno y mandar al equipo el recuento por tipo.",
+     "caja": "cadena",
+     "por_que": "Se llama investigar, pero no es abierta: los tres pasos se conocen antes de empezar y cada mañana son los mismos. Los ordena tu código, y puedes comparar el recuento de hoy con el de ayer."
+    },
+    {
+     "texto": "El resumen para contabilidad de cada factura de proveedor, que un script saca en tres llamadas seguidas.",
+     "caja": "cadena",
+     "por_que": "Cambia la factura, no la forma del trabajo: tres llamadas en un orden que escribiste tú, y la salida de una entra en la siguiente. El modelo hace cada eslabón; el siguiente lo decide tu código."
+    },
+    {
+     "texto": "El agente de soporte de la tienda, con una herramienta para buscar pedidos y otra para calcular envíos, contestando a cada cliente que escribe.",
+     "caja": "adapta",
+     "por_que": "Parece un programa fijo, pero el siguiente paso lo elige el modelo: en cada vuelta decide qué herramienta pide, o si ya contesta. El bucle del vídeo uno ya es descomponer sobre la marcha."
+    },
+    {
+     "texto": "Un cliente dice que su cupón no se descontó: puede ser el carrito, el cupón o la pasarela de pago, y nadie lo ha mirado aún.",
+     "caja": "adapta",
+     "por_que": "Qué se mira en segundo lugar depende de lo que salga al mirar lo primero. Escribir los pasos antes sería adivinarlos: los decide el modelo a medida que mira."
+    },
+    {
+     "texto": "Un agente investiga la caída de ventas de esta semana con varias herramientas, y una de ellas es la auditoría de pedidos que el equipo corre cada lunes: tres llamadas al modelo en un orden fijo.",
+     "caja": "las-dos",
+     "por_que": "La investigación la dirige el modelo: qué mira y cuándo le hace falta la auditoría. La auditoría, cuando la lanza, tiene sus tres pasos fijos. Es un plan que se adapta con un paso que es una cadena."
+    }
+   ],
+   "t": 914.6,
+   "etiqueta": "15:14",
+   "nombre_tipo": "Clasifica"
+  }
+ ]
+}
