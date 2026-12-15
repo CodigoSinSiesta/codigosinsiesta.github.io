@@ -59,11 +59,11 @@ De un revisor automático que habla demasiado a uno útil: criterios explícitos
 - Ninguna definición dice «grave» o «importante» a secas: dice qué tiene que pasar, y el fragmento le da al modelo algo con qué comparar.
 - **Los cuatro fallos del cambio:** el envío sin redondear y el correo en el log, **alta**; el envío gratis que cobra a quien compra 80 € justos, **media**; la función que no comprueba sus entradas (sin el peso, el envío ni da un número), **baja**.
 - **Code Review de Claude Code** (el servicio que revisa las pull requests de GitHub, en los planes Team y Enterprise) tiene tres niveles: *Important* (hay que arreglarlo antes de fusionar), *Nit* (menor, no bloquea) y *Pre-existing* (ya estaba antes del cambio). A noviembre de 2026 lee un fichero `REVIEW.md` en la raíz donde dices qué cuenta como *Important* en tu proyecto.
-- **Diferencia con la guía de la certificación:** el ejemplo de `REVIEW.md` de la documentación define *Important* con clases de fallo (lógica incorrecta, consultas sin acotar, datos personales en logs), sin fragmentos de código por nivel. Eso lo añade la guía de la certificación, y en tu prompt puedes ponerlos. Ojo: el comando local `/code-review` no lee `REVIEW.md`; lee `CLAUDE.md`.
+- **Diferencia con la guía de la certificación:** el ejemplo de `REVIEW.md` de la documentación define *Important* con clases de fallo (lógica incorrecta, consultas sin acotar, datos personales en logs), sin fragmentos de código por nivel. Eso lo añade la guía de la certificación, y en tu prompt puedes ponerlos. Un detalle práctico, a diciembre de 2026: el comando `/code-review`, el que lanzas en tu sesión, también sigue ese fichero, pero lee el de la rama principal del repositorio remoto, no el que estés cambiando en la tuya.
 
 ### 4 · La categoría que hace ruido
 
-<p><button type="button" class="ir-a" data-t="514">▶ Ir a 8:34</button></p>
+<p><button type="button" class="ir-a" data-t="518">▶ Ir a 8:38</button></p>
 
 - Entre los comentarios que sobraban hay uno que se repite en cada cambio: «posible problema de rendimiento». En una tienda con carritos de diez líneas, casi nunca es verdad.
 - **La idea que más se olvida:** una categoría con muchos falsos positivos no molesta solo en su categoría. Hace que el equipo deje de fiarse del revisor entero: quien ha descartado veinte avisos de rendimiento lee el de datos personales con la misma desgana. La categoría mala arrastra a las buenas.
@@ -74,7 +74,7 @@ De un revisor automático que habla demasiado a uno útil: criterios explícitos
 
 ### 5 · Ejemplos para los casos dudosos
 
-<p><button type="button" class="ir-a" data-t="634">▶ Ir a 10:34</button></p>
+<p><button type="button" class="ir-a" data-t="637">▶ Ir a 10:37</button></p>
 
 - **Los dos hallazgos que sobraban:** el descuento por volumen redondea hacia abajo cuando el resto del proyecto redondea al más cercano, pero el comentario dice que es a propósito (para no pasar nunca del 5 % anunciado). Y un test usa `79.999`, un importe que la tienda nunca tendría, a propósito, para probar justo por debajo del límite del envío gratis. Una regla de una línea no distingue bien lo intencionado de lo que no.
 - **Few-shot:** unos pocos casos resueltos dentro del prompt. La guía de la certificación los presenta como la técnica más eficaz cuando las instrucciones detalladas no consiguen una salida coherente. La documentación es más prudente: **una de las formas más fiables** de dirigir formato, tono y estructura; y otra página dice que ejemplos de la salida funcionan mejor que instrucciones abstractas.
@@ -91,7 +91,7 @@ De un revisor automático que habla demasiado a uno útil: criterios explícitos
 
 ### 6 · Ejemplos para sacar datos de un correo
 
-<p><button type="button" class="ir-a" data-t="949">▶ Ir a 15:49</button></p>
+<p><button type="button" class="ir-a" data-t="952">▶ Ir a 15:52</button></p>
 
 - **Otra tarea:** convertir cada correo de un cliente con un problema de envío en una ficha de cuatro líneas para soporte: pedido, artículo, cantidad afectada y qué ha pasado.
 - **Los correos no son uniformes:** uno lo cuenta en una frase; otro va en lista con sus propios rótulos; otro es una respuesta, y el número de pedido está abajo, en nuestro correo citado. Y las cantidades vienen como las dice la gente: «un par», «media docena».
@@ -104,7 +104,7 @@ De un revisor automático que habla demasiado a uno útil: criterios explícitos
 
 ### 7 · Repaso y práctica
 
-<p><button type="button" class="ir-a" data-t="1150">▶ Ir a 19:10</button></p>
+<p><button type="button" class="ir-a" data-t="1154">▶ Ir a 19:14</button></p>
 
 - **Cuatro ideas:**
   - Un criterio explícito dice cuándo se informa algo; «sé conservador» no lo dice y, además, hoy puede esconderte fallos.
@@ -411,7 +411,7 @@ ESPERADO = {
 - [Aumentar la coherencia de la salida](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency): limitar la salida con ejemplos.
 - [Reducir las invenciones](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations): permiso para decir que no se sabe, citas literales y comprobación con citas.
 - [Negativas](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback): cómo es una negativa y por qué el razonamiento va en los bloques de pensamiento.
-- [Code Review](https://code.claude.com/docs/en/code-review), [personalizar Code Review](https://code.claude.com/docs/en/code-review-customize) (`REVIEW.md`) y [revisiones de pull requests](https://code.claude.com/docs/en/code-review-pull-requests) (niveles de severidad).
+- [Code Review](https://code.claude.com/docs/en/code-review), [personalizar Code Review](https://code.claude.com/docs/en/code-review-customize) (`REVIEW.md`), [revisión local](https://code.claude.com/docs/en/code-review-local) (`/code-review`) y [revisiones de pull requests](https://code.claude.com/docs/en/code-review-pull-requests) (niveles de severidad).
 - Vídeos relacionados de la serie: 14 (ejemplos en Claude Code), 17 (salida estructurada con tool use) y 20 (separar el paso que encuentra del que filtra).
 
 ## Transcripción
@@ -471,7 +471,7 @@ Fíjate en que ninguna definición dice grave o importante, a secas. Cada una di
 
 Si usas el servicio Code Review de Claude Code, que revisa las pull requests de GitHub y es de los planes Team y Enterprise, sus niveles son tres. Important, un fallo que hay que arreglar antes de fusionar. Nit, algo menor que no bloquea. Y pre existing, un fallo que ya estaba antes de ese cambio. A noviembre de dos mil veintiséis, el servicio lee un fichero en la raíz del repositorio, review punto eme de, donde dices qué cuenta como important en tu proyecto.
 
-Hay una diferencia con la idea de la guía. El ejemplo de review punto eme de que trae la documentación define important con clases de fallo: lógica incorrecta, consultas sin acotar, datos personales en los logs. Los fragmentos de código por nivel no aparecen. Eso lo añade la guía, y en tu propio prompt puedes ponerlos. Un detalle práctico: el comando code review, el que lanzas en tu sesión, no lee ese fichero. Lee claude punto eme de.
+Hay una diferencia con la idea de la guía. El ejemplo de review punto eme de que trae la documentación define important con clases de fallo: lógica incorrecta, consultas sin acotar, datos personales en los logs. Los fragmentos de código por nivel no aparecen. Eso lo añade la guía, y en tu propio prompt puedes ponerlos. Un detalle práctico, a diciembre de dos mil veintiséis: el comando code review, el que lanzas en tu sesión, también sigue ese fichero. Pero lee el de la rama principal del repositorio remoto, no el que estés cambiando en la tuya.
 
 **4 · La categoría que hace ruido**
 

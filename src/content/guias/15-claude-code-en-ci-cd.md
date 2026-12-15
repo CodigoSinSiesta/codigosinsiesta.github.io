@@ -3,14 +3,14 @@ title: "Vídeo 15 · Claude Code en CI/CD"
 description: "Claude Code en la integración continua, sin nadie delante: la opción -p, un JSON validado que se convierte en comentarios del pull request, un revisor independiente, el contexto con CLAUDE.md y una segunda pasada que no repite."
 ruta: "claude-certified-architect"
 orden: 15
-duracion: "19 min"
+duracion: "20 min"
 video: "15-claude-code-en-ci-cd.mp4"
 subtitulos: "/subtitulos/claude-certified-architect/15-claude-code-en-ci-cd.es.vtt"
 ---
 
 Claude Code en la integración continua, sin nadie delante: la opción -p, un JSON validado que se convierte en comentarios del pull request, un revisor independiente, el contexto con CLAUDE.md y una segunda pasada que no repite.
 
-<p class="guia__nota">Dura 19 min. Los títulos de cada capítulo saltan a ese punto del vídeo.</p>
+<p class="guia__nota">Dura 20 min. Los títulos de cada capítulo saltan a ese punto del vídeo.</p>
 
 > **Sobre la demo:** el flujo de GitHub Actions es un ejemplo escrito para el vídeo y **no se ha ejecutado en ningún repositorio**. Las respuestas de Claude que se ven son esquemas nuestros, con la forma que describe la documentación. Lo comprobado en local: el código de la tienda, los dos fallos (con node) y nuestros scripts (filtro, comentarios y tests repetidos).
 
@@ -35,11 +35,15 @@ Claude Code en la integración continua, sin nadie delante: la opción -p, un JS
 - **Lo que precisa la documentación** a noviembre de 2026: una ejecución con `-p` sin modo de permisos arranca en el modo manual, y lo que pediría aprobación **se deniega**, salvo que una regla, un hook (un programa que Claude Code ejecuta en un momento fijo; vídeo 4) o el propio modo lo permitan. No se queda esperando, pero tampoco puede hacer nada que no le hayas dado.
 - **Dale lo justo:** `--allowedTools "Read"` aprueba solo leer ficheros, y `--permission-mode dontAsk` deniega todo lo demás sin preguntar. Es la combinación que propone la documentación para un trabajo de CI cerrado.
 - **Un matiz:** si tu programa hace de anfitrión de permisos (por ejemplo, una aplicación con el Agent SDK, la biblioteca para usar Claude Code desde tu código, que contesta cada petición desde una función), la ejecución sí espera su respuesta. Para que no espere existe `--permission-prompts none`: deniega lo que nadie puede contestar y quita las herramientas que preguntan a una persona.
-- El paso del flujo instala Claude Code, saca el diff y llama a `claude -p` con `Read`, `dontAsk`, salida JSON y un esquema. Y con `--bare`, que tiene trampa (capítulo 5).
+- **Ponle un tope.** En CI nadie está mirando para cortar una ejecución que da vueltas. La guía de la certificación nombra dos opciones, y las dos valen solo con `-p`:
+  - `--max-turns` limita los turnos; por defecto no tienen límite.
+  - `--max-budget-usd` limita el gasto. Es una estimación, y la última respuesta puede pasarse un poco: deja margen.
+- **Si salta un tope, no hay revisión:** hay un error que dice cuál ha sido (`error_max_turns` o `error_max_budget_usd`), y el trabajo tiene que fallar, no publicar una revisión vacía. Comprobado en local con respuestas escritas a mano: con cualquiera de los dos errores, nuestro script falla. No hemos ejecutado Claude Code hasta llegar a un tope.
+- El paso del flujo instala Claude Code, saca el diff y llama a `claude -p` con `Read`, `dontAsk`, los dos topes, salida JSON y un esquema. Y con `--bare`, que tiene trampa (capítulo 5).
 
 ### 3 · Un JSON que un programa pueda publicar
 
-<p><button type="button" class="ir-a" data-t="260">▶ Ir a 4:20</button></p>
+<p><button type="button" class="ir-a" data-t="287">▶ Ir a 4:47</button></p>
 
 - Por defecto, `-p` escribe texto, y el script necesita saber en qué fichero y línea va cada comentario. `--output-format` admite `text`, `json` y `stream-json` (emite eventos según pasan).
 - Con `--output-format json` recibes un objeto con el texto de la respuesta en `result`, el `session_id`, el uso y una estimación del coste calculada en el cliente. Pero `result` sigue siendo texto libre.
@@ -61,7 +65,7 @@ Claude Code en la integración continua, sin nadie delante: la opción -p, un JS
 
 ### 4 · Que revise quien no escribió el código
 
-<p><button type="button" class="ir-a" data-t="442">▶ Ir a 7:22</button></p>
+<p><button type="button" class="ir-a" data-t="469">▶ Ir a 7:49</button></p>
 
 - Ana escribió el reembolso en una sesión larga. Pedirle a esa misma sesión que revise parece cómodo, y es justo lo que menos conviene.
 - Esa sesión tiene dentro todo el razonamiento que llevó al código (por ejemplo, que bastaba comparar cada línea devuelta con lo comprado) y tiende a dar por bueno lo que ya dio por bueno al escribirlo. La guía de la certificación lo resume así: la sesión que generó el código revisa peor sus cambios que una instancia independiente.
@@ -75,20 +79,21 @@ Claude Code en la integración continua, sin nadie delante: la opción -p, un JS
 
 ### 5 · El contexto del proyecto
 
-<p><button type="button" class="ir-a" data-t="589">▶ Ir a 9:49</button></p>
+<p><button type="button" class="ir-a" data-t="616">▶ Ir a 10:16</button></p>
 
 - El revisor de CI no sabe nada de la tienda: ni que los importes van en céntimos, ni cómo se escriben los tests, ni qué **fixtures** (datos de prueba compartidos) hay. La guía de la certificación dice que ese contexto va en `CLAUDE.md`: normas de tests, convenciones de fixtures y criterios de revisión. La documentación de GitHub Actions pide lo mismo: un `CLAUDE.md` en la raíz con tus criterios de revisión y tus reglas.
 - **El de la tienda** tiene los comandos, la norma de los céntimos y una sección de tests: con `node:test`, sin librerías externas y con el caso en el nombre; qué test vale la pena (una regla de negocio o un caso límite que se puede romper: unidades, importes, envío) y que no se repite un caso cubierto. Los fixtures son los pedidos 1042 y 1043 de `test/fixtures/pedidos.json`. Y los criterios de revisión: importes mal calculados, casos límite sin tratar y errores que se tragan; el estilo, no.
 - **Por qué esas líneas:** la regla del vídeo 11, solo lo que Claude no puede deducir del repositorio y por debajo de las 200 líneas. La documentación de GitHub Actions insiste en que sea conciso, porque Claude lo lee en cada ejecución. Sin la línea de los fixtures, cada test inventaría su pedido; sin la del test que vale la pena, llegarían tests de poco valor.
 - **La trampa del capítulo, `--bare`:** a noviembre de 2026, la documentación lo recomienda en CI y en scripts. Arranca más rápido porque se salta el descubrimiento automático de hooks, skills (vídeo 12), plugins, servidores MCP (las herramientas externas del vídeo 10), la memoria automática y `CLAUDE.md`. Y avisa de que será el comportamiento por defecto de `-p` en una versión futura.
 - **El problema:** sin opciones, `-p` carga `CLAUDE.md` como cualquier sesión; con `--bare`, el mecanismo que pide la guía de la certificación desaparece **sin ningún error**. El revisor arranca sin saber que los importes van en céntimos. Que `CLAUDE.md` se carga siempre en CI ya no es verdad.
-- **La solución, pasarlo a mano:** `--append-system-prompt-file CLAUDE.md` añade el fichero al final del prompt de sistema. Un solo fichero, dos caminos: en las sesiones de Ana se carga solo y en CI entra por esta opción. Con `--bare`, lo demás (ajustes, servidores MCP, agentes) también se pasa con su opción.
-- **Por qué aceptar `--bare`:** no solo por velocidad. Sin él, `-p` ejecuta los hooks de los ajustes del proyecto y conecta sus servidores MCP aunque sea una carpeta en la que nunca has confiado, sin preguntar. En un pull request de otra persona, eso es código que no controlas. Con `--bare` decides tú qué entra.
+- **La solución, pasarlo a mano:** `--append-system-prompt-file CLAUDE.md` añade el fichero al final del prompt de sistema. Un solo fichero, dos caminos: en las sesiones de Ana se carga solo y en CI entra por esta opción.
+- **Añadir no es sustituir.** `--append-system-prompt` y su versión con fichero añaden, y conservan las indicaciones de Claude Code para usar herramientas y trabajar con seguridad. `--system-prompt`, a secas, lo sustituye todo. Para revisar código, añade. Sustituir tiene sentido si el agente ya no va a programar, y entonces lo que falte lo pones tú.
+- **Por qué aceptar `--bare`:** no solo por velocidad. Sin él, `-p` ejecuta los hooks de los ajustes del proyecto y conecta sus servidores MCP aunque sea una carpeta en la que nunca has confiado, sin preguntar. En un pull request de otra persona, eso es código que no controlas. Con `--bare` decides tú qué entra: los ajustes con `--settings`, los servidores MCP con `--mcp-config` y los agentes con `--agents`.
 - **Consecuencias:** `--bare` no usa la sesión de la cuenta de Claude; necesita la clave de la API en el entorno (en el flujo, de un secreto del repositorio). En Python, con `setting_sources=[]` no se cargan los ajustes del disco, y según el propio paquete `CLAUDE.md` solo entra si esa lista incluye el proyecto; por eso las normas van en el prompt de sistema.
 
 ### 6 · La segunda pasada no repite
 
-<p><button type="button" class="ir-a" data-t="797">▶ Ir a 13:17</button></p>
+<p><button type="button" class="ir-a" data-t="837">▶ Ir a 13:57</button></p>
 
 - Ana sube un commit: las unidades se acumulan por línea antes de comparar y, si se devuelve todo, se reembolsa también el envío. El trabajo se ejecuta otra vez y el nuevo revisor no sabe qué se dijo en la primera ronda: volvería a señalar las unidades negativas con otro comentario.
 - **Lo que pide la guía de la certificación:** al repetir la revisión tras commits nuevos, darle los hallazgos anteriores y pedirle solo los nuevos o los que siguen sin arreglar.
@@ -98,25 +103,26 @@ Claude Code en la integración continua, sin nadie delante: la opción -p, un JS
 - **El filtro (código nuestro)** decide con el estado que devuelve el modelo, sin perder nada: solo publica lo nuevo; lo abierto ya tiene su comentario y lo resuelto no se vuelve a publicar; un nuevo en el mismo fichero y línea que algo abierto es un repetido (no se comenta, pero se apunta en el resumen); y un anterior con un id desconocido se publica como nuevo.
 - **Resultado** (`probar_local.py` sobre nuestros esquemas): un comentario publicado, el del envío; uno abierto, uno resuelto y un repetido apuntado en el resumen. El trabajo de verdad lo hace la instrucción del prompt; el filtro es una red.
 - **Por qué ids y no números de línea:** las líneas se mueven con cada commit. Las unidades negativas estaban en la línea 10 y ahora en la 13; comparando por línea habría parecido un hallazgo nuevo.
-- **Precisión con fecha:** a noviembre de 2026, las páginas de Claude Code sobre `-p`, GitHub Actions y buenas prácticas no traen este patrón de prompt: pasar los hallazgos anteriores es diseño nuestro, siguiendo la guía de la certificación. Lo que sí existe es el servicio gestionado **Code Review**, que lo hace por su cuenta: una revisión posterior se centra en lo que cambió y resuelve sus hilos cuando juzga arreglado el problema.
+- **Precisión con fecha:** a diciembre de 2026, las páginas de Claude Code sobre `-p` y GitHub Actions no traen este patrón de prompt: pasar los hallazgos anteriores es diseño nuestro, siguiendo la guía de la certificación. Lo que sí existe es el servicio gestionado **Code Review**, que lo hace por su cuenta: una revisión posterior se centra en lo que cambió y resuelve sus hilos cuando juzga arreglado el problema.
+- **`REVIEW.md`:** Code Review tiene su propio fichero de instrucciones, que solo se usa al revisar código. Ahí dices qué se marca y qué se salta; lo general del proyecto sigue en `CLAUDE.md`. Nuestro paso con `claude -p` no lee ese fichero: sus criterios van en el prompt.
 - **Con los tests, lo mismo.** El segundo trabajo propone tests para `importeReembolso`; si no ve los que existen, propondrá otra vez cero unidades o la línea que no está en el pedido. Su prompt le pide leer primero el fichero de tests y no proponer ningún caso cubierto, aunque cambie el nombre o los datos.
 - La documentación dice que Claude examina los tests existentes para seguir su estilo, su framework y sus aserciones, y que puede buscar el código no cubierto. Lo de no repetir casos es criterio de la guía de la certificación y lo ponemos nosotros en el prompt.
 - **Otra red local** compara los nombres propuestos con los existentes. En nuestro esquema llegan cuatro propuestas; una se llama igual que un test que ya existe («cero unidades no reembolsan nada») y se descarta. Quedan tres. Esa red solo pilla nombres iguales: lo que de verdad evita repetidos es que Claude lea los tests antes de proponer.
 
 ### 7 · Repaso y práctica
 
-<p><button type="button" class="ir-a" data-t="1048">▶ Ir a 17:28</button></p>
+<p><button type="button" class="ir-a" data-t="1091">▶ Ir a 18:11</button></p>
 
 - **Cuatro ideas:**
-  - `-p` ejecuta Claude Code sin modo interactivo, y lo que pediría aprobación se deniega: dale lo justo con `--allowedTools`.
+  - `-p` ejecuta Claude Code sin modo interactivo, y lo que pediría aprobación se deniega: dale lo justo con `--allowedTools` y ponle un tope de turnos y de gasto.
   - El JSON validado va en `structured_output`, y hay que comprobar que está.
-  - `CLAUDE.md` da el contexto, pero con `--bare` no se carga: pásalo con `--append-system-prompt-file`.
+  - `CLAUDE.md` da el contexto, pero con `--bare` no se carga: pásalo con `--append-system-prompt-file`, que añade y no sustituye.
   - Revisa una instancia nueva que, en la segunda pasada, recibe los hallazgos anteriores y los tests que ya existen.
 - **Tres preguntas para comprobar que lo tienes:**
   1. Tu revisión en CI empieza a proponer importes con decimales, aunque tu `CLAUDE.md` lo prohíbe. ¿Qué opción miras primero?
   2. La respuesta trae texto en `result` y no trae `structured_output`. ¿Publicas algo?
   3. Tras un commit, un hallazgo antiguo aparece tres líneas más abajo. ¿Por qué no lo identificas por su número de línea?
-- **Práctica:** en un repositorio tuyo, monta un paso que ejecute `claude -p` con `--bare`, que le pase tu `CLAUDE.md` con `--append-system-prompt-file` y que solo le permita leer. Pídele hallazgos con un esquema tuyo. Ejecútalo dos veces sobre la misma rama, con un commit entre medias, pasándole en la segunda los hallazgos de la primera, y cuenta cuántos repite.
+- **Práctica:** en un repositorio tuyo, monta un paso que ejecute `claude -p` con `--bare`, que le pase tu `CLAUDE.md` con `--append-system-prompt-file`, que solo le permita leer y que tenga un tope de turnos. Pídele hallazgos con un esquema tuyo. Ejecútalo dos veces sobre la misma rama, con un commit entre medias, pasándole en la segunda los hallazgos de la primera, y cuenta cuántos repite.
 - **Próximo vídeo:** empieza el bloque de prompts y salida estructurada, con criterios explícitos y ejemplos few-shot.
 
 ## Código y comandos
@@ -125,7 +131,7 @@ Los ficheros de la demo. El flujo es un ejemplo que no se ha ejecutado en ningú
 
 ### `.github/workflows/revision-pr.yml` · los dos trabajos del pull request
 
-`revisar` recoge los hallazgos anteriores, revisa el diff con `claude -p` y publica solo lo nuevo; `proponer-tests` propone tests y descarta los que ya existen. Los dos con `--bare`, `CLAUDE.md` pasado a mano, solo lectura, `dontAsk` y un esquema.
+`revisar` recoge los hallazgos anteriores, revisa el diff con `claude -p` y publica solo lo nuevo; `proponer-tests` propone tests y descarta los que ya existen. Los dos con `--bare`, `CLAUDE.md` pasado a mano, solo lectura, `dontAsk`, un tope de turnos y otro de gasto, y un esquema.
 
 ```yaml
 name: Claude Code en el PR
@@ -162,6 +168,7 @@ jobs:
           claude --bare -p "$(cat ci/prompt-revision.md anteriores.json)" \
             --append-system-prompt-file CLAUDE.md \
             --allowedTools "Read" --permission-mode dontAsk \
+            --max-turns 15 --max-budget-usd 1.00 \
             --output-format json --json-schema "$(cat ci/esquema-hallazgos.json)" \
             < cambios.diff > salida.json
 
@@ -188,6 +195,7 @@ jobs:
           claude --bare -p "$(cat ci/prompt-tests.md)" \
             --append-system-prompt-file CLAUDE.md \
             --allowedTools "Read" --permission-mode dontAsk \
+            --max-turns 15 --max-budget-usd 1.00 \
             --output-format json --json-schema "$(cat ci/esquema-tests.json)" \
             > propuesta.json
           python3 ci/tests_existentes.py propuesta.json src/devoluciones/reembolso.test.js
@@ -380,7 +388,7 @@ def validar(resultado: ResultMessage | None) -> dict:
 - [Salidas estructuradas en el Agent SDK](https://code.claude.com/docs/en/agent-sdk/structured-outputs): `output_format`, `structured_output`, reintentos y errores.
 - [Buenas prácticas](https://code.claude.com/docs/en/best-practices): `CLAUDE.md` corto, comprobaciones, revisores independientes y ejecutar Claude desde un script.
 - [GitHub Actions](https://code.claude.com/docs/en/github-actions) y [GitLab CI/CD](https://code.claude.com/docs/en/gitlab-ci-cd): normas del proyecto en `CLAUDE.md` e instalación en el trabajo.
-- [Code Review](https://code.claude.com/docs/en/code-review), [revisiones de pull requests](https://code.claude.com/docs/en/code-review-pull-requests) y [revisión local](https://code.claude.com/docs/en/code-review-local): qué cubre una revisión posterior y el revisor en un subagente nuevo.
+- [Code Review](https://code.claude.com/docs/en/code-review), [personalizarlo](https://code.claude.com/docs/en/code-review-customize) (`REVIEW.md`), [revisiones de pull requests](https://code.claude.com/docs/en/code-review-pull-requests) y [revisión local](https://code.claude.com/docs/en/code-review-local): qué cubre una revisión posterior y el revisor en un subagente nuevo.
 - [Flujos de trabajo habituales](https://code.claude.com/docs/en/common-workflows) (trabajar con tests) y [memoria](https://code.claude.com/docs/en/memory) (tamaño de `CLAUDE.md`).
 - Vídeos relacionados de la serie: 6 (continuar o no una sesión), 11 (`CLAUDE.md`), 12 (`allowed-tools` en ejecuciones sin interacción) y 17 (un JSON bien formado no es un hallazgo cierto).
 
@@ -417,7 +425,9 @@ Así que hay que darle lo justo. Con allowed tools le das la lista de herramient
 
 Queda un matiz que conviene conocer. Si tu programa hace de anfitrión de permisos, por ejemplo una aplicación con el Agent SDK que contesta cada petición desde una función, la ejecución sí espera esa respuesta. Para que no espere, existe permission prompts none: deniega lo que nadie puede contestar y quita las herramientas que preguntan a una persona.
 
-Con todo eso, este es el paso del flujo de GitHub Actions de la demo. Instala Claude Code, saca el diff del pull request y llama a claude con la opción pe. Lleva allowed tools con Read, el modo dont ask, la salida en JSON y un esquema. Y una opción, bare, que dejamos para el capítulo cinco, porque tiene trampa.
+Falta ponerle un tope. En ce i nadie está mirando para cortar una ejecución que da vueltas. La guía nombra dos opciones, y las dos valen solo con la opción pe. Max turns limita los turnos, que por defecto no tienen límite. Y max budget u ese de limita el gasto. Es una estimación y la última respuesta puede pasarse un poco, así que deja margen. Si salta un tope, no hay revisión: hay un error que dice cuál ha sido, y el trabajo tiene que fallar, no publicar una revisión vacía.
+
+Con todo eso, este es el paso del flujo de GitHub Actions de la demo. Instala Claude Code, saca el diff del pull request y llama a claude con la opción pe. Lleva allowed tools con Read, el modo dont ask, los dos topes, la salida en JSON y un esquema. Y una opción, bare, que dejamos para el capítulo cinco, porque tiene trampa.
 
 **3 · Un JSON que un programa pueda publicar**
 
@@ -469,9 +479,9 @@ Ahora, la trampa del capítulo. A noviembre de dos mil veintiséis, la documenta
 
 ¿Ves el problema? Sin opciones, la opción pe carga claude punto eme de como cualquier sesión. Pero con bare, el mecanismo que pide la guía desaparece, y sin ningún error. El revisor arranca sin saber que los importes van en céntimos, y nadie se entera. Que claude punto eme de se carga siempre en ce i ya no es verdad.
 
-La solución es pasarlo a mano. Append system prompt file añade el contenido de un fichero al final del prompt de sistema. En nuestro paso le pasamos el mismo claude punto eme de. Un solo fichero, dos caminos: en las sesiones de Ana se carga solo, y en ce i entra por esta opción. Con bare, lo demás también se pasa a mano: ajustes, servidores MCP o agentes, cada uno con su opción.
+La solución es pasarlo a mano. Append system prompt file añade un fichero al final del prompt de sistema, y en nuestro paso le pasamos el mismo claude punto eme de. Un solo fichero, dos caminos: en las sesiones de Ana se carga solo, y en ce i entra por esta opción. Fíjate en el nombre. Append añade, y conserva las indicaciones de Claude Code para usar herramientas y trabajar con seguridad. System prompt, a secas, lo sustituye todo. Para revisar código, añade. Sustituir tiene sentido si el agente ya no va a programar, y entonces lo que falte lo pones tú.
 
-¿Y por qué aceptar bare, si obliga a esto? Por algo más que la velocidad. Sin bare, una ejecución con la opción pe ejecuta los hooks de los ajustes del proyecto y conecta los servidores MCP del repositorio, aunque sea una carpeta en la que nunca has confiado, y sin preguntar. En un pull request de otra persona, eso es código que no controlas. Con bare decides tú qué entra.
+¿Y por qué aceptar bare, si obliga a esto? Por algo más que la velocidad. Sin bare, una ejecución con la opción pe ejecuta los hooks de los ajustes del proyecto y conecta los servidores MCP del repositorio, aunque sea una carpeta en la que nunca has confiado, y sin preguntar. En un pull request de otra persona, eso es código que no controlas. Con bare decides tú qué entra: los ajustes, los servidores MCP o los agentes se pasan a mano, cada uno con su opción.
 
 Una consecuencia práctica: bare no usa la sesión de la cuenta de Claude. Necesita la clave de la API en el entorno, que en el flujo sale de un secreto del repositorio. Y la versión en Python sigue la misma idea. Con setting sources vacío no se cargan los ajustes del disco, y según el propio paquete claude punto eme de solo entra si esa lista incluye el proyecto. Así que las normas se le pasan en el prompt de sistema.
 
@@ -489,7 +499,7 @@ Aquí entra el filtro, que es código nuestro. Decide con el estado que devuelve
 
 Resultado de la segunda ronda: un comentario publicado, el del envío. Uno sigue abierto, uno resuelto y uno repetido, que queda apuntado en el resumen. Es una red sencilla: el trabajo de verdad lo hace la instrucción del prompt. Fíjate en por qué se usan identificadores y no números de línea. Las líneas se mueven con cada commit: las unidades negativas estaban en la línea diez y ahora están en la trece. Comparando por línea, habría parecido un hallazgo nuevo.
 
-Y una precisión con fecha. A noviembre de dos mil veintiséis, en las páginas de Claude Code sobre la opción pe, GitHub Actions y buenas prácticas no aparece este patrón de prompt: pasar los hallazgos anteriores es diseño nuestro, siguiendo la guía. Lo que sí existe es el servicio gestionado Code Review, que lo hace por su cuenta: una revisión posterior se centra en lo que cambió desde la anterior, y resuelve sus hilos cuando juzga arreglado el problema.
+Y una precisión con fecha. A diciembre de dos mil veintiséis, la documentación de la opción pe y de GitHub Actions no trae este patrón: pasar los hallazgos anteriores es diseño nuestro, siguiendo la guía. El servicio gestionado Code Review sí lo hace por su cuenta: se centra en lo que cambió desde la revisión anterior. Y tiene su propio fichero de instrucciones, review punto eme de, que solo se usa al revisar código: ahí dices qué se marca y qué se salta. Lo general del proyecto sigue en claude punto eme de. Nuestro paso no lee ese fichero: sus criterios van en el prompt.
 
 Con los tests pasa lo mismo. El segundo trabajo propone tests para importe reembolso. Si no ve los que ya existen, lo normal es que proponga otra vez cero unidades, o una línea que no está en el pedido. Por eso su prompt le pide leer primero el fichero de tests existente, y no proponer ningún caso que ya esté cubierto, aunque le cambie el nombre o los datos.
 
@@ -501,11 +511,11 @@ Esa red solo pilla nombres iguales. Un caso repetido con otro nombre pasaría. L
 
 **7 · Repaso y práctica**
 
-Cuatro ideas para llevarte. La opción pe ejecuta Claude Code sin modo interactivo, y hoy lo que pediría aprobación se deniega, así que dale lo justo con allowed tools. El JSON validado va en structured output, y hay que comprobar que está. Claude punto eme de da el contexto, pero con bare no se carga: pásalo con append system prompt file. Y revisa una instancia nueva, que en la segunda pasada recibe los hallazgos anteriores y los tests que ya existen.
+Cuatro ideas para llevarte. La opción pe ejecuta Claude Code sin modo interactivo, y hoy lo que pediría aprobación se deniega, así que dale lo justo con allowed tools y ponle un tope de turnos y de gasto. El JSON validado va en structured output, y hay que comprobar que está. Claude punto eme de da el contexto, pero con bare no se carga: pásalo con append system prompt file. Y revisa una instancia nueva, que en la segunda pasada recibe los hallazgos anteriores y los tests que ya existen.
 
 Tres preguntas para comprobar que lo tienes. Una: tu revisión en ce i empieza a proponer importes con decimales, aunque tu claude punto eme de lo prohíbe; ¿qué opción miras primero? Dos: la respuesta trae texto en result y no trae structured output; ¿publicas algo? Tres: tras un commit, un hallazgo antiguo aparece tres líneas más abajo; ¿por qué no lo identificas por su número de línea?
 
-La práctica. En un repositorio tuyo, monta un paso que ejecute claude con la opción pe y bare, que le pase tu claude punto eme de con append system prompt file y que solo le permita leer. Pídele hallazgos con un esquema tuyo. Ejecútalo dos veces sobre la misma rama, con un commit entre medias, pasándole en la segunda los hallazgos de la primera. Y cuenta cuántos repite.
+La práctica. En un repositorio tuyo, monta un paso que ejecute claude con la opción pe y bare, que le pase tu claude punto eme de con append system prompt file, que solo le permita leer y que tenga un tope de turnos. Pídele hallazgos con un esquema tuyo. Ejecútalo dos veces sobre la misma rama, con un commit entre medias, pasándole en la segunda los hallazgos de la primera. Y cuenta cuántos repite.
 
 En el siguiente vídeo, el dieciséis, abrimos un bloque nuevo: prompts y salida estructurada. Empezamos por los criterios explícitos y los ejemplos few shot.
 

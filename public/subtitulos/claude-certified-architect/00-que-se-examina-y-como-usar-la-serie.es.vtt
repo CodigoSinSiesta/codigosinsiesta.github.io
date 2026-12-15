@@ -3,1058 +3,1059 @@ Kind: captions
 Language: es
 
 1
-00:00:10.190 --> 00:00:14.150
+00:00:10.210 --> 00:00:14.170
 Código Sin Siesta. Preparando
 Claude Certified Architect,
 
 2
-00:00:14.190 --> 00:00:18.488
+00:00:14.210 --> 00:00:18.508
 Foundations. Vídeo cero: qué se
 examina y cómo usar la serie.
 
 3
-00:00:23.738 --> 00:00:27.753
+00:00:23.758 --> 00:00:27.773
 Esta serie prepara una certificación de
 Anthropic para quien diseña sistemas con
 
 4
-00:00:27.793 --> 00:00:31.468
+00:00:27.813 --> 00:00:31.488
 Claude: Claude Certified
 Architect, Foundations.
 
 5
-00:00:31.508 --> 00:00:32.928
+00:00:31.528 --> 00:00:32.948
 Pero no va solo de un examen.
 
 6
-00:00:32.968 --> 00:00:37.498
+00:00:32.988 --> 00:00:37.518
 Va de las decisiones que tomas cuando
 construyes con la API de Claude,
 
 7
-00:00:37.538 --> 00:00:41.538
+00:00:37.558 --> 00:00:41.558
 con el Agent SDK, con Claude Code o con
 eme ce pe, y de por qué una opción es
 
 8
-00:00:41.578 --> 00:00:43.198
+00:00:41.598 --> 00:00:43.218
 mejor que otra en cada caso.
 
 9
-00:00:44.663 --> 00:00:46.307
+00:00:44.683 --> 00:00:46.327
 Antes de nada, una aclaración.
 
 10
-00:00:46.347 --> 00:00:50.528
+00:00:46.367 --> 00:00:50.548
 Esta serie es independiente: no es de
 Anthropic, y Anthropic no la respalda.
 
 11
-00:00:50.568 --> 00:00:54.253
+00:00:50.588 --> 00:00:54.273
 La escribimos con la documentación pública
 y con ejemplos y preguntas nuestros.
 
 12
-00:00:54.293 --> 00:00:57.228
+00:00:54.313 --> 00:00:57.248
 No hemos visto el examen. Quien
 se presenta acepta un acuerdo de
 
 13
-00:00:57.268 --> 00:01:01.002
+00:00:57.288 --> 00:01:01.022
 confidencialidad sobre sus preguntas,
 así que aquí no vas a oír qué cae.
 
 14
-00:01:01.042 --> 00:01:04.338
+00:01:01.062 --> 00:01:04.358
 Y no te prometemos el aprobado:
 verla no basta, hay que construir.
 
 15
-00:01:04.785 --> 00:01:08.595
+00:01:04.805 --> 00:01:08.615
 Hoy vamos a ver tres cosas.
 Qué examen es, con sus datos.
 
 16
-00:01:08.635 --> 00:01:12.597
+00:01:08.655 --> 00:01:12.617
 Qué cubre y qué deja fuera. Y
 cómo sacarle partido a la serie:
 
 17
-00:01:12.637 --> 00:01:16.795
+00:01:12.657 --> 00:01:16.815
 en qué orden verla, qué es la tienda que
 aparece en todos los vídeos y qué hacer
 
 18
-00:01:16.835 --> 00:01:18.893
+00:01:16.855 --> 00:01:18.913
 con las demos y con las prácticas.
 
 19
-00:01:18.933 --> 00:01:22.595
+00:01:18.953 --> 00:01:22.615
 Si no te vas a examinar, quédate igual,
 porque casi todo lo que viene te sirve.
 
 20
-00:01:27.836 --> 00:01:32.356
+00:01:27.866 --> 00:01:32.356
 Empezamos por la ficha. Todo lo que viene
 ahora está leído en la ficha del examen,
 
 21
-00:01:32.396 --> 00:01:37.066
+00:01:32.396 --> 00:01:36.826
 en su guía y en sus preguntas frecuentes,
-a noviembre de dos mil veintiséis.
+a diciembre de dos mil veintiséis.
 
 22
-00:01:37.106 --> 00:01:40.676
+00:01:36.866 --> 00:01:40.286
 Son datos que cambian, así que antes de
 apuntarte, vuelve a mirarlos en la página
 
 23
-00:01:40.716 --> 00:01:42.036
+00:01:40.326 --> 00:01:41.456
 de la certificación.
 
 24
-00:01:43.256 --> 00:01:47.570
+00:01:42.316 --> 00:01:46.012
 El nombre completo es Claude
 Certified Architect, Foundations,
 
 25
-00:01:47.610 --> 00:01:51.116
+00:01:46.052 --> 00:01:49.196
 y su código, ce ce a erre efe.
 
 26
-00:01:51.156 --> 00:01:55.576
-Son sesenta preguntas de dos tipos: de
-opción múltiple y de respuesta múltiple.
+00:01:49.236 --> 00:01:52.526
+Son sesenta preguntas de opción
+múltiple, planteadas sobre un escenario:
 
 27
-00:01:55.616 --> 00:01:58.476
-Cuando hay que marcar más de una
-respuesta, la propia pregunta te dice
+00:01:52.566 --> 00:01:56.456
+te cuentan una situación concreta y
+tienes que elegir la mejor decisión.
 
 28
-00:01:58.516 --> 00:01:59.416
-cuántas.
-
-29
-00:01:59.681 --> 00:02:03.881
+00:01:56.959 --> 00:02:01.159
 Tienes ciento veinte minutos de examen, y
 hay que contar unos ciento treinta y cinco
 
-30
-00:02:03.921 --> 00:02:08.331
+29
+00:02:01.199 --> 00:02:05.609
 minutos de asiento. El resultado
 va en una escala de cien a mil,
 
-31
-00:02:08.371 --> 00:02:10.011
+30
+00:02:05.649 --> 00:02:07.289
 y se aprueba con setecientos veinte.
 
-32
-00:02:10.901 --> 00:02:14.581
+31
+00:02:08.180 --> 00:02:11.860
 El precio es de ciento veinticinco
 dólares, antes de los descuentos de socio.
 
-33
-00:02:14.701 --> 00:02:17.831
+32
+00:02:11.980 --> 00:02:15.110
 La certificación vale doce
 meses, y si la renuevas a tiempo,
 
-34
-00:02:17.871 --> 00:02:20.998
+33
+00:02:15.150 --> 00:02:18.277
 la renovación es gratis: una
 evaluación sin vigilancia.
 
-35
-00:02:21.038 --> 00:02:25.111
+34
+00:02:18.317 --> 00:02:22.390
 Se hace en inglés o en japonés, con
 Pearson, en línea con vigilancia o en un
 
-36
-00:02:25.151 --> 00:02:26.311
+35
+00:02:22.430 --> 00:02:23.590
 centro de examen.
 
-37
-00:02:26.735 --> 00:02:31.255
+36
+00:02:24.013 --> 00:02:28.533
 Y es a libro cerrado. Ni notas,
 ni documentación, ni traductores,
 
-38
-00:02:31.295 --> 00:02:33.545
+37
+00:02:28.573 --> 00:02:30.823
 ni asistentes de inteligencia artificial.
 
-39
-00:02:33.585 --> 00:02:36.375
+38
+00:02:30.863 --> 00:02:33.653
 Lo que no tengas en la
 cabeza no lo tienes.
 
-40
-00:02:36.415 --> 00:02:40.732
+39
+00:02:33.693 --> 00:02:38.010
 La guía recomienda llegar con más de seis
 meses de experiencia construyendo con la
 
-41
-00:02:40.772 --> 00:02:43.775
+40
+00:02:38.050 --> 00:02:41.053
 API, el Agent SDK,
 Claude Code y eme ce pe.
 
-42
-00:02:44.457 --> 00:02:47.182
+41
+00:02:41.736 --> 00:02:44.461
 Ahora, lo que mucha gente descubre tarde:
 
-43
-00:02:47.222 --> 00:02:51.117
+42
+00:02:44.501 --> 00:02:48.396
 quién puede presentarse. Según la
 ficha y las preguntas frecuentes,
 
-44
-00:02:51.157 --> 00:02:54.827
+43
+00:02:48.436 --> 00:02:52.106
 a noviembre de dos mil veintiséis el
 examen es para personas de organizaciones
 
-45
-00:02:54.867 --> 00:02:57.782
+44
+00:02:52.146 --> 00:02:55.061
 de la Claude Partner Network,
 la red de socios de Anthropic,
 
-46
-00:02:57.822 --> 00:03:02.537
+45
+00:02:55.101 --> 00:02:59.816
 con su correo de empresa. Las condiciones
 en detalle están en otra página que no
 
-47
-00:03:02.577 --> 00:03:05.597
+46
+00:02:59.856 --> 00:03:02.876
 hemos podido leer, así que
 compruébalo tú antes de hacer planes.
 
-48
-00:03:06.074 --> 00:03:09.544
+47
+00:03:03.353 --> 00:03:07.033
 Si no trabajas en una organización
 socia, la serie te sirve igual.
 
-49
-00:03:09.584 --> 00:03:12.874
+48
+00:03:07.073 --> 00:03:10.243
 Lo que pide la guía son decisiones de
 diseño que tomas cada vez que construyes
 
-50
-00:03:12.914 --> 00:03:14.934
+49
+00:03:10.283 --> 00:03:12.813
 con Claude, te examines o no.
 
-51
-00:03:15.284 --> 00:03:17.997
+50
+00:03:12.853 --> 00:03:15.183
 Los vídeos están pensados para
 que salgas sabiendo hacerlo,
 
-52
-00:03:18.037 --> 00:03:19.714
+51
+00:03:15.223 --> 00:03:16.673
 no solo sabiendo contestarlo.
 
-53
-00:03:20.749 --> 00:03:23.718
+52
+00:03:18.440 --> 00:03:21.353
 Un último dato, que importa
 porque el material cambia.
 
+53
+00:03:21.393 --> 00:03:25.147
+La serie sigue la guía de la
+certificación en su versión uno punto dos,
+
 54
-00:03:23.968 --> 00:03:27.248
-La serie sigue la guía del examen
-en su versión uno punto uno,
+00:03:25.187 --> 00:03:27.373
+de diciembre de dos mil veintiséis.
 
 55
-00:03:27.288 --> 00:03:29.328
-de noviembre de dos mil veintiséis.
+00:03:27.413 --> 00:03:30.243
+Frente a la anterior no cambian
+ni los dominios, ni los pesos,
 
 56
-00:03:29.368 --> 00:03:33.288
-El siete de diciembre se actualizan las
-guías de otras tres certificaciones del
+00:03:30.283 --> 00:03:33.933
+ni los escenarios. Se añaden unos
+pocos puntos, sobre permisos,
 
 57
-00:03:33.426 --> 00:03:37.502
-programa, pero esta mantiene la suya: lo
-comprobamos el veinticinco de noviembre.
+00:03:33.973 --> 00:03:37.729
+límites de ejecución y contexto,
+y los verás en los vídeos once,
 
 58
-00:03:37.542 --> 00:03:40.618
-Antes de examinarte, mira tú
-también qué versión está vigente.
+00:03:37.769 --> 00:03:41.493
+quince y veintiuno. Antes de examinarte,
+mira tú también qué versión está vigente.
 
 59
-00:03:46.023 --> 00:03:49.223
+00:03:46.733 --> 00:03:49.933
 ¿Qué mide este examen?
 Según su guía, criterio:
 
 60
-00:03:49.263 --> 00:03:54.179
+00:03:49.973 --> 00:03:54.889
 saber elegir entre compromisos de diseño
 cuando llevas a producción una solución
 
 61
-00:03:54.219 --> 00:03:57.503
+00:03:54.929 --> 00:03:58.213
 con Claude. Es el tipo de decisión
 que recorre toda la serie.
 
 62
-00:03:57.543 --> 00:04:01.040
+00:03:58.253 --> 00:04:01.750
 Dónde pones una regla, cuántas
 herramientas le das a un agente,
 
 63
-00:04:01.080 --> 00:04:02.943
+00:04:01.790 --> 00:04:03.653
 cuándo le pasa el caso a una persona.
 
 64
-00:04:02.983 --> 00:04:05.413
+00:04:03.693 --> 00:04:06.123
 No es un examen de memorizar parámetros.
 
 65
-00:04:06.325 --> 00:04:09.412
+00:04:07.035 --> 00:04:10.122
 Y ese criterio se mide
 sobre cuatro tecnologías.
 
 66
-00:04:09.452 --> 00:04:12.383
+00:04:10.162 --> 00:04:13.093
 La API de Claude, para llamar
 al modelo desde tu código.
 
 67
-00:04:12.423 --> 00:04:15.480
+00:04:13.133 --> 00:04:16.190
 El Agent SDK, que trae
 hecho el bucle de un agente.
 
 68
-00:04:15.520 --> 00:04:18.959
+00:04:16.230 --> 00:04:19.669
 Claude Code, el agente que
 trabaja en tu repositorio.
 
 69
-00:04:18.999 --> 00:04:22.483
+00:04:19.709 --> 00:04:23.193
 Y eme ce pe, el protocolo para
 conectar herramientas y datos.
 
 70
-00:04:22.523 --> 00:04:25.093
+00:04:23.233 --> 00:04:25.803
 Las cuatro aparecen en la
 serie, y muchas veces juntas.
 
 71
-00:04:25.526 --> 00:04:29.766
+00:04:26.236 --> 00:04:30.476
 El contenido se ordena en cinco dominios,
 cada uno con su peso en el examen.
 
 72
-00:04:29.806 --> 00:04:32.696
+00:04:30.516 --> 00:04:33.406
 El primero, y el que más pesa,
 con un veintisiete por ciento,
 
 73
-00:04:32.736 --> 00:04:36.284
+00:04:33.446 --> 00:04:36.994
 es cómo se monta un agente y cómo
 se reparten el trabajo varios:
 
 74
-00:04:36.324 --> 00:04:40.857
+00:04:37.034 --> 00:04:41.567
 el bucle, el coordinador y sus
 subagentes, los hooks y las sesiones.
 
 75
-00:04:40.897 --> 00:04:42.206
+00:04:41.607 --> 00:04:42.916
 Tiene siete tareas.
 
 76
-00:04:43.117 --> 00:04:47.369
+00:04:43.827 --> 00:04:48.079
 El segundo, con un dieciocho por ciento y
 cinco tareas, es el diseño de herramientas
 
 77
-00:04:47.409 --> 00:04:49.811
+00:04:48.119 --> 00:04:50.521
 y su integración con eme ce pe.
 
 78
-00:04:49.851 --> 00:04:53.719
+00:04:50.561 --> 00:04:54.429
 El tercero, con un veinte por ciento y
 seis tareas, es cómo se configura Claude
 
 79
-00:04:53.759 --> 00:04:56.170
+00:04:54.469 --> 00:04:56.880
 Code y cómo se trabaja con él.
 
 80
-00:04:56.210 --> 00:04:59.049
+00:04:56.920 --> 00:04:59.759
 El cuarto, también con un
 veinte por ciento y seis tareas,
 
 81
-00:04:59.089 --> 00:05:01.561
+00:04:59.799 --> 00:05:02.271
 son los prompts y la salida estructurada.
 
 82
-00:05:01.931 --> 00:05:06.601
+00:05:02.641 --> 00:05:07.311
 Y el quinto, con un quince por ciento y
 seis tareas, es la gestión del contexto y
 
 83
-00:05:06.641 --> 00:05:10.811
+00:05:07.351 --> 00:05:11.521
 la fiabilidad: no perder lo
 importante en una conversación larga,
 
 84
-00:05:10.851 --> 00:05:15.207
+00:05:11.561 --> 00:05:15.917
 saber cuándo escalar a una persona
 y revisar lo que hacen los agentes.
 
 85
-00:05:15.247 --> 00:05:18.801
+00:05:15.957 --> 00:05:19.511
 En total, treinta tareas, y
 los cinco pesos suman cien.
 
 86
-00:05:19.631 --> 00:05:22.191
+00:05:20.341 --> 00:05:22.901
 Cada tarea de la guía
 se parte en dos listas:
 
 87
-00:05:22.231 --> 00:05:25.531
+00:05:22.941 --> 00:05:26.241
 lo que tienes que saber y lo
 que tienes que saber hacer.
 
 88
-00:05:25.571 --> 00:05:28.221
+00:05:26.281 --> 00:05:28.931
 Cada vídeo de la serie cubre una tarea, a
 
 89
-00:05:28.688 --> 00:05:31.751
+00:05:29.398 --> 00:05:32.461
 veces dos, y todos los puntos
 de las dos listas de las suyas.
 
 90
-00:05:31.791 --> 00:05:34.779
+00:05:32.501 --> 00:05:35.489
 Antes de dar un vídeo por terminado,
 lo comprobamos con una tabla,
 
 91
-00:05:34.819 --> 00:05:35.719
+00:05:35.529 --> 00:05:36.429
 punto a punto.
 
 92
-00:05:36.058 --> 00:05:40.038
+00:05:36.768 --> 00:05:40.748
 Hay cosas que la guía deja fuera
 expresamente, y conviene saberlo para no
 
 93
-00:05:40.078 --> 00:05:45.344
+00:05:40.788 --> 00:05:46.054
 perder tiempo. Nada de entrenar ni de
 ajustar modelos, ni de cómo funcionan por
 
 94
-00:05:45.384 --> 00:05:48.625
+00:05:46.094 --> 00:05:49.335
 dentro. Nada de embeddings ni
 de bases de datos vectoriales.
 
 95
-00:05:48.665 --> 00:05:51.628
+00:05:49.375 --> 00:05:52.338
 Ni visión, ni uso de
 ordenador, ni streaming.
 
 96
-00:05:52.105 --> 00:05:56.455
+00:05:52.815 --> 00:05:57.165
 Tampoco entran la autenticación, la
 facturación, los límites de uso ni los
 
 97
-00:05:56.495 --> 00:06:01.285
+00:05:57.205 --> 00:06:01.995
 precios. Ni cómo desplegar un servidor
 eme ce pe, ni la configuración de una nube
 
 98
-00:06:01.325 --> 00:06:05.139
+00:06:02.035 --> 00:06:05.849
 concreta, ni comparar
 modelos, ni la tokenización.
 
 99
-00:06:05.179 --> 00:06:07.825
+00:06:05.889 --> 00:06:08.535
 Y de la caché de prompts,
 basta con saber que existe.
 
 100
-00:06:13.127 --> 00:06:15.687
+00:06:13.837 --> 00:06:16.397
 Según la guía, las
 preguntas no van sueltas.
 
 101
-00:06:15.727 --> 00:06:21.427
+00:06:16.437 --> 00:06:22.137
 Se agrupan en escenarios: una situación de
 diseño que enmarca un grupo de preguntas.
 
 102
-00:06:21.467 --> 00:06:25.666
+00:06:22.177 --> 00:06:26.376
 La guía describe un banco de seis,
 y cada examen saca cuatro al azar.
 
 103
-00:06:25.706 --> 00:06:29.497
+00:06:26.416 --> 00:06:30.207
 No sabes cuáles te van a tocar, así
 que hay que llevar preparados los seis.
 
 104
-00:06:30.387 --> 00:06:34.227
+00:06:31.097 --> 00:06:34.937
 Te los cuento con nuestras palabras, uno
 por frase, y con el hilo de la tienda que
 
 105
-00:06:34.267 --> 00:06:39.777
+00:06:34.977 --> 00:06:40.487
 los prepara. El primero es un agente que
 atiende a clientes con peticiones poco
 
 106
-00:06:39.828 --> 00:06:44.247
+00:06:40.538 --> 00:06:44.957
 claras y cierra él solo todo lo que puede,
 sin dejar de pasar a una persona lo que
 
 107
-00:06:44.287 --> 00:06:46.417
+00:06:44.997 --> 00:06:47.127
 toca. Lo prepara el agente
 de soporte de la tienda.
 
 108
-00:06:46.864 --> 00:06:51.264
+00:06:47.574 --> 00:06:51.974
 El segundo, un equipo que mete Claude Code
 en su trabajo diario y lo deja configurado
 
 109
-00:06:51.304 --> 00:06:55.404
+00:06:52.014 --> 00:06:56.114
 para todos. El tercero, una investigación
 que un agente reparte entre otros,
 
 110
-00:06:55.444 --> 00:06:58.884
+00:06:56.154 --> 00:06:59.594
 con un informe en el que cada
 afirmación dice de dónde sale.
 
 111
-00:06:58.924 --> 00:07:01.583
+00:06:59.634 --> 00:07:02.293
 Al segundo lo prepara el
 repositorio de la tienda;
 
 112
-00:07:01.623 --> 00:07:03.844
+00:07:02.333 --> 00:07:04.554
 al tercero, la investigación
 de las devoluciones.
 
 113
-00:07:04.567 --> 00:07:08.047
+00:07:05.277 --> 00:07:08.757
 El cuarto, un agente que te acompaña
 en un código que no escribiste:
 
 114
-00:07:08.087 --> 00:07:11.681
+00:07:08.797 --> 00:07:12.391
 lo recorre, te lo explica
 y hace el trabajo mecánico.
 
 115
-00:07:11.721 --> 00:07:15.237
+00:07:12.431 --> 00:07:15.947
 El quinto, Claude Code revisando cada
 cambio en la integración continua,
 
 116
-00:07:15.277 --> 00:07:18.569
+00:07:15.987 --> 00:07:19.279
 sin nadie delante y sin ahogar
 al equipo en falsas alarmas.
 
 117
-00:07:18.609 --> 00:07:20.447
+00:07:19.319 --> 00:07:21.157
 A los dos los prepara el repositorio.
 
 118
-00:07:21.021 --> 00:07:25.469
+00:07:21.731 --> 00:07:26.179
 Y el sexto, un sistema que convierte
 documentos escritos de cualquier manera en
 
 119
-00:07:25.509 --> 00:07:28.881
+00:07:26.219 --> 00:07:29.591
 datos con una forma fija,
 comprobados contra un esquema.
 
 120
-00:07:28.921 --> 00:07:31.501
+00:07:29.631 --> 00:07:32.211
 Lo preparan los tickets
 de compra de la tienda.
 
 121
-00:07:31.541 --> 00:07:33.613
+00:07:32.251 --> 00:07:34.323
 Cada escenario mezcla varios dominios.
 
 122
-00:07:33.653 --> 00:07:36.961
+00:07:34.363 --> 00:07:37.671
 El detalle, con preguntas nuestras
 para repasar, está en el último vídeo,
 
 123
-00:07:37.001 --> 00:07:37.901
+00:07:37.711 --> 00:07:38.611
 el treinta.
 
 124
-00:07:43.041 --> 00:07:47.171
+00:07:43.751 --> 00:07:47.881
 Y ahora, la tienda. Todos los ejemplos
 de la serie salen de la misma tienda en
 
 125
-00:07:47.211 --> 00:07:51.351
+00:07:47.921 --> 00:07:52.061
 línea, con pedidos, envíos,
 devoluciones y tickets.
 
 126
-00:07:51.391 --> 00:07:55.621
+00:07:52.101 --> 00:07:56.331
 Así no tienes que aprender un caso nuevo
 en cada vídeo, y una decisión que tomamos
 
 127
-00:07:55.661 --> 00:07:57.881
+00:07:56.371 --> 00:07:58.591
 en un vídeo se nota en el siguiente.
 
 128
-00:07:57.921 --> 00:08:00.561
+00:07:58.631 --> 00:08:01.271
 La tienda recorre la
 serie en cuatro hilos.
 
 129
-00:08:01.370 --> 00:08:03.597
+00:08:02.080 --> 00:08:04.307
 El primero es el agente de soporte.
 
 130
-00:08:03.646 --> 00:08:08.359
+00:08:04.356 --> 00:08:09.069
 Atiende a clientes que preguntan por sus
 pedidos, sus envíos y sus devoluciones.
 
 131
-00:08:08.399 --> 00:08:11.637
+00:08:09.109 --> 00:08:12.347
 Con él vemos el bucle, las
 reglas que se cumplen siempre,
 
 132
-00:08:11.677 --> 00:08:16.121
+00:08:12.387 --> 00:08:16.831
 las herramientas y sus errores, lo que no
 se puede perder en una conversación larga
 
 133
-00:08:16.161 --> 00:08:18.757
+00:08:16.871 --> 00:08:19.467
 y cuándo pasar el caso a una persona.
 
 134
-00:08:18.797 --> 00:08:22.447
+00:08:19.507 --> 00:08:23.157
 Ahí conocerás a Lucía, una clienta
 con dos pedidos y alguna queja.
 
 135
-00:08:22.921 --> 00:08:27.281
+00:08:23.631 --> 00:08:27.991
 El segundo hilo es una investigación: por
 qué subieron las devoluciones de la tienda
 
 136
-00:08:27.321 --> 00:08:31.201
+00:08:28.031 --> 00:08:31.911
 en octubre. Un coordinador reparte
 el trabajo entre subagentes,
 
 137
-00:08:31.241 --> 00:08:35.761
+00:08:31.951 --> 00:08:36.471
 cada uno con su fuente: los tickets
 de soporte, los pedidos y envíos,
 
 138
-00:08:35.801 --> 00:08:40.051
+00:08:36.511 --> 00:08:40.761
 y las reseñas. Con ella vemos cómo
 se reparte, qué contexto se pasa,
 
 139
-00:08:40.091 --> 00:08:44.531
+00:08:40.801 --> 00:08:45.241
 qué hacer cuando una fuente falla y
 cómo no perder de dónde sale cada dato.
 
 140
-00:08:45.640 --> 00:08:48.918
+00:08:46.350 --> 00:08:49.628
 El tercero es el código de la tienda,
 un repositorio con el carrito,
 
 141
-00:08:48.958 --> 00:08:51.599
+00:08:49.668 --> 00:08:52.309
 el envío, las devoluciones y los tickets.
 
 142
-00:08:51.639 --> 00:08:55.348
+00:08:52.349 --> 00:08:56.058
 Ahí trabajan Ana y Luis,
 del equipo, con Claude Code:
 
 143
-00:08:55.473 --> 00:08:59.881
+00:08:56.183 --> 00:09:00.591
 dónde va cada instrucción, comandos
 y skills, cuándo planificar,
 
 144
-00:08:59.921 --> 00:09:03.718
+00:09:00.631 --> 00:09:04.428
 cómo refinar lo que hace, y qué pasa
 cuando un cambio llega a la integración
 
 145
-00:09:03.758 --> 00:09:06.248
+00:09:04.468 --> 00:09:06.958
 continua y lo revisa otra instancia.
 
 146
-00:09:06.621 --> 00:09:08.921
+00:09:07.331 --> 00:09:09.631
 Y el cuarto son los tickets de compra.
 
 147
-00:09:08.961 --> 00:09:12.671
+00:09:09.671 --> 00:09:13.381
 La tienda los recibe escritos de cualquier
 manera y tiene que sacar de ellos los
 
 148
-00:09:12.711 --> 00:09:15.036
+00:09:13.421 --> 00:09:15.746
 artículos, el envío y el total.
 
 149
-00:09:15.076 --> 00:09:19.397
+00:09:15.786 --> 00:09:20.107
 Con ellos vemos la salida estructurada
 con un esquema, cómo validar y reintentar,
 
 150
-00:09:19.437 --> 00:09:23.271
+00:09:20.147 --> 00:09:23.981
 cuándo mandar el trabajo por lotes
 y qué tiene que revisar una persona.
 
 151
-00:09:24.273 --> 00:09:28.661
+00:09:24.983 --> 00:09:29.371
 Cada vídeo de los bloques A a E
 sigue uno de esos hilos, a veces dos,
 
 152
-00:09:28.701 --> 00:09:31.741
+00:09:29.411 --> 00:09:32.451
 y las cuatro prácticas
 los juntan, una por hilo.
 
 153
-00:09:31.781 --> 00:09:33.541
+00:09:32.491 --> 00:09:34.251
 No hace falta que te lo aprendas ahora.
 
 154
-00:09:33.581 --> 00:09:36.407
+00:09:34.291 --> 00:09:37.117
 Cuando vuelvas a ver a Lucía,
 a Ana o el ticket de compra,
 
 155
-00:09:36.447 --> 00:09:37.591
+00:09:37.157 --> 00:09:38.301
 sabrás de dónde vienen.
 
 156
-00:09:42.937 --> 00:09:47.057
+00:09:43.647 --> 00:09:47.767
 Vamos con el recorrido. Según el mapa
 que genera la demo de este vídeo,
 
 157
-00:09:47.097 --> 00:09:49.477
+00:09:47.807 --> 00:09:50.187
 la serie tiene treinta y un vídeos.
 
 158
-00:09:49.681 --> 00:09:53.871
+00:09:50.391 --> 00:09:54.581
 Este, de presentación. Después,
 cinco bloques, uno por dominio,
 
 159
-00:09:53.911 --> 00:09:57.997
+00:09:54.621 --> 00:09:58.707
 de la A a la E. Y un último bloque
 con cuatro prácticas y un repaso por
 
 160
-00:09:58.037 --> 00:09:59.107
+00:09:58.747 --> 00:09:59.817
 escenarios.
 
 161
-00:09:59.629 --> 00:10:02.569
+00:10:00.339 --> 00:10:03.279
 El reparto de vídeos sigue al de tareas.
 
 162
-00:10:02.609 --> 00:10:05.744
+00:10:03.319 --> 00:10:06.454
 El bloque A tiene seis
 vídeos para siete tareas;
 
 163
-00:10:05.784 --> 00:10:12.209
+00:10:06.494 --> 00:10:12.919
 el B, cuatro para cinco; y el C, el D
 y el E, cinco vídeos para seis tareas
 
 164
-00:10:12.735 --> 00:10:14.949
+00:10:13.445 --> 00:10:15.659
 cada uno. En cada bloque hay
 un vídeo que junta dos tareas,
 
 165
-00:10:14.989 --> 00:10:17.179
+00:10:15.699 --> 00:10:17.889
 porque comparten la misma decisión.
 
 166
-00:10:17.629 --> 00:10:20.684
+00:10:18.339 --> 00:10:21.394
 Puedes verla en orden, o ir
 directo al dominio que te interese.
 
 167
-00:10:20.724 --> 00:10:24.469
+00:10:21.434 --> 00:10:25.179
 Pero hay vídeos que continúan el caso
 del anterior y conviene ver seguidos.
 
 168
-00:10:24.509 --> 00:10:28.101
+00:10:25.219 --> 00:10:28.811
 El dos y el tres, que diseñan y
 después programan la investigación.
 
 169
-00:10:28.141 --> 00:10:31.249
+00:10:28.851 --> 00:10:31.959
 Del once al quince, el repositorio
 de Ana y Luis, hasta el cambio de las
 
 170
-00:10:31.289 --> 00:10:34.849
+00:10:31.999 --> 00:10:35.559
 devoluciones parciales revisado
 en la integración continua.
 
 171
-00:10:34.889 --> 00:10:38.959
+00:10:35.599 --> 00:10:39.669
 Del diecisiete al diecinueve, el mismo
 ticket, de la extracción al lote.
 
 172
-00:10:38.999 --> 00:10:42.189
+00:10:39.709 --> 00:10:42.899
 Y el veintitrés con el veinticinco, la
 investigación cuando fallan las fuentes y
 
 173
-00:10:42.229 --> 00:10:43.749
+00:10:42.939 --> 00:10:44.459
 cuando llega la síntesis.
 
 174
-00:10:44.559 --> 00:10:47.579
+00:10:45.269 --> 00:10:48.289
 Los vídeos de los bloques A
 a E tienen la misma forma.
 
 175
-00:10:47.619 --> 00:10:50.139
+00:10:48.329 --> 00:10:50.849
 Primero, la idea y la
 decisión que hay que tomar.
 
 176
-00:10:50.179 --> 00:10:53.459
+00:10:50.889 --> 00:10:54.169
 Después, el caso de la tienda
 donde esa decisión importa.
 
 177
-00:10:53.499 --> 00:10:56.619
+00:10:54.209 --> 00:10:57.329
 Luego, la demo: el código o
 los ficheros que lo hacen.
 
 178
-00:10:56.659 --> 00:10:59.979
+00:10:57.369 --> 00:11:00.689
 Y al final, unas preguntas de repaso
 nuestras y una práctica para hacer en
 
 179
-00:11:00.019 --> 00:11:00.905
+00:11:00.729 --> 00:11:01.615
 casa.
 
 180
-00:11:00.925 --> 00:11:06.075
+00:11:01.635 --> 00:11:06.785
 Las demos están en la carpeta demo de cada
 vídeo, con un fichero LEEME que dice qué
 
 181
-00:11:06.115 --> 00:11:12.495
+00:11:06.825 --> 00:11:13.205
 es cada cosa. Suelen ser Python, con dos
 paquetes, el SDK de la API y el del Agent
 
 182
-00:11:12.805 --> 00:11:16.346
+00:11:13.515 --> 00:11:17.056
 SDK. Lo que va de Claude Code suele ser
 un árbol de ficheros de configuración.
 
 183
-00:11:16.386 --> 00:11:20.945
+00:11:17.096 --> 00:11:21.655
 Y el LEEME te dice qué se ejecuta en
 local, sin clave, y qué necesita tu clave
 
 184
-00:11:20.985 --> 00:11:22.005
+00:11:21.695 --> 00:11:22.715
 de la API.
 
 185
-00:11:22.865 --> 00:11:24.875
+00:11:23.575 --> 00:11:25.585
 Una advertencia sobre las salidas.
 
 186
-00:11:24.915 --> 00:11:28.705
+00:11:25.625 --> 00:11:29.415
 Cuando enseñamos lo que devuelve
 un agente, decimos de dónde sale.
 
 187
-00:11:28.745 --> 00:11:32.438
+00:11:29.455 --> 00:11:33.148
 Algunas demos las hemos ejecutado contra
 otro modelo compatible con la API,
 
 188
-00:11:32.478 --> 00:11:34.465
+00:11:33.188 --> 00:11:35.175
 para comprobar que el código funciona.
 
 189
-00:11:34.505 --> 00:11:38.675
+00:11:35.215 --> 00:11:39.385
 Eso comprueba el código, no cómo se
 comporta Claude, y nunca lo presentamos
 
 190
-00:11:38.715 --> 00:11:40.305
+00:11:39.425 --> 00:11:41.015
 como una respuesta de Claude.
 
 191
-00:11:40.345 --> 00:11:43.352
+00:11:41.055 --> 00:11:44.062
 Lo que no se ha ejecutado se
 cuenta como lo que se espera.
 
 192
-00:11:43.771 --> 00:11:45.631
+00:11:44.411 --> 00:11:46.511
 Y otra cosa que vas a oír a menudo.
 
 193
-00:11:45.671 --> 00:11:49.312
-La guía del examen y la
+00:11:46.551 --> 00:11:49.981
+La guía de la certificación y la
 documentación de hoy no van a la par,
 
 194
-00:11:49.352 --> 00:11:51.431
+00:11:50.021 --> 00:11:52.335
 porque el producto sigue cambiando.
 
 195
-00:11:51.471 --> 00:11:55.421
+00:11:52.375 --> 00:11:56.162
 Cada vídeo enseña lo que examina la guía
 y, cuando la documentación ha cambiado,
 
 196
-00:11:55.461 --> 00:11:58.921
+00:11:56.202 --> 00:11:59.811
 te lo dice con su fecha. Así sabes qué
 te piden y qué te vas a encontrar cuando
 
 197
-00:11:58.961 --> 00:12:00.031
+00:11:59.851 --> 00:12:00.821
 construyas.
 
 198
-00:12:01.281 --> 00:12:05.549
+00:12:01.521 --> 00:12:06.236
 Un ejemplo. La guía trabaja el bucle
 de un agente con dos motivos de parada:
 
 199
-00:12:05.589 --> 00:12:08.319
+00:12:06.276 --> 00:12:09.242
 el modelo pide una
 herramienta, o ha terminado.
 
 200
-00:12:08.359 --> 00:12:11.394
+00:12:09.282 --> 00:12:13.220
 A noviembre de dos mil veintiséis,
 la documentación lista siete.
 
 201
-00:12:11.434 --> 00:12:15.275
+00:12:13.260 --> 00:12:16.951
 Y la herramienta que lanza
 subagentes, que la guía llama Task,
 
 202
-00:12:15.315 --> 00:12:17.416
+00:12:16.991 --> 00:12:19.471
 hoy la documentación la llama Agent.
 
 203
-00:12:17.456 --> 00:12:19.381
+00:12:19.511 --> 00:12:21.401
 Lo verás en los vídeos uno y tres.
 
 204
-00:12:19.740 --> 00:12:23.704
+00:12:21.838 --> 00:12:25.802
 Y las prácticas. La guía recomienda
 prepararse construyendo lo que examina,
 
 205
-00:12:23.744 --> 00:12:25.610
+00:12:25.842 --> 00:12:27.708
 y propone cuatro ejercicios.
 
 206
-00:12:25.650 --> 00:12:29.717
+00:12:27.748 --> 00:12:31.815
 La serie los hace de punta a punta con la
 tienda, en los vídeos del veintiséis al
 
 207
-00:12:29.757 --> 00:12:33.830
+00:12:31.855 --> 00:12:35.928
 veintinueve: el agente de soporte con
 su escalado, Claude Code para un equipo,
 
 208
-00:12:33.870 --> 00:12:37.725
+00:12:35.968 --> 00:12:39.823
 la extracción de datos y la
 investigación con varios agentes.
 
 209
-00:12:37.765 --> 00:12:41.290
+00:12:39.863 --> 00:12:43.388
 Y el treinta repasa los seis
 escenarios con preguntas abiertas,
 
 210
-00:12:41.330 --> 00:12:42.230
+00:12:43.428 --> 00:12:44.328
 nuestras.
 
 211
-00:12:47.203 --> 00:12:52.203
+00:12:49.300 --> 00:12:54.300
 Resumiendo. Es un examen de criterio, no
 de memoria, sobre cuatro tecnologías y
 
 212
-00:12:52.243 --> 00:12:57.277
+00:12:54.340 --> 00:12:59.374
 cinco dominios, y la serie los recorre en
 orden, con la misma tienda de principio a
 
 213
-00:12:57.317 --> 00:13:01.023
+00:12:59.414 --> 00:13:03.120
 fin. Si te vas a examinar, comprueba antes
 quién puede presentarse y qué versión de
 
 214
-00:13:01.063 --> 00:13:04.733
+00:13:03.160 --> 00:13:06.830
 la guía está vigente. Si no,
 quédate con las decisiones:
 
 215
-00:13:04.773 --> 00:13:05.673
+00:13:06.870 --> 00:13:07.770
 son las mismas.
 
 216
-00:13:06.574 --> 00:13:10.473
+00:13:08.671 --> 00:13:12.570
 Para empezar, prepara el entorno
 que cuenta el LEEME de este vídeo.
 
 217
-00:13:10.653 --> 00:13:13.283
+00:13:12.750 --> 00:13:15.380
 Si tienes las demos,
 ejecuta el mapa de la serie:
 
 218
-00:13:13.323 --> 00:13:17.803
+00:13:15.420 --> 00:13:19.900
 te dice qué vídeos cubren cada dominio
 y qué hilo de la tienda sigue cada uno.
 
 219
-00:13:17.843 --> 00:13:20.663
+00:13:19.940 --> 00:13:22.760
 Tenlo a mano para volver a él cuando
 quieras saltar de un vídeo a otro.
 
 220
-00:13:21.121 --> 00:13:25.518
+00:13:23.219 --> 00:13:27.616
 En el siguiente vídeo, el uno, empezamos
 por la pieza más pequeña de todas:
 
 221
-00:13:25.558 --> 00:13:30.071
+00:13:27.656 --> 00:13:32.169
 el bucle agéntico. Cómo una llamada
 a la API se convierte en un agente,
 
 222
-00:13:30.111 --> 00:13:32.022
+00:13:32.209 --> 00:13:34.120
 y cuándo tiene que parar.
