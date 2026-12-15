@@ -178,7 +178,7 @@ El repaso final de la serie: los seis tipos de sistema que plantea la guía de l
 - **Pregunta.** Una lista vacía de reseñas, un ticket sin fecha y un envío escaneado con mucha confianza. ¿Qué error de diseño se repite en los tres?
   - **Respuesta orientativa:** que la falta de un dato no se ve. Un fallo de acceso que parece un vacío (vídeos 08 y 23). Una fecha inventada porque el esquema no admite `null` (vídeo 17). Una seguridad declarada que nadie ha calibrado (vídeo 25). La solución es la misma en los tres: que el «no lo sé» tenga su propia forma.
 - **Práctica:** ejecuta el programa de repaso de la demo; te saca una pregunta al azar de cada escenario y espera tu respuesta antes de enseñarte la orientativa. Contesta por escrito, sin mirar; las que no te salgan te dicen a qué vídeos volver. Después, construye las cuatro prácticas (vídeos 26 a 29) con datos tuyos en vez de los de la tienda.
-- **Aquí termina la serie.** Si te vas a examinar, comprueba antes que la guía de la certificación sigue siendo la versión 1.1, porque los escenarios y las tareas pueden cambiar, y repasa con la documentación de ese día: ya has visto cuánto se mueve.
+- **Aquí termina la serie.** Si te vas a examinar, comprueba antes que la guía de la certificación sigue siendo la versión 1.2, de diciembre de 2026, porque los escenarios y las tareas pueden cambiar, y repasa con la documentación de ese día: ya has visto cuánto se mueve.
 - **Una serie independiente:** no es de Anthropic y Anthropic no la respalda. Está escrita con la documentación pública y con ejemplos y preguntas nuestros, sin haber visto el examen. Verla no basta para aprobar. Lo que sí deja es una costumbre: preguntarte, en cada sistema que construyas, quién decide cada cosa y qué pasa cuando algo falla.
 
 ## Código y comandos
@@ -365,7 +365,7 @@ Que la falta de un dato no se ve. Un fallo de acceso que parece un vacío: víde
 
 La práctica. Ejecuta el programa de repaso de la demo: te saca una pregunta al azar de cada escenario y espera tu respuesta antes de enseñarte la orientativa. Contesta por escrito, sin mirar. Las que no te salgan te dicen a qué vídeos volver. Y después, construye las cuatro prácticas, del veintiséis al veintinueve, con datos tuyos en vez de los de la tienda.
 
-Aquí termina la serie. No hay vídeo siguiente. Si te vas a examinar, comprueba antes que la guía sigue siendo la misma versión, la uno punto uno, porque los escenarios y las tareas pueden cambiar. Y repasa con la documentación de ese día: ya has visto cuánto se mueve.
+Aquí termina la serie. No hay vídeo siguiente. Si te vas a examinar, comprueba antes que la guía sigue siendo la misma versión, la uno punto dos, de diciembre de dos mil veintiséis, porque los escenarios y las tareas pueden cambiar. Y repasa con la documentación de ese día: ya has visto cuánto se mueve.
 
 Una última cosa. Esta serie es independiente: no es de Anthropic, y Anthropic no la respalda. La hemos escrito con la documentación pública y con ejemplos y preguntas nuestros, sin haber visto el examen. Verla no basta para aprobar. Lo que sí te deja es una costumbre: preguntarte, en cada sistema que construyas, quién decide cada cosa y qué pasa cuando algo falla.
 

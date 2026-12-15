@@ -12,7 +12,7 @@ Qué examen es Claude Certified Architect – Foundations, qué cubre y qué dej
 
 <p class="guia__nota">Dura 14 min. Los títulos de cada capítulo saltan a ese punto del vídeo.</p>
 
-> **Aviso:** esta serie es independiente: no es de Anthropic y Anthropic no la respalda. Los datos del examen son de noviembre de 2026 y cambian; compruébalos en la página de la certificación antes de apuntarte.
+> **Aviso:** esta serie es independiente: no es de Anthropic y Anthropic no la respalda. Los datos del examen son de diciembre de 2026 y cambian; compruébalos en la página de la certificación antes de apuntarte.
 
 ## Resumen por capítulos
 
@@ -30,12 +30,12 @@ Qué examen es Claude Certified Architect – Foundations, qué cubre y qué dej
 
 <p><button type="button" class="ir-a" data-t="83">▶ Ir a 1:23</button></p>
 
-Leído en la ficha del examen, en la guía de la certificación y en sus preguntas frecuentes, a noviembre de 2026.
+Leído en la ficha del examen, en la guía de la certificación y en sus preguntas frecuentes, a diciembre de 2026.
 
 | Dato | Valor |
 |---|---|
 | Nombre y código | Claude Certified Architect – Foundations · CCAR-F |
-| Preguntas | 60, de opción múltiple y de respuesta múltiple. Si hay que marcar más de una, la pregunta dice cuántas |
+| Preguntas | 60, de opción múltiple, planteadas sobre un escenario: una situación concreta en la que hay que elegir |
 | Tiempo | 120 minutos de examen; cuenta unos 135 de asiento |
 | Aprobado | 720, en una escala de 100 a 1.000 |
 | Precio | 125 USD, antes de los descuentos de socio |
@@ -46,11 +46,11 @@ Leído en la ficha del examen, en la guía de la certificación y en sus pregunt
 - **Experiencia recomendada:** la guía de la certificación pide llegar con más de seis meses construyendo con la API, el Agent SDK, Claude Code y MCP.
 - **Quién puede presentarse** (lo que mucha gente descubre tarde). Según la ficha y las preguntas frecuentes, el examen es para personas de organizaciones de la Claude Partner Network, la red de socios de Anthropic, con su correo de empresa. Las condiciones en detalle están en otra página que no hemos podido leer: compruébalo antes de hacer planes.
 - **Si no trabajas en una organización socia**, la serie te sirve igual. La guía pide decisiones de diseño que tomas cada vez que construyes con Claude, te examines o no. Los vídeos buscan que salgas sabiendo hacerlo, no solo contestarlo.
-- **Qué versión de la guía:** la serie sigue la guía de la certificación 1.1, de noviembre de 2026. El 7 de diciembre cambian las guías de otras tres certificaciones del programa, pero esta mantiene la suya (comprobado el 25 de noviembre). Antes de examinarte, mira qué versión está vigente.
+- **Qué versión de la guía:** la serie sigue la guía de la certificación 1.2, de diciembre de 2026 (comprobado el 15 de diciembre). Frente a la 1.1 no cambian los dominios, los pesos ni los escenarios. Se añaden unos pocos puntos: permisos (vídeo 11), límites de ejecución (vídeo 15) y contexto (vídeo 21). Antes de examinarte, mira qué versión está vigente.
 
 ### 3 · Qué mide y qué cubre
 
-<p><button type="button" class="ir-a" data-t="221">▶ Ir a 3:41</button></p>
+<p><button type="button" class="ir-a" data-t="222">▶ Ir a 3:42</button></p>
 
 - **Qué mide:** criterio. Según su guía, saber elegir entre compromisos de diseño cuando llevas a producción una solución con Claude: dónde pones una regla, cuántas herramientas le das a un agente, cuándo le pasa el caso a una persona. No es un examen de memorizar parámetros.
 - **Sobre cuatro tecnologías**, que en la serie aparecen muchas veces juntas:
@@ -80,7 +80,7 @@ Leído en la ficha del examen, en la guía de la certificación y en sus pregunt
 
 ### 4 · Seis escenarios, cuatro al azar
 
-<p><button type="button" class="ir-a" data-t="368">▶ Ir a 6:08</button></p>
+<p><button type="button" class="ir-a" data-t="369">▶ Ir a 6:09</button></p>
 
 - **Escenario:** una situación de diseño que enmarca un grupo de preguntas. Según la guía, las preguntas no van sueltas: hay un banco de seis escenarios y cada examen saca cuatro al azar. Como no sabes cuáles te tocarán, hay que llevar preparados los seis.
 - Los seis, contados con nuestras palabras, y el hilo de la tienda que prepara cada uno:
@@ -98,7 +98,7 @@ Leído en la ficha del examen, en la guía de la certificación y en sus pregunt
 
 ### 5 · La tienda que atraviesa la serie
 
-<p><button type="button" class="ir-a" data-t="458">▶ Ir a 7:38</button></p>
+<p><button type="button" class="ir-a" data-t="459">▶ Ir a 7:39</button></p>
 
 - **Un solo caso para toda la serie:** una tienda en línea, con pedidos, envíos, devoluciones y tickets. Así no aprendes un caso nuevo en cada vídeo, y una decisión que se toma en uno se nota en el siguiente.
 - La tienda recorre la serie en cuatro hilos:
@@ -114,7 +114,7 @@ Leído en la ficha del examen, en la guía de la certificación y en sus pregunt
 
 ### 6 · Cómo usar la serie
 
-<p><button type="button" class="ir-a" data-t="578">▶ Ir a 9:38</button></p>
+<p><button type="button" class="ir-a" data-t="579">▶ Ir a 9:39</button></p>
 
 - **El recorrido:** 31 vídeos. Este, de presentación; cinco bloques, uno por dominio, de la A a la E; y un bloque final con cuatro prácticas y un repaso por escenarios. Las cifras salen del mapa que genera la demo de este vídeo (más abajo, en «Código y comandos»).
 - **El reparto de vídeos sigue al de tareas:** el bloque A tiene seis vídeos para siete tareas; el B, cuatro para cinco; el C, el D y el E, cinco para seis. En cada bloque, un vídeo junta dos tareas porque comparten la misma decisión.
@@ -132,7 +132,7 @@ Leído en la ficha del examen, en la guía de la certificación y en sus pregunt
 
 ### 7 · Por dónde seguir
 
-<p><button type="button" class="ir-a" data-t="762">▶ Ir a 12:42</button></p>
+<p><button type="button" class="ir-a" data-t="764">▶ Ir a 12:44</button></p>
 
 - **Resumiendo:** un examen de criterio, no de memoria, sobre cuatro tecnologías y cinco dominios. La serie los recorre en orden, con la misma tienda de principio a fin.
 - **Si te vas a examinar,** comprueba antes quién puede presentarse y qué versión de la guía está vigente. Si no, quédate con las decisiones: son las mismas.
@@ -209,11 +209,11 @@ El mapa cuadra.
 
 ## Fuentes
 
-Datos del examen, leídos el 24 y el 25 de noviembre de 2026:
+Datos del examen, leídos el 15 de diciembre de 2026:
 
-- [Ficha de Claude Certified Architect – Foundations](https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification): formato, tiempo, aprobado, precio, validez, idiomas y quién puede presentarse. Desde ahí se enlaza la guía de la certificación (versión 1.1).
+- [Ficha de Claude Certified Architect – Foundations](https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification): formato, tiempo, aprobado, precio, validez, idiomas y quién puede presentarse. Desde ahí se enlaza la guía de la certificación.
 - [Preguntas frecuentes de las certificaciones](https://anthropic-partners.skilljar.com/page/faq-certifications).
-- [Tabla de guías de las certificaciones de socios](https://anthropic-partners.skilljar.com/page/partner-certifications#sj-cert-table-section): qué versión de la guía está vigente.
+- [Tabla de guías de las certificaciones de socios](https://anthropic-partners.skilljar.com/page/partner-certifications#sj-cert-table-section): qué versión de la guía está vigente. Para esta certificación, la 1.2.
 
 El ejemplo de guía frente a documentación:
 
@@ -237,9 +237,9 @@ Hoy vamos a ver tres cosas. Qué examen es, con sus datos. Qué cubre y qué dej
 
 **2 · El examen en datos**
 
-Empezamos por la ficha. Todo lo que viene ahora está leído en la ficha del examen, en su guía y en sus preguntas frecuentes, a noviembre de dos mil veintiséis. Son datos que cambian, así que antes de apuntarte, vuelve a mirarlos en la página de la certificación.
+Empezamos por la ficha. Todo lo que viene ahora está leído en la ficha del examen, en su guía y en sus preguntas frecuentes, a diciembre de dos mil veintiséis. Son datos que cambian, así que antes de apuntarte, vuelve a mirarlos en la página de la certificación.
 
-El nombre completo es Claude Certified Architect, Foundations, y su código, ce ce a erre efe. Son sesenta preguntas de dos tipos: de opción múltiple y de respuesta múltiple. Cuando hay que marcar más de una respuesta, la propia pregunta te dice cuántas.
+El nombre completo es Claude Certified Architect, Foundations, y su código, ce ce a erre efe. Son sesenta preguntas de opción múltiple, planteadas sobre un escenario: te cuentan una situación concreta y tienes que elegir la mejor decisión.
 
 Tienes ciento veinte minutos de examen, y hay que contar unos ciento treinta y cinco minutos de asiento. El resultado va en una escala de cien a mil, y se aprueba con setecientos veinte.
 
@@ -251,7 +251,7 @@ Ahora, lo que mucha gente descubre tarde: quién puede presentarse. Según la fi
 
 Si no trabajas en una organización socia, la serie te sirve igual. Lo que pide la guía son decisiones de diseño que tomas cada vez que construyes con Claude, te examines o no. Los vídeos están pensados para que salgas sabiendo hacerlo, no solo sabiendo contestarlo.
 
-Un último dato, que importa porque el material cambia. La serie sigue la guía del examen en su versión uno punto uno, de noviembre de dos mil veintiséis. El siete de diciembre se actualizan las guías de otras tres certificaciones del programa, pero esta mantiene la suya: lo comprobamos el veinticinco de noviembre. Antes de examinarte, mira tú también qué versión está vigente.
+Un último dato, que importa porque el material cambia. La serie sigue la guía de la certificación en su versión uno punto dos, de diciembre de dos mil veintiséis. Frente a la anterior no cambian ni los dominios, ni los pesos, ni los escenarios. Se añaden unos pocos puntos, sobre permisos, límites de ejecución y contexto, y los verás en los vídeos once, quince y veintiuno. Antes de examinarte, mira tú también qué versión está vigente.
 
 **3 · Qué mide y qué cubre**
 
@@ -311,7 +311,7 @@ Las demos están en la carpeta demo de cada vídeo, con un fichero LEEME que dic
 
 Una advertencia sobre las salidas. Cuando enseñamos lo que devuelve un agente, decimos de dónde sale. Algunas demos las hemos ejecutado contra otro modelo compatible con la API, para comprobar que el código funciona. Eso comprueba el código, no cómo se comporta Claude, y nunca lo presentamos como una respuesta de Claude. Lo que no se ha ejecutado se cuenta como lo que se espera.
 
-Y otra cosa que vas a oír a menudo. La guía del examen y la documentación de hoy no van a la par, porque el producto sigue cambiando. Cada vídeo enseña lo que examina la guía y, cuando la documentación ha cambiado, te lo dice con su fecha. Así sabes qué te piden y qué te vas a encontrar cuando construyas.
+Y otra cosa que vas a oír a menudo. La guía de la certificación y la documentación de hoy no van a la par, porque el producto sigue cambiando. Cada vídeo enseña lo que examina la guía y, cuando la documentación ha cambiado, te lo dice con su fecha. Así sabes qué te piden y qué te vas a encontrar cuando construyas.
 
 Un ejemplo. La guía trabaja el bucle de un agente con dos motivos de parada: el modelo pide una herramienta, o ha terminado. A noviembre de dos mil veintiséis, la documentación lista siete. Y la herramienta que lanza subagentes, que la guía llama Task, hoy la documentación la llama Agent. Lo verás en los vídeos uno y tres.
 

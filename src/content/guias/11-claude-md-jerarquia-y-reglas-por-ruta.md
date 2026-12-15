@@ -3,14 +3,14 @@ title: "Vídeo 11 · CLAUDE.md: jerarquía y reglas por ruta"
 description: "Dónde puede vivir una instrucción de Claude Code y a quién le llega desde cada sitio, qué se carga al arrancar y qué bajo demanda, cómo trocear un CLAUDE.md con @import y con la carpeta rules, y cuándo usar una regla por ruta en vez de un CLAUDE.md por carpeta."
 ruta: "claude-certified-architect"
 orden: 11
-duracion: "20 min"
+duracion: "21 min"
 video: "11-claude-md-jerarquia-y-reglas-por-ruta.mp4"
 subtitulos: "/subtitulos/claude-certified-architect/11-claude-md-jerarquia-y-reglas-por-ruta.es.vtt"
 ---
 
 Dónde puede vivir una instrucción de Claude Code y a quién le llega desde cada sitio, qué se carga al arrancar y qué bajo demanda, cómo trocear un CLAUDE.md con @import y con la carpeta rules, y cuándo usar una regla por ruta en vez de un CLAUDE.md por carpeta.
 
-<p class="guia__nota">Dura 20 min. Los títulos de cada capítulo saltan a ese punto del vídeo.</p>
+<p class="guia__nota">Dura 21 min. Los títulos de cada capítulo saltan a ese punto del vídeo.</p>
 
 > **Sobre la demo:** es un árbol de ficheros (la tienda con sus `CLAUDE.md`, imports y reglas, y la carpeta personal de Ana), **no se ha abierto en Claude Code**. Lo que el vídeo dice que se carga en cada momento es lo que se espera según la documentación, no una sesión observada; los esquemas de pantalla son nuestros. Sí está comprobado que cada `@import` apunta a un fichero que existe y que hay cuatro ficheros de test en cuatro carpetas.
 
@@ -120,13 +120,23 @@ Dónde puede vivir una instrucción de Claude Code y a quién le llega desde cad
 
 - Si tras compactar parece que Claude ha olvidado la norma de tests, puede ser eso: aún no ha vuelto a abrir un test.
 - **Consecuencia para el diseño:** lo que tiene que estar siempre, también tras compactar, va en el `CLAUDE.md` de la raíz o en una regla sin `paths`. Lo que solo importa con ciertos ficheros va con `paths`, sabiendo que entra y sale. Y lo que dijiste solo en la conversación no está en ningún fichero: si importa, escríbelo.
-- **Un límite para todo el vídeo:** estos ficheros son contexto, no configuración que se imponga. Claude los lee e intenta seguirlos, mejor cuanto más concreta y corta es la instrucción. Si algo tiene que cumplirse siempre, eso es trabajo de un hook, que se ejecuta pase lo que pase (vídeo 04), no de un fichero de instrucciones.
+- **Un límite para todo el vídeo:** estos ficheros son contexto, no configuración que se imponga. Claude los lee e intenta seguirlos, mejor cuanto más concreta y corta es la instrucción. Lo que tiene que cumplirse pase lo que pase va en los ajustes, y eso lo aplica Claude Code.
+- **Dónde va cada cosa.** La guía de la certificación distingue tres casos, y la pregunta que decide es qué pasa si Claude no hace caso:
+
+| Lo que pides | Dónde va | En la tienda |
+|---|---|---|
+| Una preferencia | `CLAUDE.md` | El estilo, los nombres |
+| Una prohibición | Una regla de permisos `deny`, en los ajustes | No leer el fichero de claves |
+| Una acción que se ejecuta cada vez | Un hook (vídeo 04), en los ajustes | Pasar los tests después de cada edición |
+
+- **En la tienda, la regla y el hook caben en el mismo `settings.json`**, dentro de `.claude`, que viaja con el repositorio. Si los tests fallan tras una edición, Claude recibe el error.
+- **Un matiz:** la regla `Read(./.env)` frena las herramientas de ficheros de Claude Code, no a un programa que abra el fichero por su cuenta.
 
 ### 7 · Repaso y práctica
 
-<p><button type="button" class="ir-a" data-t="1085">▶ Ir a 18:05</button></p>
+<p><button type="button" class="ir-a" data-t="1141">▶ Ir a 19:01</button></p>
 
-- **Cuatro ideas:** las instrucciones viven en niveles, y lo del nivel de usuario no viaja con el repositorio. Los ficheros se suman: ninguno sustituye a otro. `@import` y las reglas sin `paths` ordenan, pero cargan siempre. Una regla con `paths` carga solo cuando Claude abre un fichero que coincide, igual que un `CLAUDE.md` de subcarpeta carga solo al tocar su carpeta.
+- **Cinco ideas:** las instrucciones viven en niveles, y lo del nivel de usuario no viaja con el repositorio. Los ficheros se suman: ninguno sustituye a otro. `@import` y las reglas sin `paths` ordenan, pero cargan siempre. Una regla con `paths` carga solo cuando Claude abre un fichero que coincide, igual que un `CLAUDE.md` de subcarpeta carga solo al tocar su carpeta. Y lo que hay que imponer va en los ajustes: una prohibición, en una regla de permisos; lo que se ejecuta cada vez, en un hook.
 - **Tres preguntas para comprobar que lo tienes:**
   1. Una compañera nueva dice que Claude no respeta una norma que a ti siempre te ha respetado. ¿Qué miras primero?
   2. Tienes una convención para las plantillas de correo, repartidas por cuatro módulos. ¿Fichero por carpeta o regla por ruta?
@@ -237,6 +247,26 @@ paths:
 
 El patrón se cuenta desde la carpeta que contiene `.claude/`, aquí la raíz de la tienda.
 
+### Lo que se impone: una regla y un hook (.claude/settings.json)
+
+```json
+{
+  "permissions": {
+    "deny": ["Read(./.env)"]
+  },
+  "hooks": {
+    "PostToolUse": [{
+      "matcher": "Edit|Write",
+      "hooks": [{ "type": "command", "command": "npm test 1>&2 || exit 2" }]
+    }]
+  }
+}
+```
+
+- `deny`: Claude Code no deja que sus herramientas de ficheros lean `.env`.
+- `PostToolUse` con `Edit|Write`: el hook salta después de cada edición.
+- `1>&2 || exit 2`: si los tests fallan, su salida va al canal de errores y el hook sale con 2, que es lo que hace que Claude reciba el error. Comprobado en local: con un test roto, el comando sale con 2. No lo hemos ejecutado dentro de una sesión de Claude Code.
+
 ### Comprobar qué se ha cargado
 
 ```text
@@ -250,6 +280,8 @@ El patrón se cuenta desde la carpeta que contiene `.claude/`, aquí la raíz de
 - [Claude Code · Context window](https://code.claude.com/docs/en/context-window): qué sobrevive a la compactación.
 - [Claude Code · Large codebases](https://code.claude.com/docs/en/large-codebases): `CLAUDE.md` por directorio frente a reglas por ruta.
 - [Claude Code · Commands](https://code.claude.com/docs/en/commands): `/memory` y `/context`.
+- [Claude Code · Permissions](https://code.claude.com/docs/en/permissions): reglas `deny` y qué herramientas frena una regla `Read`.
+- [Claude Code · Hooks](https://code.claude.com/docs/en/hooks): `PostToolUse` y el código de salida 2.
 - Vídeos relacionados de la serie: 04 (hooks: lo que tiene que cumplirse siempre) y 12 (comandos y skills).
 
 ## Transcripción
@@ -381,11 +413,15 @@ Las reglas con paths y los claude punto eme de de subcarpeta, no. Se resumen con
 
 La consecuencia para el diseño es sencilla. Lo que tiene que estar siempre, también después de compactar, va en el claude punto eme de de la raíz o en una regla sin paths. Lo que solo importa con ciertos ficheros va con paths, sabiendo que entra y sale. Y lo que dijiste solo en la conversación no está en ningún fichero: si importa, escríbelo.
 
-Y un límite que vale para todo el vídeo. Estos ficheros son contexto, no configuración que se imponga. Claude los lee e intenta seguirlos, y lo hace mejor cuanto más concreta y más corta es la instrucción. Si algo tiene que cumplirse siempre, pase lo que pase, eso es trabajo de un hook, no de un fichero de instrucciones.
+Y un límite que vale para todo el vídeo. Estos ficheros son contexto, no configuración que se imponga. Claude los lee e intenta seguirlos, y lo hace mejor cuanto más concreta y más corta es la instrucción. Si algo tiene que cumplirse siempre, pase lo que pase, un fichero de instrucciones no es su sitio. Su sitio es la configuración, que aplica Claude Code y no depende del modelo.
+
+Entonces, ¿dónde va cada cosa? La guía pide distinguir tres casos. Una preferencia, como el estilo o los nombres, va en claude punto eme de. Una prohibición, como no leer el fichero de claves, va en una regla de permisos de tipo deny, en los ajustes. Y algo que tiene que ejecutarse cada vez, como pasar los tests después de cada edición, va en un hook. La pregunta que decide es qué pasa si Claude no hace caso. Si no pasa nada grave, te vale una instrucción.
+
+En la tienda, la regla y el hook caben en el mismo fichero: settings punto json, dentro de la carpeta punto claude, que viaja con el repositorio. Arriba, la regla deny, con el fichero punto env, donde están las claves. Debajo, el hook: después de cada edición se pasan los tests y, si fallan, Claude recibe el error. Un matiz: esa regla frena a las herramientas de ficheros de Claude Code, pero no a un programa que abra el fichero por su cuenta.
 
 **7 · Repaso y práctica**
 
-Cuatro ideas para llevarte. Las instrucciones viven en niveles, y lo del nivel de usuario no viaja con el repositorio. Los ficheros se suman: ninguno sustituye a otro. Arroba import y las reglas sin paths ordenan, pero cargan siempre. Y una regla con paths carga solo cuando Claude abre un fichero que coincide, igual que un claude punto eme de de subcarpeta carga solo al tocar su carpeta.
+Cinco ideas para llevarte. Las instrucciones viven en niveles, y lo del nivel de usuario no viaja con el repositorio. Los ficheros se suman: ninguno sustituye a otro. Arroba import y las reglas sin paths ordenan, pero cargan siempre. Y una regla con paths carga solo cuando Claude abre un fichero que coincide, igual que un claude punto eme de de subcarpeta carga solo al tocar su carpeta. Y lo que hay que imponer no va en estos ficheros: una prohibición va en una regla de permisos, y lo que se ejecuta cada vez, en un hook.
 
 Tres preguntas para comprobar que lo tienes. Una: una compañera nueva dice que Claude no respeta una norma que a ti siempre te ha respetado; ¿qué miras primero? Dos: tienes una convención para las plantillas de correo, que están repartidas por cuatro módulos; ¿fichero por carpeta o regla por ruta? Tres: partes tu claude punto eme de en cinco ficheros con arroba import; ¿cuánto contexto has ahorrado?
 

@@ -3,14 +3,14 @@ title: "Vídeo 21 · Conservar lo importante"
 description: "Cómo mantener los datos que importan a lo largo de una conversación larga sin fiarse de que el resumen los conserve: un bloque de hechos por incidencia, resultados de herramienta recortados y datos estructurados entre agentes."
 ruta: "claude-certified-architect"
 orden: 21
-duracion: "19 min"
+duracion: "20 min"
 video: "21-conservar-lo-importante.mp4"
 subtitulos: "/subtitulos/claude-certified-architect/21-conservar-lo-importante.es.vtt"
 ---
 
 Cómo mantener los datos que importan a lo largo de una conversación larga sin fiarse de que el resumen los conserve: un bloque de hechos por incidencia, resultados de herramienta recortados y datos estructurados entre agentes.
 
-<p class="guia__nota">Dura 19 min. Los títulos de cada capítulo saltan a ese punto del vídeo.</p>
+<p class="guia__nota">Dura 20 min. Los títulos de cada capítulo saltan a ese punto del vídeo.</p>
 
 > **Sobre la demo:** las llamadas a la API están sin ejecutar contra Claude, y el vídeo no dice qué contesta el modelo. Las cifras (campos, caracteres, hechos) salen de ejecutar `medir.py`, que es Python local. El resumen vago y los hallazgos de ejemplo están escritos a mano: no son salidas de un modelo.
 
@@ -36,12 +36,14 @@ Cómo mantener los datos que importan a lo largo de una conversación larga sin 
 - **El problema es qué entiende un resumen por importante.** Cuenta la historia (quién escribió, qué le pasaba, cómo quedó), y para eso los datos exactos sobran. Importes, porcentajes, fechas y lo que el cliente esperaba acaban en frases vagas.
 - *Un resumen escrito a mano para enseñar la forma del problema:* «un artículo llegó dañado y se acordó una devolución parcial; el otro va con retraso y tiene nueva fecha para esta semana; no quiere un vale». Todo es verdad, y con él no se puede contestar cuánto se devuelve ni qué día llegan los auriculares. Los 12,90 € son «una devolución parcial», el viernes 27 es «esta semana» y los números de pedido han desaparecido.
 - **Con cada etapa, peor.** Si la conversación se vuelve a llenar, se resume el resumen: la «devolución parcial» puede quedar en «una incidencia resuelta». Cada pasada pule los detalles y ninguna los devuelve.
+- **Otra forma de hacer sitio, la ventana deslizante.** En vez de resumir, se mandan solo los últimos mensajes y lo anterior se cae entero. Con los resultados de búsqueda se hace lo mismo: se quedan los más recientes. Es barata y fácil de predecir, pero no distingue un saludo de un importe. Con los nueve últimos mensajes de la conversación de Lucía, los 12,90 € de los turnos 2 y 4 quedan fuera.
+- **La diferencia:** con el resumen el dato queda borroso; con la ventana, no está.
 - Cuando el dato no está en la petición, el modelo no tiene de dónde sacarlo.
 - **La regla de diseño:** un resumen sirve para conservar el hilo, no los datos. Los datos que no se pueden perder tienen que vivir en otro sitio.
 
 ### 3 · La posición y lo que se acumula
 
-<p><button type="button" class="ir-a" data-t="275">▶ Ir a 4:35</button></p>
+<p><button type="button" class="ir-a" data-t="306">▶ Ir a 5:06</button></p>
 
 - **¿Y si no resumo y lo mando todo?** Dos razones para no fiarse: dónde queda cada dato en una entrada larga, y qué la llena.
 - **La guía de la certificación** dice que, en una entrada larga, el modelo aprovecha mejor lo del principio y lo del final que lo del medio. A ese efecto se le suele llamar «perdido en el medio» (*lost in the middle*). La fecha prometida a Lucía se dijo en el turno 8 y queda cada vez más enterrada.
@@ -55,7 +57,7 @@ Cómo mantener los datos que importan a lo largo de una conversación larga sin 
 
 ### 4 · El bloque de hechos del caso
 
-<p><button type="button" class="ir-a" data-t="459">▶ Ir a 7:39</button></p>
+<p><button type="button" class="ir-a" data-t="490">▶ Ir a 8:10</button></p>
 
 - **Separar la conversación de los hechos.** La conversación puede resumirse; los hechos, no. Los hechos salen del historial a un bloque propio que mantiene tu programa y que entra en cada petición.
 - **Qué es un hecho del caso:** un dato que, si cambia una cifra, cambia la respuesta. El importe, la fecha prometida, el número de pedido, la vía del reembolso. No entra que Lucía saludó o preguntó por la factura.
@@ -72,7 +74,7 @@ Cómo mantener los datos que importan a lo largo de una conversación larga sin 
 
 ### 5 · Recortar, y pasar datos entre agentes
 
-<p><button type="button" class="ir-a" data-t="652">▶ Ir a 10:52</button></p>
+<p><button type="button" class="ir-a" data-t="682">▶ Ir a 11:22</button></p>
 
 - **Recortar en la frontera:** el momento en que el resultado de una herramienta va a entrar en la conversación. Una vez dentro, se reenvía siempre.
 - `recortar` se queda con los campos que el agente necesita para razonar (número, estado, total, entrega prevista, estado e importe de la devolución) y deja fuera el resto. Medido al ejecutar el código:
@@ -93,7 +95,7 @@ Cómo mantener los datos que importan a lo largo de una conversación larga sin 
 
 ### 6 · Lo que hoy hace la plataforma por ti
 
-<p><button type="button" class="ir-a" data-t="902">▶ Ir a 15:02</button></p>
+<p><button type="button" class="ir-a" data-t="932">▶ Ir a 15:32</button></p>
 
 Lo anterior lo haces tú en tu código, y es lo que hay que saber hacer. Esto es lo que ofrece la plataforma a noviembre de 2026; los estados cambian.
 
@@ -111,11 +113,11 @@ Lo anterior lo haces tú en tu código, y es lo que hay que saber hacer. Esto es
 
 ### 7 · Repaso y práctica
 
-<p><button type="button" class="ir-a" data-t="1075">▶ Ir a 17:55</button></p>
+<p><button type="button" class="ir-a" data-t="1105">▶ Ir a 18:25</button></p>
 
 - **Cuatro ideas:**
   - Lo que no va en la petición no existe, y lo que va, cuenta.
-  - Un resumen conserva el hilo, no las cifras.
+  - Un resumen conserva el hilo, no las cifras, y una ventana deslizante, solo lo reciente.
   - Los hechos del caso viven en un bloque aparte, por incidencia, que tu programa escribe en cada petición.
   - Lo que llega de una herramienta o de otro agente se recorta y se estructura en la frontera, con su origen y su fecha.
 - **Tres preguntas para comprobar que lo tienes:**
@@ -309,13 +311,15 @@ Con cada etapa va a peor. La conversación sigue, vuelve a llenarse y se resume 
 
 Y cuando el dato ya no está en la petición, el modelo no tiene de dónde sacarlo: no puede leer lo que no le mandas. Qué contesta entonces lo veremos al ejecutar la demo. Lo que sí sabemos ya es que la cifra exacta no puede salir de esa conversación.
 
-La conclusión de este capítulo es una regla de diseño. Un resumen sirve para conservar el hilo de la conversación. No sirve para conservar datos. Los datos que no se pueden perder tienen que vivir en otro sitio, y enseguida vemos cuál.
+Hay otra forma de hacer sitio, y la guía también la nombra: la ventana deslizante. Mandas solo los últimos turnos, por ejemplo los nueve últimos, y lo anterior se cae entero, sin resumir. Con los resultados de búsqueda es igual: te quedas con los más recientes y sueltas el resto. Es barata y fácil de predecir, pero no distingue. El importe de la taza se dijo en el segundo turno y en el cuarto, así que sale de la ventana igual que el saludo. El resumen deja el dato borroso. La ventana lo deja fuera.
+
+La conclusión de este capítulo es una regla de diseño. Un resumen sirve para conservar el hilo de la conversación, y una ventana, para conservar lo reciente. Ninguno de los dos sirve para conservar datos. Los datos que no se pueden perder tienen que vivir en otro sitio, y enseguida vemos cuál.
 
 **3 · La posición y lo que se acumula**
 
 Podrías pensar: entonces no resumo, lo mando todo, que la ventana es grande. Hay dos razones para no fiarse de eso. La primera tiene que ver con dónde queda cada dato dentro de una entrada larga. La segunda, con qué es lo que la llena.
 
-La guía del examen lo plantea así: en una entrada larga, el modelo aprovecha mejor lo que está al principio y lo que está al final que lo que queda en medio. A ese efecto se le suele llamar perdido en el medio. En nuestro caso, la fecha prometida a Lucía se dijo en el turno ocho, y cuanto más sigue la conversación, más enterrada queda.
+La guía de la certificación lo plantea así: en una entrada larga, el modelo aprovecha mejor lo que está al principio y lo que está al final que lo que queda en medio. A ese efecto se le suele llamar perdido en el medio. En nuestro caso, la fecha prometida a Lucía se dijo en el turno ocho, y cuanto más sigue la conversación, más enterrada queda.
 
 Conviene saber qué dice la documentación, porque no dice exactamente eso. En las páginas que hemos leído para este vídeo, a noviembre de dos mil veintiséis, la expresión perdido en el medio no aparece. Lo que aparece son dos ideas distintas, y merece la pena no mezclarlas.
 
@@ -407,7 +411,7 @@ Fíjate en que Claude Code aplica la misma idea que el bloque de hechos. Despué
 
 **7 · Repaso y práctica**
 
-Cuatro ideas para llevarte. Lo que no va en la petición no existe, y lo que va, cuenta. Un resumen conserva el hilo, no las cifras. Los hechos del caso viven en un bloque aparte, por incidencia, que tu programa escribe en cada petición. Y lo que llega de una herramienta o de otro agente se recorta y se estructura en la frontera, con su origen y su fecha.
+Cuatro ideas para llevarte. Lo que no va en la petición no existe, y lo que va, cuenta. Un resumen conserva el hilo, no las cifras, y una ventana deslizante, solo lo reciente. Los hechos del caso viven en un bloque aparte, por incidencia, que tu programa escribe en cada petición. Y lo que llega de una herramienta o de otro agente se recorta y se estructura en la frontera, con su origen y su fecha.
 
 Tres preguntas para comprobar que lo tienes. Una: tu agente resume cada veinte turnos y, tras el segundo resumen, ya no sabe el importe de una devolución; ¿dónde tenía que estar ese dato y quién tenía que haberlo escrito? Dos: una clienta abre en la misma conversación una devolución y una reclamación por un cobro; ¿cómo organizas sus datos para que no se mezclen? Tres: un agente le pasa a otro tres párrafos contando cómo buscó; ¿qué le pedirías que devolviera, y con qué metadatos?
 
