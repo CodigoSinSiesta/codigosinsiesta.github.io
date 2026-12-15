@@ -310,7 +310,7 @@
 </div>
 
 <style>
-  .actividad { display: flex; flex-direction: column; gap: 0.9rem; }
+  .actividad { display: flex; flex-direction: column; gap: 0.9rem; overflow-wrap: anywhere; }
   .enunciado { margin: 0; font-size: 1.05rem; line-height: 1.5; color: var(--color-tinta); }
   .bloque, .opciones { display: flex; flex-direction: column; gap: 0.5rem; }
   .pregunta, .actividad__paso { margin: 0; line-height: 1.45; }
@@ -417,8 +417,9 @@
   .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
   .chip {
     min-height: 36px;
-    padding: 0.35rem 0.8rem;
-    border-radius: 999px;
+    padding: 0.5rem 0.8rem;
+    border-radius: var(--radius-sm);
+    text-align: left;
     border: 1px solid var(--color-borde2);
     background: transparent;
     color: var(--color-tinta);
