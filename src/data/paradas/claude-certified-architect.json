@@ -1278,9 +1278,9 @@
      "por_que": "Se llama investigar, pero no es abierta: los tres pasos se conocen antes de empezar y cada mañana son los mismos. Los ordena tu código, y puedes comparar el recuento de hoy con el de ayer."
     },
     {
-     "texto": "El resumen para contabilidad de cada factura de proveedor, que un script saca en tres llamadas seguidas.",
-     "caja": "cadena",
-     "por_que": "Cambia la factura, no la forma del trabajo: tres llamadas en un orden que escribiste tú, y la salida de una entra en la siguiente. El modelo hace cada eslabón; el siguiente lo decide tu código."
+     "texto": "Un agente investiga la caída de ventas de esta semana con varias herramientas, y una de ellas es la auditoría de pedidos que el equipo corre cada lunes: tres llamadas al modelo en un orden fijo.",
+     "caja": "las-dos",
+     "por_que": "La investigación la dirige el modelo: qué mira y cuándo le hace falta la auditoría. La auditoría, cuando la lanza, tiene sus tres pasos fijos. Es un plan que se adapta con un paso que es una cadena."
     },
     {
      "texto": "El agente de soporte de la tienda, con una herramienta para buscar pedidos y otra para calcular envíos, contestando a cada cliente que escribe.",
@@ -1288,19 +1288,647 @@
      "por_que": "Parece un programa fijo, pero el siguiente paso lo elige el modelo: en cada vuelta decide qué herramienta pide, o si ya contesta. El bucle del vídeo uno ya es descomponer sobre la marcha."
     },
     {
+     "texto": "El resumen para contabilidad de cada factura de proveedor, que un script saca en tres llamadas seguidas.",
+     "caja": "cadena",
+     "por_que": "Cambia la factura, no la forma del trabajo: tres llamadas en un orden que escribiste tú, y la salida de una entra en la siguiente. El modelo hace cada eslabón; el siguiente lo decide tu código."
+    },
+    {
      "texto": "Un cliente dice que su cupón no se descontó: puede ser el carrito, el cupón o la pasarela de pago, y nadie lo ha mirado aún.",
      "caja": "adapta",
      "por_que": "Qué se mira en segundo lugar depende de lo que salga al mirar lo primero. Escribir los pasos antes sería adivinarlos: los decide el modelo a medida que mira."
-    },
-    {
-     "texto": "Un agente investiga la caída de ventas de esta semana con varias herramientas, y una de ellas es la auditoría de pedidos que el equipo corre cada lunes: tres llamadas al modelo en un orden fijo.",
-     "caja": "las-dos",
-     "por_que": "La investigación la dirige el modelo: qué mira y cuándo le hace falta la auditoría. La auditoría, cuando la lanza, tiene sus tres pasos fijos. Es un plan que se adapta con un paso que es una cadena."
     }
    ],
    "t": 914.6,
    "etiqueta": "15:14",
    "nombre_tipo": "Clasifica"
+  }
+ ],
+ "06-sesiones-reanudar-bifurcar-o-empezar-de-nuevo": [
+  {
+   "id": "06-3-traza",
+   "capitulo": 3,
+   "titulo_capitulo": "Lo que la sesión no sabe",
+   "tipologia": "traza",
+   "titulo": "Una cuenta que no cuadra",
+   "minutos": 3,
+   "enunciado": "Misma tienda que en la demo, pero otra historia: aquí los cambios no son los del vídeo. El lunes, el agente analizó cuatro ficheros en la sesión devoluciones-tienda. El martes la reanudas y le pides la cuenta de devoluciones. La cuenta que te da está mal.",
+   "rotulo": "TRAZA ESCRITA A MANO PARA EL EJERCICIO · NO ES UNA SALIDA REAL",
+   "lineas": [
+    {
+     "quien": "lunes · agente",
+     "texto": "«He leído los cuatro ficheros. De 12 devoluciones, 7 son de pedidos que pasan por poco del mínimo para el envío gratis.»",
+     "mono": false,
+     "tipo": "bien",
+     "nota": "Era cierto con los ficheros del lunes, y así se queda en el historial."
+    },
+    {
+     "quien": "martes · tu primer mensaje",
+     "texto": "«Ha cambiado tienda/envio.py: el envío gratis pasa de 50 a 60 euros. Siguen igual datos/devoluciones.csv, datos/tickets.csv y tienda/devoluciones.py. Vuelve a leer solo el que ha cambiado y dime qué conclusiones dependían de él. ¿Cuántas devoluciones llevamos?»",
+     "mono": false,
+     "tipo": "causa",
+     "nota": "Tiene todas las partes de un buen aviso, pero una es falsa: datos/devoluciones.csv no seguía igual."
+    },
+    {
+     "quien": "martes · herramienta",
+     "texto": "Read tienda/envio.py  →  ENVIO_GRATIS_DESDE = 60.00",
+     "mono": true,
+     "tipo": "bien",
+     "nota": "Vuelve a leer justo el fichero que le has dicho."
+    },
+    {
+     "quien": "martes · agente",
+     "texto": "«El mínimo ya es 60, así que reviso lo que dije sobre los 50 euros. La cuenta no dependía de ese fichero: son 12 devoluciones.»",
+     "mono": false,
+     "tipo": "sigue",
+     "nota": "Conserva la cuenta del lunes porque tu mensaje decía que esos datos no habían cambiado."
+    },
+    {
+     "quien": "martes · compañera de logística",
+     "texto": "«¿Doce? Son 19. Esta mañana, antes de que te pusieras, añadí las que faltaban.»",
+     "mono": false,
+     "tipo": "sintoma",
+     "nota": "El fichero tenía 19 cuando reanudaste. El agente contestó con su lectura del lunes. Que los datos cambien entre un día y otro es lo normal; el fallo empieza cuando el aviso dice que siguen igual."
+    }
+   ],
+   "causas": [
+    {
+     "texto": "El agente tendría que haber vuelto a leer los cuatro ficheros antes de dar una cuenta.",
+     "ok": false,
+     "por_que": "Le pediste lo contrario, y la petición era buena: si lo vuelve a leer todo, pierdes el trabajo hecho, que es lo que ganas al reanudar. Lo que falló no fue leer poco, sino que la lista de lo que había que leer estaba incompleta."
+    },
+    {
+     "texto": "Claude Code tendría que haberle avisado al reanudar de que el fichero de devoluciones era otro.",
+     "ok": false,
+     "por_que": "No cuentes con eso. La nota que Claude Code puede añadir es para ficheros que el agente editó, y este solo lo leyó. Además, la documentación no dice que esa nota llegue al reanudar. Avisar es cosa tuya."
+    },
+    {
+     "texto": "El mensaje daba por igual un fichero que había cambiado, y el agente se quedó con su lectura del lunes.",
+     "ok": true,
+     "por_que": "El agente trabaja con su historial y con lo que tú le cuentas, y le contaste que ese fichero seguía igual. Qué cambiarías: no fiarte de la memoria para hacer la lista. Guarda una huella de cada fichero al cerrar, compárala al volver y monta el aviso con lo que salga."
+    },
+    {
+     "texto": "Al reanudar, la sesión recuperó el fichero de devoluciones del lunes, y el agente leyó esa copia.",
+     "ok": false,
+     "por_que": "La sesión guarda la conversación, no los ficheros. En el disco estaba el de hoy, con 19, y el agente no llegó a abrirlo: en la traza del martes solo lee el del envío. El 12 sale del historial."
+    }
+   ],
+   "cierre": "Un aviso vale lo que vale su lista. Por eso la demo no la hace de memoria: guarda una huella de cada fichero analizado al cerrar el lunes y la compara con la del martes.",
+   "t": 469.4,
+   "etiqueta": "7:49",
+   "nombre_tipo": "Lee la traza"
+  },
+  {
+   "id": "06-4-decide",
+   "capitulo": 4,
+   "titulo_capitulo": "Bifurcar: dos caminos desde el mismo análisis",
+   "tipologia": "decide",
+   "titulo": "Qué se lleva una rama",
+   "minutos": 2,
+   "enunciado": "Dos momentos con las propuestas para el envío de la tienda: mantener el umbral o pasar a una tarifa plana. Di qué pasa en cada uno.",
+   "decisiones": [
+    {
+     "pregunta": "Con el análisis al día, le pides al agente en la sesión devoluciones-tienda la propuesta del umbral, y te la escribe. Ahora quieres la de la tarifa plana sin que la primera la condicione. En esa misma sesión escribes /branch envio-plana y la pides en la rama. ¿Qué lleva dentro la rama cuando empieza?",
+     "opciones": [
+      {
+       "texto": "Solo el análisis: la propuesta del umbral se queda en la original.",
+       "ok": false,
+       "por_que": "La original la conserva, pero la rama también la tiene: branch no distingue entre análisis y propuesta, copia todo lo que hay hasta ese punto. Para que se quedara fuera, tenías que haber bifurcado antes de pedirla."
+      },
+      {
+       "texto": "El análisis y la propuesta del umbral, las dos cosas.",
+       "ok": true,
+       "por_que": "Se copia la conversación hasta el punto en que bifurcas, y la propuesta ya estaba dentro: la condiciona igual que si hubieras seguido en la original. Para comparar limpio, bifurca justo después del análisis, una rama por idea, antes de pedir ninguna."
+      },
+      {
+       "texto": "Nada: es otra sesión y tiene que volver a analizar los ficheros.",
+       "ok": false,
+       "por_que": "Eso pasa al abrir una sesión nueva. Una rama también es otra sesión, con su propio identificador, pero empieza con una copia del historial. Aquí el problema no es que le falte contexto, es que le sobra."
+      }
+     ]
+    },
+    {
+     "pregunta": "Otro día, en la rama de la tarifa plana, dejas que el agente reescriba envio.py. No te convence, así que abandonas la rama y reanudas la sesión original, en la misma carpeta. ¿Qué te encuentras?",
+     "opciones": [
+      {
+       "texto": "La conversación y envio.py como estaban: bifurcar no toca la original.",
+       "ok": false,
+       "por_que": "Lo que no se toca es la sesión original: su identificador y su historial. El fichero no es parte de la sesión. Una rama no sirve como copia de seguridad del código."
+      },
+      {
+       "texto": "envio.py con la tarifa plana, y el agente de la original ya enterado del cambio.",
+       "ok": false,
+       "por_que": "La edición está en el historial de la rama, que es una sesión independiente. En el de la original, envio.py sigue como lo leyó, con el umbral, y nadie le ha dicho que en el disco hay otra cosa."
+      },
+      {
+       "texto": "La conversación como estaba, y envio.py con la tarifa plana de la rama.",
+       "ok": true,
+       "por_que": "Hay dos historiales, pero un solo envio.py en la carpeta. Abandonar la rama no deshace lo que editó: tienes que recuperar tú el fichero antes de seguir. Si una rama va a cambiar código, dale su propia copia del repositorio con un worktree."
+      }
+     ]
+    }
+   ],
+   "t": 634.8,
+   "etiqueta": "10:34",
+   "nombre_tipo": "Decide en el sitio"
+  },
+  {
+   "id": "06-6-clasifica",
+   "capitulo": 6,
+   "titulo_capitulo": "Reanudar o empezar de nuevo",
+   "tipologia": "clasifica",
+   "titulo": "¿Por dónde sigues?",
+   "minutos": 2,
+   "enunciado": "Cinco trabajos que no salen en el vídeo, cada uno con su sesión guardada. Pon cada uno en lo primero que harías.",
+   "cajas": [
+    {
+     "id": "reanudar",
+     "nombre": "Reanudar, con aviso si algo cambió"
+    },
+    {
+     "id": "bifurcar",
+     "nombre": "Bifurcar"
+    },
+    {
+     "id": "nueva",
+     "nombre": "Sesión nueva con un resumen"
+    }
+   ],
+   "tarjetas": [
+    {
+     "texto": "Quieres probar dos formas de avisar de la falta de stock. Desde el análisis del que parten se ha vuelto a exportar el inventario, se ha reescrito el código que lo lee y el equipo ha cambiado de idea sobre cuándo avisar.",
+     "caja": "nueva",
+     "por_que": "Hay dos caminos, pero el punto de partida ya no vale: si bifurcas, copias las lecturas viejas a las dos ramas. Reanudar con un aviso tampoco compensa: tendría que corregir los datos, el código y las decisiones, y del análisis queda muy poco que conservar. Primero, una sesión nueva que lea lo de hoy. Cuando el análisis esté al día, bifurcas desde ahí."
+    },
+    {
+     "texto": "El agente ya sabe por qué tarda la página de pago, y nada ha cambiado. Dudas entre guardar datos en caché o rehacer la consulta, y quieres ver las dos propuestas.",
+     "caja": "bifurcar",
+     "por_que": "El pasado vale y lo que no sabes es el futuro. Una rama por propuesta: las dos parten del análisis hecho y ninguna condiciona a la otra."
+    },
+    {
+     "texto": "Ayer comparaste en dos ramas dos formas de arreglar el carrito y elegiste una. Hoy toca terminarla. Nadie ha tocado los ficheros.",
+     "caja": "reanudar",
+     "por_que": "Hubo dos caminos, pero ya has elegido: no queda nada que bifurcar. La rama que gana es una sesión como otra cualquiera, y se sigue reanudándola."
+    },
+    {
+     "texto": "Esta tarde le has corregido dos veces el mismo error en el cálculo del iva, y sigue mal. Nadie más ha tocado el proyecto.",
+     "caja": "nueva",
+     "por_que": "Nada ha caducado por fuera, pero la conversación arrastra intentos fallidos, y una tercera corrección suma otro. Mejor limpiar y escribir una petición nueva que recoja lo aprendido."
+    },
+    {
+     "texto": "Hace un mes que dejaste el análisis del buscador, con treinta ficheros leídos. Desde entonces solo ha cambiado uno, y sabes en qué.",
+     "caja": "reanudar",
+     "por_que": "Un mes asusta, pero la pregunta no es cuánto tiempo ha pasado, sino cuánto sigue valiendo. Aquí vale casi todo, y lo que cambió cabe en un aviso corto."
+    }
+   ],
+   "t": 931.8,
+   "etiqueta": "15:31",
+   "nombre_tipo": "Clasifica"
+  }
+ ],
+ "07-una-herramienta-que-el-modelo-elija-bien": [
+  {
+   "id": "07-3-traza",
+   "capitulo": 3,
+   "titulo_capitulo": "Qué lleva una buena descripción",
+   "tipologia": "traza",
+   "titulo": "La 42, ¿puede ser?",
+   "minutos": 3,
+   "enunciado": "La tienda estrena dos herramientas, comprobar_cambio y consultar_tallas. A una clienta se le promete un cambio de talla, pero el plazo de cambio de su pedido ya había terminado. Arriba tienes las dos descripciones; debajo, la conversación.",
+   "rotulo": "TRAZA ESCRITA A MANO PARA EL EJERCICIO · NO ES UNA SALIDA REAL",
+   "lineas": [
+    {
+     "quien": "description · comprobar_cambio",
+     "texto": "«Dice si un artículo ya comprado se puede cambiar todavía. Úsala cuando algo no le quede bien al cliente o quiera cambiarlo; por ejemplo: \"me aprietan las botas, ¿qué hago?\". Devuelve si se puede, el motivo y la fecha límite. No dice qué tallas quedan: eso es consultar_tallas.»",
+     "mono": false,
+     "tipo": "bien",
+     "nota": "Dice qué hace, cuándo usarla, qué devuelve y cuál es la otra cuando esta no toca."
+    },
+    {
+     "quien": "description · consultar_tallas",
+     "texto": "«Dice qué tallas quedan de un artículo en el almacén. Úsala cuando el cliente pregunte por una talla o necesite otra distinta; por ejemplo: \"¿os queda la M de esta camiseta?\". Devuelve las unidades que hay de cada talla. Si una está agotada, da la fecha en que vuelve a entrar.»",
+     "mono": false,
+     "tipo": "causa",
+     "nota": "Cuatro frases, con su ejemplo y su caso límite. Pero «necesite otra distinta» también encaja con un cambio, y nada dice que eso le toca a la otra."
+    },
+    {
+     "quien": "clienta",
+     "texto": "«Las zapatillas ZAP-12 del pedido 1050 me quedan pequeñas. Necesito la 42, ¿puede ser?»",
+     "mono": false,
+     "tipo": "bien",
+     "nota": "Quiere un cambio, aunque no diga la palabra. Los clientes escriben así: es la descripción la que tiene que contar con ello."
+    },
+    {
+     "quien": "agente",
+     "texto": "tool_use consultar_tallas {\"articulo\": \"ZAP-12\"}",
+     "mono": true,
+     "tipo": "sigue",
+     "nota": "El dato que manda está bien. Pero antes de mirar tallas había que saber si ese pedido todavía admite un cambio."
+    },
+    {
+     "quien": "consultar_tallas",
+     "texto": "{\"41\": 2, \"42\": 3, \"43\": 1}",
+     "mono": true,
+     "tipo": "sigue",
+     "nota": "Contesta bien a otra pregunta. No hay ningún error que avise, y todo sigue adelante."
+    },
+    {
+     "quien": "a la clienta",
+     "texto": "«Claro, nos quedan tres pares de la 42. Mándanos las tuyas y te los cambiamos.»",
+     "mono": false,
+     "tipo": "sintoma",
+     "nota": "Promete un cambio que nadie ha comprobado."
+    }
+   ],
+   "causas": [
+    {
+     "texto": "La descripción de comprobar_cambio no recoge lo que escribe una clienta que no dice «cambio».",
+     "ok": false,
+     "por_que": "Sí lo recoge: «cuando algo no le quede bien», con una pregunta de ejemplo que tampoco dice cambio. El problema es que la otra descripción también encaja, y nada en ella le cierra la puerta."
+    },
+    {
+     "texto": "Los nombres no dejan ver qué hace cada herramienta.",
+     "ok": false,
+     "por_que": "Cada uno dice lo que hace: uno comprueba un cambio y el otro consulta tallas. Aunque los cambiaras, la descripción de consultar_tallas seguiría encajando con un cambio: el solape está ahí."
+    },
+    {
+     "texto": "Al parámetro articulo le falta explicar su formato en el esquema.",
+     "ok": false,
+     "por_que": "Eso evita que el modelo mande el dato mal escrito, y aquí la referencia llegó bien. El formato ayuda a rellenar una herramienta ya elegida; lo que falló fue elegirla."
+    },
+    {
+     "texto": "La descripción de consultar_tallas no marca dónde acaba lo suyo.",
+     "ok": true,
+     "por_que": "Las dos descripciones encajan con «necesito la 42», y esta no dice qué queda fuera ni cuál es la otra. Tener cuatro frases no basta si falta la frontera, que es lo que más ayuda a elegir entre dos parecidas."
+    }
+   ],
+   "cierre": "A consultar_tallas le falta una frase como esta: «No dice si un artículo ya comprado se puede cambiar: eso es comprobar_cambio». La frontera se escribe en las dos, porque cualquiera de las dos puede llevarse la petición de la otra.",
+   "t": 435.1,
+   "etiqueta": "7:15",
+   "nombre_tipo": "Lee la traza"
+  },
+  {
+   "id": "07-4-clasifica",
+   "capitulo": 4,
+   "titulo_capitulo": "Partir o agrupar",
+   "tipologia": "clasifica",
+   "titulo": "¿Tocas el catálogo?",
+   "minutos": 2,
+   "enunciado": "Cuatro partes del catálogo de otra tienda, tal como están hoy. Hazle a cada una la prueba que propone el vídeo y decide qué haces con ella.",
+   "cajas": [
+    {
+     "id": "partir",
+     "nombre": "Partirla en varias"
+    },
+    {
+     "id": "agrupar",
+     "nombre": "Agruparlas en una sola"
+    },
+    {
+     "id": "dejar",
+     "nombre": "Dejarlo como está"
+    }
+   ],
+   "tarjetas": [
+    {
+     "texto": "direccion_envio, con la acción en una lista cerrada. «ver» recibe el pedido y devuelve su dirección; «cambiar» recibe el pedido y la dirección nueva, y devuelve el coste y la nueva fecha de entrega.",
+     "caja": "partir",
+     "por_que": "La lista cerrada aclara qué se puede escribir en la acción, pero no arregla el contrato: según lo que elijas, cambian los datos que entran y lo que sale. Son dos herramientas."
+    },
+    {
+     "texto": "moderar_opinion, con la acción en una lista cerrada: publicar, ocultar o destacar. Recibe el número de opinión y el motivo, y devuelve si se ve en la tienda y en qué posición.",
+     "caja": "dejar",
+     "por_que": "Un parámetro de acción no es malo de por sí. Aquí los valores están cerrados, y con los tres entra y sale lo mismo: el modelo sabe qué puede pedir y qué va a recibir."
+    },
+    {
+     "texto": "comprar_tarjeta_regalo recibe un importe y un correo, y devuelve un código. saldo_tarjeta_regalo recibe un código y devuelve el dinero que queda.",
+     "caja": "dejar",
+     "por_que": "Comparten tema, no contrato: ni reciben ni devuelven lo mismo. Juntas harían una herramienta cuyos datos dependen de la acción, que es lo que hace dudar al modelo."
+    },
+    {
+     "texto": "archivar_factura, reclamar_factura y anotar_pago. Cada una recibe el número de factura y una nota, y devuelve la factura con su estado nuevo.",
+     "caja": "agrupar",
+     "por_que": "Suenan a tres trabajos, pero entra y sale lo mismo: solo cambia el verbo. Una herramienta, con el verbo en una lista cerrada de tres valores, y el modelo tiene dos menos entre las que dudar."
+    }
+   ],
+   "t": 649.1,
+   "etiqueta": "10:49",
+   "nombre_tipo": "Clasifica"
+  },
+  {
+   "id": "07-5-decide",
+   "capitulo": 5,
+   "titulo_capitulo": "El prompt de sistema también elige",
+   "tipologia": "decide",
+   "titulo": "Hablar de dinero",
+   "minutos": 2,
+   "enunciado": "Un caso inventado. El asistente lleva las cuatro herramientas nuevas del vídeo, con sus descripciones. Dos importan aquí: buscar_pedido trae los datos de un pedido, también lo que se pagó, y calcular_reembolso dice cuánto recibiría el cliente si devuelve unos artículos.",
+   "decisiones": [
+    {
+     "pregunta": "Para que el asistente no dé importes de memoria, alguien añade al prompt de sistema: «Nunca hables de dinero sin mirar antes el pedido». Desde entonces, a «¿cuánto me devolvéis si devuelvo solo los calcetines?» el modelo pide buscar_pedido y contesta con lo que costó el pedido entero. ¿Qué haces?",
+     "opciones": [
+      {
+       "texto": "Cambiarla por: «Nunca hables de dinero sin llamar antes a buscar_pedido», para que la herramienta quede nombrada sin ninguna duda.",
+       "ok": false,
+       "por_que": "Nombrar la herramienta es la mitad del arreglo; falta la condición. Esta frase sigue valiendo para todo lo que hable de dinero, también los reembolsos, y ahora ata la palabra a buscar_pedido todavía más fuerte."
+      },
+      {
+       "texto": "Cambiarla por: «No des importes de memoria. Lo que recibiría por una devolución sale de calcular_reembolso; lo que pagó, de buscar_pedido».",
+       "ok": true,
+       "por_que": "Conserva lo que se quería, no inventar importes, y dice en qué caso toca cada herramienta, con su nombre exacto. Ya no queda una palabra suelta, dinero, atada a mirar el pedido."
+      },
+      {
+       "texto": "Dejarla y empezar la descripción de calcular_reembolso con: «Úsala siempre que el cliente hable de dinero».",
+       "ok": false,
+       "por_que": "Ahora hay dos frases tajantes que compiten por la misma palabra, y el modelo las lee juntas. Además, «¿cuánto pagué?» también habla de dinero, y no le toca a calcular_reembolso."
+      },
+      {
+       "texto": "Borrarla: las descripciones ya dicen cuándo toca cada herramienta, y cualquier instrucción de más compite con ellas.",
+       "ok": false,
+       "por_que": "Quitas el choque, pero también lo que se quería: nada le dice ya que no dé importes de memoria. Lo que sobra no es la instrucción, sino que valga para cualquier frase con dinero."
+      }
+     ]
+    }
+   ],
+   "t": 779.7,
+   "etiqueta": "12:59",
+   "nombre_tipo": "Decide en el sitio"
+  },
+  {
+   "id": "07-6-decide",
+   "capitulo": 6,
+   "titulo_capitulo": "Cuando el catálogo crece",
+   "tipologia": "decide",
+   "titulo": "Cuarenta y cinco herramientas",
+   "minutos": 1,
+   "enunciado": "Tu agente ya tiene 45 herramientas y empieza a elegir peor, así que añades la búsqueda de herramientas. En casi todas las conversaciones se usan las mismas cuatro.",
+   "decisiones": [
+    {
+     "pregunta": "¿Qué mandas en cada petición, además de la herramienta de búsqueda?",
+     "opciones": [
+      {
+       "texto": "Solo esas cuatro. Las otras 41, cuando el modelo las busque.",
+       "ok": false,
+       "por_que": "El modelo busca en el catálogo que le mandas: si las 41 no van en la petición, no hay nada que encontrar. Para que no ocupen contexto no hace falta quitarlas, basta con marcarlas con defer loading."
+      },
+      {
+       "texto": "Las 45, con defer loading solo en esas cuatro.",
+       "ok": false,
+       "por_que": "Es al revés: defer loading marca las que no se cargan de entrada. Así el modelo arrancaría con las 41 que casi no usa delante, y tendría que buscar las cuatro que necesita siempre."
+      },
+      {
+       "texto": "Las 45, con defer loading en todas menos en esas cuatro.",
+       "ok": true,
+       "por_que": "Mandar no es cargar: las 41 marcadas viajan en la petición, pero solo entran en el contexto si el modelo las encuentra. Las cuatro de siempre están ahí desde el principio, sin buscarlas."
+      },
+      {
+       "texto": "Las 45, todas con defer loading.",
+       "ok": false,
+       "por_que": "El contexto empieza con menos definiciones, pero en casi cada conversación el modelo tendría que buscar primero las cuatro de siempre. La documentación aconseja dejar sin marcar las que más se usan, entre tres y cinco."
+      }
+     ]
+    }
+   ],
+   "t": 888.8,
+   "etiqueta": "14:48",
+   "nombre_tipo": "Decide en el sitio"
+  }
+ ],
+ "08-errores-que-el-agente-puede-usar": [
+  {
+   "id": "08-3-traza",
+   "capitulo": 3,
+   "titulo_capitulo": "Cuatro tipos de fallo",
+   "tipologia": "traza",
+   "titulo": "Un cambio de dirección que no se puede hacer",
+   "minutos": 3,
+   "enunciado": "Una compañera ha escrito en Python, con el decorador tool, cambiar_direccion. La regla de su tienda: si el pedido ya ha salido del almacén, la dirección no se cambia. Ha puesto los cuatro campos en el error y los ha explicado en el prompt de sistema. Aun así, el agente insiste y el cliente se queda sin saber por qué.",
+   "rotulo": "TRAZA ESCRITA A MANO PARA EL EJERCICIO · NO ES UNA SALIDA REAL",
+   "lineas": [
+    {
+     "quien": "prompt de sistema",
+     "texto": "«Cuando una herramienta falla, su error trae tipo, reintentable, detalle y para_cliente. Si reintentable es falso, no repitas la llamada: dile al cliente la frase de para_cliente.»",
+     "mono": false,
+     "tipo": "bien",
+     "nota": "La convención está explicada: el agente sabe qué significa cada campo."
+    },
+    {
+     "quien": "cliente",
+     "texto": "«Me he mudado. Cambiad la dirección del pedido 3107 a la calle Nueva, 4.»",
+     "mono": false,
+     "tipo": "bien",
+     "nota": "Da el pedido y la dirección. Lo que no sabe es que el paquete ya ha salido."
+    },
+    {
+     "quien": "agente",
+     "texto": "tool_use cambiar_direccion {\"numero_pedido\": \"3107\", \"direccion\": \"calle Nueva, 4\"}",
+     "mono": true,
+     "tipo": "bien",
+     "nota": "Elige la herramienta que toca, con la entrada completa."
+    },
+    {
+     "quien": "devuelve la función",
+     "texto": "{\"content\": [{\"type\": \"text\", \"text\": \"No se pudo completar la operación.\"}], \"is_error\": True, \"tipo\": \"negocio\", \"reintentable\": False, \"detalle\": \"El pedido ya ha salido del almacén.\", \"para_cliente\": \"Tu pedido ya está en camino y no puedo cambiar la dirección.\"}",
+     "mono": true,
+     "tipo": "causa",
+     "nota": "La marca está bien, y los cuatro campos también están escritos, pero van al lado de content, no dentro de su texto."
+    },
+    {
+     "quien": "resultado MCP",
+     "texto": "{\"content\": [{\"type\": \"text\", \"text\": \"No se pudo completar la operación.\"}], \"isError\": true, \"resultType\": \"complete\"}",
+     "mono": true,
+     "tipo": "sigue",
+     "nota": "El decorador solo ha reenviado el contenido y la marca. Lo demás se ha quedado por el camino."
+    },
+    {
+     "quien": "agente",
+     "texto": "Repite la misma llamada dos veces más. Recibe lo mismo las dos.",
+     "mono": false,
+     "tipo": "sigue",
+     "nota": "Sabe que ha fallado, pero no que repetir no sirve: solo tiene una frase genérica."
+    },
+    {
+     "quien": "al cliente",
+     "texto": "«Ha habido un problema técnico. Inténtalo de nuevo más tarde.»",
+     "mono": false,
+     "tipo": "sintoma",
+     "nota": "No había ningún problema técnico: era una regla, y más tarde seguirá siendo la misma."
+    }
+   ],
+   "causas": [
+    {
+     "texto": "Los cuatro campos no van dentro del texto de content, así que el agente no los recibe.",
+     "ok": true,
+     "por_que": "El decorador tool de Python solo reenvía el contenido y la marca. Lo que el agente tenga que leer va en el texto del resultado, como un JSON pequeño."
+    },
+    {
+     "texto": "La marca está mal escrita: el agente no sabe que la llamada ha fallado y lee el texto como un dato.",
+     "ok": false,
+     "por_que": "En el manejador de Python la marca va con guion bajo, y así está: en el resultado MCP sale isError a verdadero. El agente sabe que ha fallado; lo que no sabe es qué ha fallado ni si repetir sirve."
+    },
+    {
+     "texto": "Los campos tendrían que llamarse como en la guía de la certificación: con nombres en español, la API no los reconoce.",
+     "ok": false,
+     "por_que": "La API no reconoce ninguno: ni ella ni MCP tienen campos para el tipo o el reintento, solo la marca de error. Los nombres los eliges tú; con los de la guía, puestos en el mismo sitio, se perderían igual."
+    },
+    {
+     "texto": "Al bucle le falta un tope de reintentos: el agente insiste aunque el error le diga que no repita.",
+     "ok": false,
+     "por_que": "El prompt le dice que no repita si reintentable es falso, pero ese dato no le ha llegado. Un tope es la red de seguridad y conviene tenerlo, pero aquí solo cortaría antes, y el cliente seguiría sin saber el motivo."
+    }
+   ],
+   "cierre": "En la demo, la función error() mete los cuatro campos en un JSON dentro del texto y pone la marca. Si todos los errores salen de ella, nadie tiene que acordarse de dónde va cada cosa.",
+   "t": 539.5,
+   "etiqueta": "8:59",
+   "nombre_tipo": "Lee la traza"
+  },
+  {
+   "id": "08-5-clasifica",
+   "capitulo": 5,
+   "titulo_capitulo": "Vacío no es fallo",
+   "tipologia": "clasifica",
+   "titulo": "¿Y ahora qué hace el agente?",
+   "minutos": 3,
+   "enunciado": "Seis llamadas a herramientas de otra tienda, que sigue la convención del vídeo. Las que empiezan por consultar solo miran; las demás hacen algo. Es la primera vez que el agente hace cada llamada. Pon cada una según lo que le toca hacer después.",
+   "cajas": [
+    {
+     "id": "respuesta",
+     "nombre": "No es un error: es la respuesta, y se la da al cliente"
+    },
+    {
+     "id": "repetir",
+     "nombre": "Error: repetir la misma llamada"
+    },
+    {
+     "id": "corregir",
+     "nombre": "Error: cambiar la entrada y volver a llamar"
+    },
+    {
+     "id": "parar",
+     "nombre": "Error: no insistir y usar la frase para el cliente"
+    }
+   ],
+   "tarjetas": [
+    {
+     "texto": "consultar_cupon, con el cupón OTOÑO. Caducó el lunes: ya no vale.",
+     "caja": "respuesta",
+     "por_que": "La herramienta tenía que decir si el cupón vale, y lo ha dicho: no. Un «no» con su motivo es una respuesta válida de una consulta, sin marca de error."
+    },
+    {
+     "texto": "aplicar_cupon, con el cupón OTOÑO. Caducó el lunes: no se descuenta nada.",
+     "caja": "parar",
+     "por_que": "El cupón es el mismo, pero esto es una acción y no se ha hecho: es un error de negocio. Repetir no cambia la regla, y el motivo va en la frase para el cliente."
+    },
+    {
+     "texto": "consultar_puntos, de una clienta nueva. La base responde, y no hay nada a su nombre.",
+     "caja": "respuesta",
+     "por_que": "Miró y no hay nada: es un vacío, no un fallo. El agente puede decirle con seguridad que aún no tiene puntos."
+    },
+    {
+     "texto": "consultar_puntos, de una clienta de hace años. La base no responde: tiempo agotado.",
+     "caja": "repetir",
+     "por_que": "No pudo mirar: es un fallo transitorio, el único tipo en el que sirve repetir la misma llamada. Si vuelve a fallar, usa la frase para el cliente, sin decirle que no tiene puntos."
+    },
+    {
+     "texto": "programar_recogida, con la fecha «14/11/2026». La herramienta la pide así: 2026-11-14.",
+     "caja": "corregir",
+     "por_que": "Es de validación. La misma llamada daría el mismo error: no es reintentable. Pero la fecha está clara y solo falla cómo está escrita, así que el agente la corrige y hace otra llamada."
+    },
+    {
+     "texto": "consultar_factura, con un número bien escrito. La factura es de la cuenta de otra persona.",
+     "caja": "parar",
+     "por_que": "Que sea una consulta no la libra de fallar: quien pregunta no tiene acceso, y es un error de permiso. No se arregla repitiendo ni cambiando la entrada, y la frase para el cliente no confirma que esa factura exista."
+    }
+   ],
+   "t": 865.8,
+   "etiqueta": "14:25",
+   "nombre_tipo": "Clasifica"
+  },
+  {
+   "id": "08-6-traza",
+   "capitulo": 6,
+   "titulo_capitulo": "Reintentar dentro, subir lo que falta",
+   "tipologia": "traza",
+   "titulo": "El transportista con más retrasos",
+   "minutos": 3,
+   "enunciado": "Un coordinador quiere saber qué transportista acumuló más retrasos en octubre, y se lo encarga a un subagente de logística. La respuesta final suena segura, pero no se sostiene. ¿Dónde empieza el fallo?",
+   "rotulo": "TRAZA ESCRITA A MANO PARA EL EJERCICIO · NO ES UNA SALIDA REAL",
+   "lineas": [
+    {
+     "quien": "prompt del subagente",
+     "texto": "«Lee los envíos de octubre con leer_envios, un transportista cada vez. La herramienta ya reintenta los fallos pasajeros. Si aun así falla, repite esa llamada una vez; si vuelve a fallar, no insistas ni inventes nada. Termina con un informe de los retrasos que has leído, cada uno con su envío y su fecha.»",
+     "mono": false,
+     "tipo": "causa",
+     "nota": "Le dice bien cuándo dejar de insistir, pero del informe solo pide lo leído."
+    },
+    {
+     "quien": "encargo → subagente",
+     "texto": "«Busca qué transportista tuvo más retrasos en octubre.»",
+     "mono": false,
+     "tipo": "bien",
+     "nota": "El encargo es claro. El coordinador no sabe cuántos transportistas hay: eso lo verá el subagente."
+    },
+    {
+     "quien": "leer_envios",
+     "texto": "Transportista 1 de 3, Rápido: 4 retrasos  ·  Transportista 2 de 3, Norte: 11 retrasos",
+     "mono": true,
+     "tipo": "bien",
+     "nota": "Dos lecturas buenas."
+    },
+    {
+     "quien": "leer_envios",
+     "texto": "isError: true  ·  {\"tipo\": \"transitorio\", \"reintentable\": true, \"detalle\": \"El servicio no responde en el transportista 3 de 3, Costa, tras tres intentos.\"}",
+     "mono": true,
+     "tipo": "bien",
+     "nota": "La herramienta ha reintentado por dentro y, al no poder, dice qué falta y cuántos hay."
+    },
+    {
+     "quien": "subagente",
+     "texto": "Repite la llamada de Costa una vez. Mismo error. No insiste.",
+     "mono": false,
+     "tipo": "bien",
+     "nota": "Es lo que le pide su prompt, y tiene sentido: la herramienta ya había hecho tres intentos cada vez."
+    },
+    {
+     "quien": "informe ← subagente",
+     "texto": "«Retrasos de octubre. Norte: 11, del envío E310 al E320, entre el 3 y el 28. Rápido: 4, del E102 al E105, entre el 9 y el 21.»",
+     "mono": false,
+     "tipo": "sigue",
+     "nota": "Todo lo que cuenta es cierto y lleva su fuente, y cumple lo que le pidieron. De Costa, ni una palabra: nadie le dijo que contara lo que faltaba."
+    },
+    {
+     "quien": "coordinador",
+     "texto": "«Norte fue el transportista con más retrasos en octubre.»",
+     "mono": false,
+     "tipo": "sintoma",
+     "nota": "Puede que sí y puede que no: los envíos de Costa no los ha leído nadie, y el coordinador no lo sabe."
+    }
+   ],
+   "causas": [
+    {
+     "texto": "Los reintentos se hicieron dentro de la herramienta: cada intento fallido tenía que haber subido al coordinador.",
+     "ok": false,
+     "por_que": "Reintentar abajo está bien: el coordinador no necesita enterarse de cada intento. Lo que tiene que subir es lo que no se pudo resolver, y aquí era una sola línea: falta Costa."
+    },
+    {
+     "texto": "Al fallar un transportista, el subagente tenía que haber fallado entero, para no entregar datos a medias.",
+     "ok": false,
+     "por_que": "Tiraría quince retrasos bien leídos, con su envío y su fecha. Entregar una parte no es el problema; el problema es entregarla como si fuera todo."
+    },
+    {
+     "texto": "El subagente se rindió pronto: con unas cuantas repeticiones más habría leído a Costa.",
+     "ok": false,
+     "por_que": "La herramienta ya hizo tres intentos con sus esperas, y él repitió la llamada. Insistir no levanta un servicio caído, y si tampoco responde a la décima, el informe seguiría sin decir que falta Costa."
+    },
+    {
+     "texto": "El prompt del subagente no le pide que cuente qué intentó sin éxito y qué falta.",
+     "ok": true,
+     "por_que": "El subagente sabía que faltaba Costa, y ese dato se quedó con él. El informe tiene que subir tres cosas: lo leído, lo intentado y lo que falta. Con eso, el coordinador decide si espera, si sigue y lo dice, o si avisa a una persona."
+    }
+   ],
+   "cierre": "En la demo, el prompt del subagente pide un informe con tres apartados: leído, intentado y falta. Lo que lee el coordinador es ese informe, así que lo que no esté ahí, para él no ha pasado.",
+   "t": 1043.8,
+   "etiqueta": "17:23",
+   "nombre_tipo": "Lee la traza"
   }
  ]
 }

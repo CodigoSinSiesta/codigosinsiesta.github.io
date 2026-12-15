@@ -65,6 +65,8 @@
     vistas.add(p.id);
     await tick();
     if (!dialogo.open) dialogo.showModal();
+    // El diálogo se reutiliza y recordaba el desplazamiento de la parada anterior.
+    dialogo.scrollTop = 0;
   }
 
   function desdeLista(p: any) {
