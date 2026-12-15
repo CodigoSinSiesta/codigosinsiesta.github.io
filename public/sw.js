@@ -18,7 +18,9 @@ const VIDEOS = 'csi-videos-v1';
 const PREFIJOS_PAGINA = ['/rutas', '/ensayos', '/talleres', '/descargas'];
 // /_astro/ lleva hash en el nombre (inmutable); el resto puede cambiar sin cambiar de URL.
 const PREFIJOS_INMUTABLES = ['/_astro/'];
-const PREFIJOS_REVALIDAR = ['/icons/', '/subtitulos/', '/pagefind/', '/favicon', '/apple-touch-icon.png', '/manifest.webmanifest'];
+const PREFIJOS_REVALIDAR = ['/icons/', '/pagefind/', '/favicon', '/apple-touch-icon.png', '/manifest.webmanifest'];
+// Los tiempos de los subtítulos van con los del vídeo: una copia antigua los descuadra.
+const PREFIJOS_RED_PRIMERO = ['/subtitulos/'];
 const TIEMPO_RED_MS = 4000;
 const PARALELO = 8;
 
@@ -59,6 +61,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(cachePrimero(request));
     return;
   }
+  if (PREFIJOS_RED_PRIMERO.some((p) => url.pathname.startsWith(p))) {
+    event.respondWith(redPrimero(request));
+    return;
+  }
   if (PREFIJOS_REVALIDAR.some((p) => url.pathname.startsWith(p))) {
     event.respondWith(revalidar(request, event));
     return;
@@ -73,7 +79,7 @@ self.addEventListener('fetch', (event) => {
       event.respondWith(Response.redirect(`${url.origin}${url.pathname}/${url.search}`, 302));
       return;
     }
-    event.respondWith(redPrimero(request));
+    event.respondWith(redPrimero(request, '/404.html'));
   }
 });
 
@@ -126,7 +132,8 @@ async function revalidar(request, event) {
   return (await actualizada) ?? Response.error();
 }
 
-async function redPrimero(request) {
+// Sin red (o red muy lenta) sirve la copia guardada; si no la hay, la de `alternativa`.
+async function redPrimero(request, alternativa) {
   const cache = await caches.open(PAGINAS);
   const { pathname } = new URL(request.url);
   try {
@@ -137,8 +144,8 @@ async function redPrimero(request) {
     if (respuesta.ok && !respuesta.redirected) cache.put(pathname, respuesta.clone());
     return respuesta;
   } catch {
-    // Sin red (o red muy lenta): la copia guardada; si esa página no existe, el aviso de «no encontrada».
-    return (await cache.match(pathname)) ?? (await cache.match('/404.html')) ?? Response.error();
+    const guardada = (await cache.match(pathname)) ?? (alternativa && (await cache.match(alternativa)));
+    return guardada || Response.error();
   }
 }
 
